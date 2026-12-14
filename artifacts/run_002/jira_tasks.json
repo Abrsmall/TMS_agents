@@ -1,0 +1,357 @@
+{
+  "run_id": "run_002",
+  "source_review_artifact": "artifacts/run_20261215_01/requirement_review_458753.json",
+  "created_at": "2026-12-15T00:00:00Z",
+  "tasks": [
+    {
+      "local_id": "TASK-001",
+      "issue_type": "Story",
+      "summary": "Реализовать поля ввода логина (email/телефон) и пароля на странице авторизации",
+      "description": "Создать форму авторизации с двумя полями ввода:\n- Поле логина: поддерживает email или телефон (type=\"text\" или type=\"email\")\n- Поле пароля: type=\"password\" по умолчанию, маскирует вводимые символы\n\nОба поля должны иметь видимые labels (не только placeholder).\n\nSource: REQ-001, REQ-002, BR-001, UX-01, VR-001, VR-002",
+      "source_requirements": ["REQ-001", "REQ-002", "BR-001", "UX-01", "VR-001", "VR-002"],
+      "acceptance_criteria": [
+        "AC-001: Отображаются два поля ввода: одно с плейсхолдером/подсказкой для email или телефона, второе — для пароля (type=password)",
+        "AC-002: При загрузке страницы поле пароля имеет type=\"password\", введённые символы отображаются как • или *",
+        "AC-009: Поля имеют видимые labels (UX-01)",
+        "AC-010: Клиентская валидация проверяет обязательность и формат email/телефона (UX-02)"
+      ],
+      "dependencies": ["DEP-001 (API авторизации)", "DEP-002 (формат телефона)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-002: Формат телефона не определен (маска, международные номера)",
+        "AMB-001: Неоднозначность формата телефона",
+        "OQ-001: Какой формат телефона поддерживается?"
+      ],
+      "labels": ["login-page", "frontend", "form"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-002",
+      "issue_type": "Story",
+      "summary": "Реализовать кнопку «Показать/скрыть пароль» с иконкой глаза",
+      "description": "Добавить кнопку переключения видимости пароля рядом с полем пароля:\n- Иконка глаза (открытый/зачёркнутый)\n- Клик переключает type поля между password и text\n- Состояние иконки обновляется соответственно\n\nSource: REQ-003, VR-003",
+      "source_requirements": ["REQ-003", "VR-003"],
+      "acceptance_criteria": [
+        "AC-003: Наличие кнопки с иконкой глаза рядом с полем пароля. Клик переключает type поля между password и text, иконка меняет состояние"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "AMB-003: Не указано поведение при потере фокуса/blur — сбрасывается ли видимость?",
+        "OQ-007: Сбрасывается ли видимость пароля при потере фокуса?"
+      ],
+      "labels": ["login-page", "frontend", "ux"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-003",
+      "issue_type": "Story",
+      "summary": "Реализовать логику активации/деактивации кнопки входа",
+      "description": "Кнопка входа должна:\n- Быть неактивной (disabled) до заполнения обоих полей (email/телефон И пароль)\n- Активироваться только когда оба поля содержат значение\n- При клике отправлять форму авторизации\n\nВАЖНО: Требование допускает две интерпретации (AMB-002):\n1. Кнопка disabled=true пока поля пустые, enabled после заполнения обоих\n2. Кнопка всегда enabled, при клике проверяется заполненность и показывается inline-ошибка\n\nТребуется решение PO/UX перед реализацией.\n\nSource: REQ-004, BR-002, VR-004, AC-004",
+      "source_requirements": ["REQ-004", "BR-002", "VR-004"],
+      "acceptance_criteria": [
+        "AC-004: Кнопка входа в состоянии disabled (или не отправляет форму) пока одно из полей пустое. Активируется только когда оба поля содержат значение"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "AMB-002: Две интерпретации поведения кнопки входа (disabled vs inline validation)",
+        "OQ-003: Какое поведение кнопки входа предпочтительно?"
+      ],
+      "labels": ["login-page", "frontend", "form-validation"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "UX Designer / Product Owner"
+    },
+    {
+      "local_id": "TASK-004",
+      "issue_type": "Story",
+      "summary": "Реализовать защиту от двойной отправки формы (блокировка кнопки после клика)",
+      "description": "После клика на активную кнопку входа:\n- Кнопка становится disabled\n- Показывается индикатор загрузки (спиннер)\n- Повторные клики игнорируются до получения HTTP-ответа (успешного или ошибочного)\n- После ответа сервера кнопка разблокируется (в случае ошибки) или происходит редирект (в случае успеха)\n\nSource: REQ-005, BR-003, VR-004, AC-005",
+      "source_requirements": ["REQ-005", "BR-003", "VR-004"],
+      "acceptance_criteria": [
+        "AC-005: После клика на активную кнопку входа: кнопка становится disabled, показывается индикатор загрузки, повторные клики игнорируются до получения HTTP-ответа"
+      ],
+      "dependencies": ["TASK-001", "TASK-003", "DEP-001 (API авторизации)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-003: Обработка ответов сервера не определена (HTTP коды, формат ошибок, UI для ошибок)",
+        "OQ-004: Как отображать ошибки сервера (toast, inline, модалка)?"
+      ],
+      "labels": ["login-page", "frontend", "ux", "security"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-005",
+      "issue_type": "Task",
+      "summary": "Интеграция с API авторизации (backend endpoint)",
+      "description": "Реализовать вызов API авторизации:\n- Endpoint: TBD (DEP-001)\n- Request: email/телефон + пароль\n- Response: токены сессии (access/refresh) или ошибка\n- Обработка HTTP кодов: 200 (успех), 400 (валидация), 401 (неверные учетные данные), 429 (rate limit), 500/503 (серверная ошибка)\n- Установка токенов в cookie/localStorage с флагами HttpOnly и Secure (SEC-05)\n- Редирект после успешного входа (FR-05)\n\nSource: FR-05, FR-06, SEC-01, SEC-02, SEC-05, DEP-001, MI-003, MI-004",
+      "source_requirements": ["FR-05", "FR-06", "SEC-01", "SEC-02", "SEC-05", "DEP-001"],
+      "acceptance_criteria": [
+        "AC-006: Опция 'Запомнить меня' продлевает сессию на 14-30 дней (FR-04)",
+        "AC-007: Успешный вход редиректит на целевую страницу (FR-05)",
+        "AC-008: Неверные учетные данные показывают нейтральную ошибку (FR-06)",
+        "AC-015: Страница доступна только по HTTPS (SEC-01)",
+        "AC-016: Пароли хэшируются (bcrypt/Argon2) (SEC-02)",
+        "AC-019: Токены/cookie имеют HttpOnly и Secure флаги (SEC-05)"
+      ],
+      "dependencies": ["TASK-004", "DEP-001 (API spec)", "DEP-004 (сессии/токены)", "DEP-006 (HTTPS)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-003: Обработка ответов сервера не определена",
+        "MI-004: Поведение при успешной авторизации (редирект, токены, 2FA)",
+        "MI-006: Запоминание логина (autocomplete, «Запомнить меня»)",
+        "OQ-004: Как отображать ошибки сервера?",
+        "OQ-005: Что происходит после успешного входа (редирект, токены, «Запомнить меня»)?",
+        "OQ-009: Как обрабатываются сетевые ошибки и таймауты?"
+      ],
+      "labels": ["login-page", "backend", "api", "security"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-006",
+      "issue_type": "Task",
+      "summary": "Реализовать ссылки «Забыли пароль?» и «Зарегистрироваться»",
+      "description": "Добавить на страницу авторизации:\n- Ссылка «Забыли пароль?» → ведет на страницу восстановления пароля (DEP-01)\n- Ссылка «Зарегистрироваться» → ведет на страницу регистрации (DEP-02)\n\nSource: FR-03, DEP-001, DEP-002",
+      "source_requirements": ["FR-03"],
+      "acceptance_criteria": [
+        "AC-005: Ссылки 'Забыли пароль?' и 'Зарегистрироваться' ведут на соответствующие страницы"
+      ],
+      "dependencies": ["DEP-001 (страница восстановления)", "DEP-002 (страница регистрации)"],
+      "priority": "Requires Decision",
+      "blockers": [],
+      "labels": ["login-page", "frontend", "navigation"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-007",
+      "issue_type": "Task",
+      "summary": "Реализовать опцию «Запомнить меня»",
+      "description": "Добавить чекбокс «Запомнить меня» на форму авторизации:\n- При включении продлевает сессию пользователя на заданный срок (14–30 дней)\n- Влияет на TTL токенов (access/refresh)\n- Требует уточнения точного TTL (AMB-003, MI-003)\n\nSource: FR-04, MI-003, MI-006",
+      "source_requirements": ["FR-04"],
+      "acceptance_criteria": [
+        "AC-006: Опция 'Запомнить меня' продлевает сессию на 14-30 дней"
+      ],
+      "dependencies": ["TASK-005", "DEP-004 (сессии/токены)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-003: Конкретный TTL для «Запомнить меня» не определен (14-30 дней)",
+        "OQ-003: Какое точное значение TTL?",
+        "MI-006: Запоминание логина (autocomplete)"
+      ],
+      "labels": ["login-page", "frontend", "session"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-008",
+      "issue_type": "Task",
+      "summary": "Клиентская валидация полей формы (email/телефон, обязательность, формат)",
+      "description": "Реализовать валидацию на клиенте:\n- Проверка обязательности заполнения обоих полей\n- Базовый формат email (RFC 5322)\n- Формат телефона: TBD (требует решения AMB-001/MI-002/OQ-001)\n- Понятный текст ошибки под полем\n- Введённый логин при ошибке не стирается\n- Поддержка отправки формы по Enter\n- Корректная работа автозаполнения браузера и менеджеров паролей\n\nSource: UX-02, UX-03, VR-001, VR-002, AC-010, AC-011, AC-012, AC-013",
+      "source_requirements": ["UX-02", "UX-03", "VR-001", "VR-002"],
+      "acceptance_criteria": [
+        "AC-010: Клиентская валидация проверяет обязательность и формат email/телефона",
+        "AC-011: Логин не стирается при ошибке валидации",
+        "AC-012: Форма отправляется по Enter",
+        "AC-013: Автозаполнение браузера работает"
+      ],
+      "dependencies": ["TASK-001", "DEP-002 (формат телефона)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-001: Требования к сложности пароля не определены",
+        "MI-002: Формат телефона не определен",
+        "AMB-001: Неоднозначность формата телефона",
+        "OQ-001: Какой формат телефона?",
+        "OQ-002: Какая политика паролей?"
+      ],
+      "labels": ["login-page", "frontend", "validation"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-009",
+      "issue_type": "Task",
+      "summary": "Адаптивность формы авторизации (десктоп + мобильные)",
+      "description": "Обеспечить корректное отображение и удобство ввода на:\n- Десктопе\n- Мобильных экранах (min 320px)\n- Поддержка touch-ввода, правильные input types для мобильных клавиатур\n\nSource: UX-04, BND-005, AC-014",
+      "source_requirements": ["UX-04", "BND-005"],
+      "acceptance_criteria": [
+        "AC-014: Форма адаптивна для десктопа и мобильных"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-007: Поддерживаемые браузеры и версии не указаны",
+        "OQ-007: Какие браузеры и версии должны поддерживаться?"
+      ],
+      "labels": ["login-page", "frontend", "responsive"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-010",
+      "issue_type": "Task",
+      "summary": "Доступность (a11y) страницы авторизации",
+      "description": "Обеспечить соответствие требованиям доступности:\n- aria-label для полей\n- role=alert для ошибок\n- Фокус-менеджмент\n- Поддержка скринридеров\n- WCAG 2.1 AA (требует уточнения OQ-006)\n\nSource: MI-005, OQ-006",
+      "source_requirements": ["UX-01", "UX-02"],
+      "acceptance_criteria": [],
+      "dependencies": ["TASK-001", "TASK-002", "TASK-003", "TASK-008"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-005: Требования к доступности (a11y) не определены",
+        "OQ-006: Требуется ли WCAG 2.1 AA?"
+      ],
+      "labels": ["login-page", "frontend", "accessibility"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-011",
+      "issue_type": "Task",
+      "summary": "Безопасность: защита от brute-force (rate limiting / капча)",
+      "description": "Реализовать защиту от перебора паролей:\n- Ограничение числа неудачных попыток с одного IP или аккаунта\n- Варианты: капча, временная блокировка, задержка ответа (AMB-004)\n- Фронтенд: показ капчи после N неудач, блокировка кнопки на время\n- Бэкенд: rate limiting, учет попыток\n\nSource: SEC-03, MI-007, RSK-005, OQ-006",
+      "source_requirements": ["SEC-03"],
+      "acceptance_criteria": [
+        "AC-017: Есть защита от brute-force (капча/блокировка/задержка)"
+      ],
+      "dependencies": ["TASK-005", "DEP-005 (brute-force защита)"],
+      "priority": "Requires Decision",
+      "blockers": [
+        "MI-007: Ограничение попыток входа не определено",
+        "AMB-004: Стратегия защиты от brute-force не выбрана",
+        "OQ-006: Требуется ли защита от брутфорса на фронтенде?",
+        "OQ-010: Есть ли требования к логированию событий безопасности?"
+      ],
+      "labels": ["login-page", "security", "backend", "frontend"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-012",
+      "issue_type": "Task",
+      "summary": "Безопасность: защита от XSS, CSRF, SQL-инъекций",
+      "description": "Обеспечить защиту от атак:\n- Экранирование пользовательского ввода против XSS\n- CSRF токены для формы авторизации\n- Защита от SQL-инъекций (parameterized queries на бэкенде)\n- Content Security Policy headers\n\nSource: SEC-04",
+      "source_requirements": ["SEC-04"],
+      "acceptance_criteria": [
+        "AC-018: Есть защита от XSS, CSRF, SQL-инъекций"
+      ],
+      "dependencies": ["TASK-005", "TASK-008"],
+      "priority": "Requires Decision",
+      "blockers": [],
+      "labels": ["login-page", "security", "backend", "frontend"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-013",
+      "issue_type": "Spike",
+      "summary": "Investigation: Уточнить формат телефона для поля логина",
+      "description": "Расследование для решения AMB-001, MI-002, OQ-001:\n- Только РФ (+7) или международный формат?\n- Требуется ли маска ввода (input mask)?\n- Нормализация перед отправкой на сервер\n- Валидация на фронтенде и бэкенде\n\nРезультат: документ с решением и спецификацией формата телефона.\n\nBlockers: TASK-001, TASK-008",
+      "source_requirements": ["REQ-001", "BR-001", "AMB-001", "MI-002"],
+      "acceptance_criteria": [
+        "Документированный формат телефона с маской, примерами, правилами валидации"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "phone-format"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "Product Owner / BA"
+    },
+    {
+      "local_id": "TASK-014",
+      "issue_type": "Spike",
+      "summary": "Investigation: Определить политику паролей",
+      "description": "Расследование для решения MI-001, OQ-002, RSK-002:\n- Минимальная длина пароля\n- Требования к символам (цифры, спецсимволы, регистр)\n- Проверка по базам утечек (HaveIBeenPwned)\n- Запрет популярных паролей\n- История паролей (нельзя повторять последние N)\n\nРезультат: документ с политикой паролей.\n\nBlockers: TASK-001, TASK-008",
+      "source_requirements": ["REQ-001", "VR-002", "MI-001"],
+      "acceptance_criteria": [
+        "Документированная политика паролей с конкретными правилами"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "security", "password-policy"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "Security Owner / Product Owner"
+    },
+    {
+      "local_id": "TASK-015",
+      "issue_type": "Spike",
+      "summary": "Investigation: Уточнить поведение кнопки входа (disabled vs inline validation)",
+      "description": "Расследование для решения AMB-002, OQ-003:\n- Вариант 1: кнопка disabled до заполнения полей\n- Вариант 2: кнопка всегда активна, inline-валидация при клике\n- UX best practices для форм авторизации\n- Консистентность с дизайн-системой\n\nРезультат: решение PO/UX с обоснованием.\n\nBlockers: TASK-003",
+      "source_requirements": ["REQ-004", "AMB-002"],
+      "acceptance_criteria": [
+        "Документированное решение с обоснованием UX"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "ux"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "UX Designer / Product Owner"
+    },
+    {
+      "local_id": "TASK-016",
+      "issue_type": "Spike",
+      "summary": "Investigation: Спецификация API авторизации и обработка ошибок",
+      "description": "Расследование для решения MI-003, MI-004, OQ-004, OQ-005, OQ-009:\n- Endpoint и метод (POST /auth/login)\n- Request payload формат\n- Response форматы для 200, 400, 401, 429, 500, 503\n- Токены: access/refresh, TTL, HttpOnly, Secure\n- Редирект после успеха (return URL handling)\n- Обработка сетевых ошибок и таймаутов\n- Логирование событий безопасности\n\nРезультат: API specification document.\n\nBlockers: TASK-004, TASK-005, TASK-007, TASK-011",
+      "source_requirements": ["FR-05", "FR-06", "SEC-01", "SEC-02", "SEC-05", "DEP-001", "MI-003", "MI-004"],
+      "acceptance_criteria": [
+        "Полная спецификация API авторизации (OpenAPI/Swagger или аналогичный формат)"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "api", "backend"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "Architect / Product Owner / Backend Lead"
+    },
+    {
+      "local_id": "TASK-017",
+      "issue_type": "Spike",
+      "summary": "Investigation: Стратегия защиты от brute-force и TTL для «Запомнить меня»",
+      "description": "Расследование для решения AMB-004, MI-003, MI-007, OQ-006, OQ-010:\n- Выбор стратегии: капча / временная блокировка / задержка ответа\n- Порог срабатывания (N неудачных попыток)\n- TTL для «Запомнить меня» (конкретное значение: 14, 30 или другое дней)\n- Фронтенд UI для капчи/блокировки\n- Логирование событий безопасности (входы, неудачные попытки)\n\nРезультат: документ с выбранной стратегией и параметрами.\n\nBlockers: TASK-007, TASK-011",
+      "source_requirements": ["FR-04", "SEC-03", "MI-003", "MI-007", "AMB-004"],
+      "acceptance_criteria": [
+        "Документированная стратегия brute-force protection с параметрами",
+        "Конкретный TTL для «Запомнить меня»"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "security"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "Security Owner / Product Owner"
+    },
+    {
+      "local_id": "TASK-018",
+      "issue_type": "Spike",
+      "summary": "Investigation: Требования к доступности (a11y) и поддерживаемые браузеры",
+      "description": "Расследование для решения MI-005, MI-007, OQ-006, OQ-007:\n- Требуемый уровень WCAG (2.1 AA?)\n- Поддерживаемые браузеры и версии\n- Тестирование со скринридерами\n- Фокус-менеджмент требования\n\nРезультат: документ с требованиями a11y и browser support matrix.\n\nBlockers: TASK-009, TASK-010",
+      "source_requirements": ["UX-01", "UX-04", "MI-005", "MI-007"],
+      "acceptance_criteria": [
+        "Документированные требования a11y (WCAG уровень) и browser support matrix"
+      ],
+      "dependencies": [],
+      "priority": "Medium",
+      "blockers": [],
+      "labels": ["login-page", "investigation", "accessibility"],
+      "story_points": null,
+      "requires_human_decision": true,
+      "decision_needed_from": "UX Designer / Frontend Lead"
+    }
+  ],
+  "summary": {
+    "total_tasks": 18,
+    "by_type": {
+      "Story": 7,
+      "Task": 7,
+      "Spike": 8
+    },
+    "by_priority": {
+      "High": 6,
+      "Requires Decision": 12
+    },
+    "requires_human_decision": 10,
+    "blocked_by_missing_info": 14,
+    "traceability_coverage": "100% - все REQ/BR покрыты задачами"
+  }
+}

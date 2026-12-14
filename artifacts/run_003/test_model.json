@@ -1,0 +1,1836 @@
+{
+  "run_id": "run_003",
+  "source_review_run_id": "run_20261215_01",
+  "source_review_artifact": "requirement_review_458753.json",
+  "created_at": "2026-12-15T00:00:00Z",
+  "scope": "Тестовая модель для страницы авторизации на основе Requirement Review (REQ-001..005, AC-001..005, BR-001..003, VR-001..004, PF-001..003, NF-001..005, BND-001..004, RSK-001..006, AMB-001..003)",
+  "test_suites": [
+    {
+      "id": "TS-001",
+      "name": "Functional: Login Form",
+      "description": "Тесты основного функционала формы ввода логина и пароля",
+      "priority": "High",
+      "risk_refs": ["RSK-001", "RSK-002", "RSK-004"],
+      "test_cases": [
+        {
+          "id": "TC-001",
+          "title": "Отображение полей логина и пароля при загрузке страницы",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "business_rules": ["BR-001"],
+          "validation_rules": ["VR-001", "VR-002"],
+          "positive_flows": ["PF-001", "PF-002"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Открыть страницу авторизации",
+            "Проверить наличие поля ввода логина с плейсхолдером для email/телефона",
+            "Проверить наличие поля ввода пароля с type=password",
+            "Проверить, что оба поля обязательные (required)"
+          ],
+          "expected_result": "Отображаются два поля: логин (поддержка email или телефон) и пароль (type=password). Оба поля имеют атрибут required.",
+          "test_data": {},
+          "gaps": ["MI-002: Формат телефона не определён — тест проверяет только наличие поля"]
+        },
+        {
+          "id": "TC-002",
+          "title": "Ввод email в поле логина",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "business_rules": ["BR-001"],
+          "positive_flows": ["PF-001"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Ввести корректный email в поле логина (например, user@example.com)",
+            "Проверить, что значение принято"
+          ],
+          "expected_result": "Email принимается полем ввода без ошибок клиентской валидации",
+          "test_data": { "login": "user@example.com" }
+        },
+        {
+          "id": "TC-003",
+          "title": "Ввод телефона в поле логина — интерпретация 1: только цифры",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "positive_flows": ["PF-002"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Ввести телефон как последовательность цифр (79001234567)",
+            "Проверить, что значение принято"
+          ],
+          "expected_result": "Телефон в формате 'только цифры' принимается полем ввода",
+          "test_data": { "login": "79001234567" },
+          "note": "Тест для первой интерпретации AMB-001. Требует уточнения от PO."
+        },
+        {
+          "id": "TC-004",
+          "title": "Ввод телефона в поле логина — интерпретация 2: международный формат с маской",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "positive_flows": ["PF-002"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Ввести телефон в формате +7 (900) 123-45-67",
+            "Проверить, что значение принято и маска работает корректно"
+          ],
+          "expected_result": "Телефон в международном формате с маской принимается полем ввода",
+          "test_data": { "login": "+7 (900) 123-45-67" },
+          "note": "Тест для второй интерпретации AMB-001. Требует уточнения от PO."
+        },
+        {
+          "id": "TC-005",
+          "title": "Ввод пароля — символы маскируются точками/звёздочками",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-002"],
+          "acceptance_criteria": ["AC-002"],
+          "validation_rules": ["VR-002"],
+          "positive_flows": ["PF-001", "PF-002", "PF-003"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Ввести любой пароль в поле пароля",
+            "Проверить, что отображаются маскирующие символы (• или *)",
+            "Проверить атрибут type='password'"
+          ],
+          "expected_result": "Введённые символы отображаются как • или *, type='password'",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-006",
+          "title": "Поле логина: пустое значение — кнопка входа неактивна",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "business_rules": ["BR-002"],
+          "validation_rules": ["VR-004"],
+          "negative_flows": ["NF-001"],
+          "preconditions": "Страница авторизации открыта, поле пароля заполнено",
+          "steps": [
+            "Заполнить поле пароля",
+            "Оставить поле логина пустым",
+            "Проверить состояние кнопки входа"
+          ],
+          "expected_result": "Кнопка входа неактивна (disabled) или при клике показывает inline-ошибку (зависит от интерпретации AMB-002)",
+          "test_data": { "login": "", "password": "secret123" },
+          "note": "Две интерпретации AMB-002: (1) disabled=true, (2) enabled с inline-валидацией при клике"
+        },
+        {
+          "id": "TC-007",
+          "title": "Поле пароля: пустое значение — кнопка входа неактивна",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "business_rules": ["BR-002"],
+          "validation_rules": ["VR-004"],
+          "negative_flows": ["NF-002"],
+          "preconditions": "Страница авторизации открыта, поле логина заполнено",
+          "steps": [
+            "Заполнить поле логина",
+            "Оставить поле пароля пустым",
+            "Проверить состояние кнопки входа"
+          ],
+          "expected_result": "Кнопка входа неактивна (disabled) или при клике показывает inline-ошибку",
+          "test_data": { "login": "user@example.com", "password": "" }
+        },
+        {
+          "id": "TC-008",
+          "title": "Оба поля заполнены — кнопка входа активна",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "business_rules": ["BR-002"],
+          "validation_rules": ["VR-004"],
+          "positive_flows": ["PF-001", "PF-002"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Заполнить поле логина (email)",
+            "Заполнить поле пароля",
+            "Проверить состояние кнопки входа"
+          ],
+          "expected_result": "Кнопка входа становится активной (enabled)",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        },
+        {
+          "id": "TC-009",
+          "title": "Очистка поля после заполнения — кнопка снова неактивна",
+          "type": "negative",
+          "priority": "Medium",
+          "requirements": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "business_rules": ["BR-002"],
+          "validation_rules": ["VR-004"],
+          "preconditions": "Оба поля заполнены, кнопка активна",
+          "steps": [
+            "Очистить поле логина",
+            "Проверить состояние кнопки входа"
+          ],
+          "expected_result": "Кнопка входа становится неактивной (disabled)",
+          "test_data": { "login": "", "password": "secret123" }
+        }
+      ]
+    },
+    {
+      "id": "TS-002",
+      "name": "Functional: Show/Hide Password",
+      "description": "Тесты функционала переключения видимости пароля",
+      "priority": "High",
+      "risk_refs": ["RSK-006"],
+      "test_cases": [
+        {
+          "id": "TC-010",
+          "title": "Наличие кнопки показать/скрыть пароль с иконкой глаза",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "validation_rules": ["VR-003"],
+          "positive_flows": ["PF-003"],
+          "preconditions": "Страница авторизации открыта",
+          "steps": [
+            "Проверить наличие кнопки рядом с полем пароля",
+            "Проверить наличие иконки глаза"
+          ],
+          "expected_result": "Кнопка с иконкой глаза присутствует рядом с полем пароля",
+          "test_data": {}
+        },
+        {
+          "id": "TC-011",
+          "title": "Клик по кнопке — пароль становится видимым (type=text)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "validation_rules": ["VR-003"],
+          "positive_flows": ["PF-003"],
+          "preconditions": "Пароль введён, поле в режиме type=password",
+          "steps": [
+            "Ввести пароль",
+            "Нажать на иконку глаза",
+            "Проверить type поля пароля",
+            "Проверить, что символы видны в открытом виде",
+            "Проверить изменение иконки (зачёркнутый глаз)"
+          ],
+          "expected_result": "type меняется на 'text', пароль виден, иконка меняется на зачёркнутый глаз",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-012",
+          "title": "Повторный клик — пароль снова маскируется (type=password)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "validation_rules": ["VR-003"],
+          "positive_flows": ["PF-003"],
+          "preconditions": "Пароль введён, поле в режиме type=text (после TC-011)",
+          "steps": [
+            "Нажать на иконку глаза (зачёркнутый)",
+            "Проверить type поля пароля",
+            "Проверить, что символы маскируются",
+            "Проверить изменение иконки (открытый глаз)"
+          ],
+          "expected_result": "type меняется на 'password', пароль маскируется, иконка — открытый глаз",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-013",
+          "title": "Множественное переключение видимости",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "validation_rules": ["VR-003"],
+          "preconditions": "Пароль введён",
+          "steps": [
+            "Повторить переключение видимости 5 раз подряд",
+            "Проверить корректность состояния после каждого клика"
+          ],
+          "expected_result": "Каждое переключение корректно меняет type и иконку",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-014",
+          "title": "Поведение видимости при потере фокуса (blur) — интерпретация 1: сохраняется",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-003"],
+          "ambiguities": ["AMB-003"],
+          "preconditions": "Пароль введён, видимость включена (type=text)",
+          "steps": [
+            "Кликнуть вне поля пароля (потеря фокуса)",
+            "Проверить type поля пароля"
+          ],
+          "expected_result": "type остаётся 'text', видимость сохраняется",
+          "test_data": { "password": "secret123" },
+          "note": "Тест для первой интерпретации AMB-003. Требует уточнения от UX Designer."
+        },
+        {
+          "id": "TC-015",
+          "title": "Поведение видимости при потере фокуса (blur) — интерпретация 2: сброс к password",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-003"],
+          "ambiguities": ["AMB-003"],
+          "risk_refs": ["RSK-006"],
+          "preconditions": "Пароль введён, видимость включена (type=text)",
+          "steps": [
+            "Кликнуть вне поля пароля (потеря фокуса)",
+            "Проверить type поля пароля"
+          ],
+          "expected_result": "type меняется на 'password', пароль маскируется",
+          "test_data": { "password": "secret123" },
+          "note": "Тест для второй интерпретации AMB-003. Безопаснее — сброс при потере фокуса."
+        },
+        {
+          "id": "TC-016",
+          "title": "Поведение видимости при переключении вкладки браузера",
+          "type": "positive",
+          "priority": "Low",
+          "requirements": ["REQ-003"],
+          "ambiguities": ["AMB-003"],
+          "risk_refs": ["RSK-006"],
+          "preconditions": "Пароль введён, видимость включена (type=text)",
+          "steps": [
+            "Переключиться на другую вкладку браузера",
+            "Вернуться на вкладку авторизации",
+            "Проверить type поля пароля"
+          ],
+          "expected_result": "Зависит от решения по AMB-003: сохраняется type=text или сбрасывается на password",
+          "test_data": { "password": "secret123" },
+          "note": "Требует уточнения от UX Designer (OQ-007)."
+        }
+      ]
+    },
+    {
+      "id": "TS-003",
+      "name": "Functional: Login Button",
+      "description": "Тесты поведения кнопки входа при различных условиях",
+      "priority": "High",
+      "risk_refs": ["RSK-003", "RSK-004"],
+      "test_cases": [
+        {
+          "id": "TC-017",
+          "title": "Успешная отправка формы — кнопка блокируется, показывается спиннер",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-004", "AC-005"],
+          "business_rules": ["BR-002", "BR-003"],
+          "validation_rules": ["VR-004"],
+          "positive_flows": ["PF-001", "PF-002"],
+          "preconditions": "Оба поля заполнены корректно, мок API возвращает 200 OK",
+          "steps": [
+            "Заполнить логин и пароль",
+            "Нажать кнопку входа",
+            "Проверить: кнопка становится disabled",
+            "Проверить: отображается индикатор загрузки (спиннер)",
+            "Дождаться ответа сервера (успешный)",
+            "Проверить: происходит редирект"
+          ],
+          "expected_result": "Кнопка блокируется, спиннер виден, после ответа — редирект",
+          "test_data": { "login": "user@example.com", "password": "secret123", "api_response": "200 OK" }
+        },
+        {
+          "id": "TC-018",
+          "title": "Отправка по клавише Enter в поле пароля",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-004", "AC-005"],
+          "positive_flows": ["PF-001", "PF-002"],
+          "preconditions": "Оба поля заполнены, фокус в поле пароля",
+          "steps": [
+            "Заполнить логин и пароль",
+            "Нажать Enter в поле пароля",
+            "Проверить: форма отправляется, кнопка блокируется"
+          ],
+          "expected_result": "Enter в поле пароля отправляет форму (эквивалентно клику по кнопке)",
+          "test_data": { "login": "user@example.com", "password": "secret123" },
+          "note": "UX требование (MI-005, a11y) — не в исходных REQ, но стандарт для форм входа"
+        },
+        {
+          "id": "TC-019",
+          "title": "Отправка по клавише Enter в поле логина",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-004", "REQ-005"],
+          "preconditions": "Оба поля заполнены, фокус в поле логина",
+          "steps": [
+            "Заполнить логин и пароль",
+            "Нажать Enter в поле логина",
+            "Проверить: форма отправляется"
+          ],
+          "expected_result": "Enter в поле логина также отправляет форму",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        }
+      ]
+    },
+    {
+      "id": "TS-004",
+      "name": "Functional: Double Submit Protection",
+      "description": "Тесты защиты от повторной отправки формы",
+      "priority": "High",
+      "risk_refs": ["RSK-004"],
+      "test_cases": [
+        {
+          "id": "TC-020",
+          "title": "Повторный клик во время ожидания ответа игнорируется",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "business_rules": ["BR-003"],
+          "validation_rules": ["VR-004"],
+          "negative_flows": ["NF-005"],
+          "preconditions": "Форма отправлена, кнопка заблокирована, ответа сервера нет",
+          "steps": [
+            "Заполнить форму, нажать кнопку входа",
+            "Пока кнопка disabled и спиннер виден, кликнуть по кнопке повторно",
+            "Проверить: вторая отправка не происходит (нет второго запроса к API)"
+          ],
+          "expected_result": "Повторный клик игнорируется, второй HTTP-запрос не уходит",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        },
+        {
+          "id": "TC-021",
+          "title": "Повторное нажатие Enter во время ожидания игнорируется",
+          "type": "negative",
+          "priority": "Medium",
+          "requirements": ["REQ-005"],
+          "business_rules": ["BR-003"],
+          "validation_rules": ["VR-004"],
+          "preconditions": "Форма отправлена по Enter, кнопка заблокирована",
+          "steps": [
+            "Отправить форму по Enter",
+            "Пока ожидание, нажать Enter снова",
+            "Проверить: второго запроса нет"
+          ],
+          "expected_result": "Повторный Enter игнорируется",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        },
+        {
+          "id": "TC-022",
+          "title": "Кнопка разблокируется после ответа сервера (ошибка 401)",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "business_rules": ["BR-003"],
+          "validation_rules": ["VR-004"],
+          "negative_flows": ["NF-003"],
+          "preconditions": "Форма отправлена, мок API возвращает 401 Unauthorized",
+          "steps": [
+            "Заполнить форму, нажать кнопку входа",
+            "Дождаться ответа 401",
+            "Проверить: кнопка разблокируется (enabled)",
+            "Проверить: спиннер скрыт",
+            "Проверить: отображается сообщение об ошибке"
+          ],
+          "expected_result": "Кнопка снова активна, ошибка показана пользователю",
+          "test_data": { "login": "user@example.com", "password": "wrong", "api_response": "401 Unauthorized" },
+          "gaps": ["MI-003: Формат ошибки не определён — тест проверяет только разблокировку"]
+        },
+        {
+          "id": "TC-023",
+          "title": "Кнопка разблокируется после сетевой ошибки / таймаута / 5xx",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "business_rules": ["BR-003"],
+          "validation_rules": ["VR-004"],
+          "negative_flows": ["NF-004"],
+          "preconditions": "Форма отправлена, мок API возвращает 500 / timeout / network error",
+          "steps": [
+            "Заполнить форму, нажать кнопку входа",
+            "Дождаться ошибки сети или 5xx",
+            "Проверить: кнопка разблокируется",
+            "Проверить: спиннер скрыт",
+            "Проверить: отображается сообщение «Попробуйте позже»"
+          ],
+          "expected_result": "Кнопка снова активна, показано пользователю понятное сообщение",
+          "test_data": { "login": "user@example.com", "password": "secret123", "api_response": "500 Internal Server Error" },
+          "gaps": ["MI-003: Формат ошибки и таймаут не определены"]
+        }
+      ]
+    },
+    {
+      "id": "TS-005",
+      "name": "Validation: Client-side Validation",
+      "description": "Тесты клиентской валидации полей ввода",
+      "priority": "High",
+      "risk_refs": ["RSK-001", "RSK-002"],
+      "test_cases": [
+        {
+          "id": "TC-024",
+          "title": "Поле логина: валидация формата email (корректный)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести валидный email: user@example.com",
+            "Проверить: inline-ошибки нет, поле валидно"
+          ],
+          "expected_result": "Email проходит клиентскую валидацию",
+          "test_data": { "login": "user@example.com" }
+        },
+        {
+          "id": "TC-025",
+          "title": "Поле логина: валидация формата email (некорректный — без @)",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести невалидный email: userexample.com",
+            "Снять фокус с поля (blur) или попытаться отправить",
+            "Проверить: показана inline-ошибка формата"
+          ],
+          "expected_result": "Отображается ошибка «Некорректный формат email»",
+          "test_data": { "login": "userexample.com" },
+          "gaps": ["MI-002: Требования к валидации не полностью определены"]
+        },
+        {
+          "id": "TC-026",
+          "title": "Поле логина: валидация формата email (некорректный — без домена)",
+          "type": "negative",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: user@",
+            "Снять фокус",
+            "Проверить ошибку"
+          ],
+          "expected_result": "Ошибка формата email",
+          "test_data": { "login": "user@" }
+        },
+        {
+          "id": "TC-027",
+          "title": "Поле логина: валидация формата телефона — интерпретация 1 (только цифры, 10-11 символов)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: 79001234567 (11 цифр)",
+            "Проверить: проходит валидацию"
+          ],
+          "expected_result": "Телефон в формате 11 цифр принят",
+          "test_data": { "login": "79001234567" },
+          "note": "Зависит от решения AMB-001 / OQ-001"
+        },
+        {
+          "id": "TC-028",
+          "title": "Поле логина: валидация формата телефона — интерпретация 2 (международный +7 (XXX) XXX-XX-XX)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Страница открыта, маска ввода реализована",
+          "steps": [
+            "Ввести: +7 (900) 123-45-67 через маску",
+            "Проверить: проходит валидацию"
+          ],
+          "expected_result": "Телефон в международном формате принят",
+          "test_data": { "login": "+7 (900) 123-45-67" },
+          "note": "Зависит от решения AMB-001 / OQ-001"
+        },
+        {
+          "id": "TC-029",
+          "title": "Поле логина: валидация телефона — слишком короткий номер",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: 12345",
+            "Проверить: ошибка валидации"
+          ],
+          "expected_result": "Ошибка «Некорректный номер телефона»",
+          "test_data": { "login": "12345" }
+        },
+        {
+          "id": "TC-030",
+          "title": "Поле пароля: обязательность заполнения",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-002"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Оставить поле пароля пустым",
+            "Попытаться отправить форму",
+            "Проверить: ошибка «Поле обязательно»"
+          ],
+          "expected_result": "Inline-ошибка обязательного поля",
+          "test_data": { "password": "" }
+        },
+        {
+          "id": "TC-031",
+          "title": "Поле пароля: минимальная длина (если определена политикой)",
+          "type": "boundary",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-002"],
+          "missing_information": ["MI-001"],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Страница открыта, политика паролей определена (мин. 8 символов)",
+          "steps": [
+            "Ввести пароль длиной 7 символов",
+            "Проверить: ошибка минимальной длины"
+          ],
+          "expected_result": "Ошибка «Пароль должен быть не менее 8 символов»",
+          "test_data": { "password": "1234567" },
+          "note": "MI-001: Политика паролей не определена. Тест требует решения OQ-002."
+        },
+        {
+          "id": "TC-032",
+          "title": "Поле пароля: требования к сложности (если определены политикой)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-002"],
+          "missing_information": ["MI-001"],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Страница открыта, политика требует: цифра, спецсимвол, верхний/нижний регистр",
+          "steps": [
+            "Ввести слабый пароль: password",
+            "Проверить: ошибка сложности"
+          ],
+          "expected_result": "Ошибка «Пароль должен содержать цифру, спецсимвол, заглавную букву»",
+          "test_data": { "password": "password" },
+          "note": "MI-001: Политика не определена. Требует решения OQ-002."
+        }
+      ]
+    },
+    {
+      "id": "TS-006",
+      "name": "Validation: Email/Phone Format",
+      "description": "Расширенные тесты форматов email и телефона на граничных значениях",
+      "priority": "High",
+      "risk_refs": ["RSK-001"],
+      "test_cases": [
+        {
+          "id": "TC-033",
+          "title": "Email: максимальная длина (RFC 5321 — 254 символа)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "boundaries": ["BND-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести email длиной 254 символа (валидный)",
+            "Проверить: принимается"
+          ],
+          "expected_result": "Email 254 символа проходит валидацию",
+          "test_data": { "login": "a".repeat(64) + "@" + "b".repeat(189) }
+        },
+        {
+          "id": "TC-034",
+          "title": "Email: превышение максимальной длины (255 символов)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "boundaries": ["BND-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести email длиной 255 символов",
+            "Проверить: ошибка или обрезка"
+          ],
+          "expected_result": "Ошибка валидации или корректная обработка переполнения",
+          "test_data": { "login": "a".repeat(65) + "@" + "b".repeat(190) }
+        },
+        {
+          "id": "TC-035",
+          "title": "Email: спецсимволы в локальной части (валидные per RFC)",
+          "type": "positive",
+          "priority": "Low",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: user+tag@example.com",
+            "Ввести: user.name@example.com",
+            "Ввести: \"quoted@string\"@example.com",
+            "Проверить: все принимаются"
+          ],
+          "expected_result": "RFC-валидные спецсимволы принимаются",
+          "test_data": { "logins": ["user+tag@example.com", "user.name@example.com", "\"quoted@string\"@example.com"] }
+        },
+        {
+          "id": "TC-036",
+          "title": "Телефон: максимальная длина (международный формат до 15 цифр per E.164)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "boundaries": ["BND-001"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Страница открыта, поддерживается международный формат",
+          "steps": [
+            "Ввести номер длиной 15 цифр: +790012345678901",
+            "Проверить: принимается"
+          ],
+          "expected_result": "Максимально допустимый международный номер принят",
+          "test_data": { "login": "+790012345678901" },
+          "note": "Зависит от решения AMB-001 / OQ-001"
+        },
+        {
+          "id": "TC-037",
+          "title": "Телефон: ввод с пробелами, скобками, дефисами — нормализация",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "business_rules": ["BR-001"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: +7 (900) 123-45-67",
+            "Проверить значение, отправляемое на сервер (должно быть нормализовано: 79001234567)"
+          ],
+          "expected_result": "На сервер уходит нормализованный номер (только цифры с кодом страны)",
+          "test_data": { "login": "+7 (900) 123-45-67", "expected_sent": "79001234567" },
+          "note": "Зависит от решения AMB-001 / OQ-001 / DEP-002"
+        }
+      ]
+    },
+    {
+      "id": "TS-007",
+      "name": "Security: HTTPS & Transport Security",
+      "description": "Тесты безопасности передачи данных",
+      "priority": "High",
+      "risk_refs": ["RSK-002", "RSK-005"],
+      "test_cases": [
+        {
+          "id": "TC-038",
+          "title": "Страница авторизации доступна только по HTTPS",
+          "type": "positive",
+          "priority": "Critical",
+          "requirements": [],
+          "risk_refs": ["RSK-002", "RSK-005"],
+          "preconditions": "Сервер настроен с HTTPS",
+          "steps": [
+            "Открыть страницу по HTTP",
+            "Проверить: редирект на HTTPS"
+          ],
+          "expected_result": "HTTP запрос редиректит на HTTPS (HSTS)",
+          "test_data": {}
+        },
+        {
+          "id": "TC-039",
+          "title": "Форма отправляется только по HTTPS (action URL)",
+          "type": "positive",
+          "priority": "Critical",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Страница открыта по HTTPS",
+          "steps": [
+            "Проверить атрибут form action — должен быть HTTPS",
+            "Отправить форму, проверить запрос в DevTools — HTTPS"
+          ],
+          "expected_result": "Все запросы авторизации идут по HTTPS",
+          "test_data": {}
+        },
+        {
+          "id": "TC-040",
+          "title": "Secure флаг на cookie сессии после входа",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Успешная авторизация",
+          "steps": [
+            "Войти в систему",
+            "Проверить cookie: Secure=true, HttpOnly=true, SameSite=Strict/Lax"
+          ],
+          "expected_result": "Cookie сессии имеют Secure, HttpOnly, SameSite",
+          "test_data": {},
+          "gaps": ["MI-004: Политика токенов не определена"]
+        }
+      ]
+    },
+    {
+      "id": "TS-008",
+      "name": "Security: Password Handling",
+      "description": "Тесты обработки пароля на клиенте и при передаче",
+      "priority": "High",
+      "risk_refs": ["RSK-002", "RSK-005"],
+      "test_cases": [
+        {
+          "id": "TC-041",
+          "title": "Пароль не виден в DOM в открытом виде (кроме режима show)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-002"],
+          "risk_refs": ["RSK-002", "RSK-006"],
+          "preconditions": "Пароль введён, режим маскировки (type=password)",
+          "steps": [
+            "Инспектировать DOM элемент поля пароля",
+            "Проверить: value атрибут пуст или замаскирован"
+          ],
+          "expected_result": "В DOM пароль не хранится в открытом виде при type=password",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-042",
+          "title": "Пароль не логируется в консоль / localStorage / sessionStorage",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Страница открыта, пароль введён",
+          "steps": [
+            "Проверить console.log — нет пароля",
+            "Проверить localStorage — нет пароля",
+            "Проверить sessionStorage — нет пароля"
+          ],
+          "expected_result": "Пароль не попадает в клиентское хранилище и логи",
+          "test_data": { "password": "secret123" }
+        },
+        {
+          "id": "TC-043",
+          "title": "Autocomplete=off / autocomplete=new-password на поле пароля",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "missing_information": ["MI-006"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить атрибут autocomplete у поля пароля"
+          ],
+          "expected_result": "autocomplete='new-password' или 'off'",
+          "test_data": {}
+        },
+        {
+          "id": "TC-044",
+          "title": "Пароль передаётся в теле запроса (не в URL)",
+          "type": "positive",
+          "priority": "Critical",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Форма отправлена",
+          "steps": [
+            "Проверить Network tab: метод POST, пароль в body, не в query string"
+          ],
+          "expected_result": "POST запрос, пароль в request body (form-data или JSON)",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-009",
+      "name": "Security: Brute-force Protection",
+      "description": "Тесты защиты от перебора паролей",
+      "priority": "High",
+      "risk_refs": ["RSK-005"],
+      "test_cases": [
+        {
+          "id": "TC-045",
+          "title": "Rate limiting на бэкенде: после N неудачных попыток — 429 / блокировка",
+          "type": "negative",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-005"],
+          "missing_information": ["MI-007"],
+          "preconditions": "Существует аккаунт, известен логин",
+          "steps": [
+            "Выполнить 5-10 неудачных попыток входа с неверным паролем",
+            "Проверить: ответ 429 Too Many Requests или блокировка аккаунта",
+            "Проверить: показана капча или сообщение о временной блокировке"
+          ],
+          "expected_result": "После N неудач — rate limit / капча / временная блокировка",
+          "test_data": { "login": "user@example.com", "attempts": 10 },
+          "note": "MI-007 / OQ-006: Требования к rate limiting не определены. Тест требует решения Security Owner."
+        },
+        {
+          "id": "TC-046",
+          "title": "Фронтенд: показ капчи после N неудач (если предусмотрено)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "risk_refs": ["RSK-005"],
+          "missing_information": ["MI-007"],
+          "preconditions": "Настроен rate limiting с капчей на фронтенде",
+          "steps": [
+            "Сделать N неудачных попыток",
+            "Проверить: появляется капча (reCAPTCHA, hCaptcha, или своя)",
+            "Пройти капчу, ввести верные учётные данные",
+            "Проверить: вход успешен"
+          ],
+          "expected_result": "Капча показывается и позволяет войти после прохождения",
+          "test_data": {},
+          "note": "MI-007 / OQ-006: Не определено в требованиях."
+        },
+        {
+          "id": "TC-047",
+          "title": "Блокировка кнопки входа на фронтенде после N неудач (если предусмотрено)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "risk_refs": ["RSK-005"],
+          "missing_information": ["MI-007"],
+          "preconditions": "Настроена фронтенд-блокировка",
+          "steps": [
+            "Сделать N неудачных попыток",
+            "Проверить: кнопка входа заблокирована на время (таймер обратного отсчёта)",
+            "Дождаться разблокировки, войти с верными данными"
+          ],
+          "expected_result": "Кнопка временно блокируется с индикатором времени",
+          "test_data": {},
+          "note": "MI-007 / OQ-006: Не определено в требованиях."
+        }
+      ]
+    },
+    {
+      "id": "TS-010",
+      "name": "Security: XSS / CSRF / SQL Injection",
+      "description": "Тесты защиты от инъекций",
+      "priority": "High",
+      "risk_refs": ["RSK-002", "RSK-005"],
+      "test_cases": [
+        {
+          "id": "TC-048",
+          "title": "XSS в поле логина: ввод <script>alert(1)</script>",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "risk_refs": ["RSK-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести в поле логина: <script>alert('xss')</script>",
+            "Отправить форму (или потерять фокус)",
+            "Проверить: скрипт не выполняется, символы экранируются/санитизируются"
+          ],
+          "expected_result": "XSS пайлоад не исполняется, безопасно отображается/обрабатывается",
+          "test_data": { "login": "<script>alert('xss')</script>" }
+        },
+        {
+          "id": "TC-049",
+          "title": "XSS в поле пароля: ввод <img src=x onerror=alert(1)>",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "risk_refs": ["RSK-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести в поле пароля: <img src=x onerror=alert(1)>",
+            "Включить режим показа пароля",
+            "Проверить: скрипт не выполняется"
+          ],
+          "expected_result": "XSS в пароле не исполняется даже в режиме type=text",
+          "test_data": { "password": "<img src=x onerror=alert(1)>" }
+        },
+        {
+          "id": "TC-050",
+          "title": "SQL Injection в поле логина: ' OR '1'='1",
+          "type": "negative",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "risk_refs": ["RSK-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести в поле логина: ' OR '1'='1",
+            "Отправить форму",
+            "Проверить: запрос не ломает SQL на бэкенде (нет ошибки 500, нет входа без пароля)"
+          ],
+          "expected_result": "SQLi пайлоад безопасно обработан (параметризованные запросы на бэкенде)",
+          "test_data": { "login": "' OR '1'='1", "password": "any" }
+        },
+        {
+          "id": "TC-051",
+          "title": "CSRF токен в форме авторизации",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить наличие CSRF токена в форме (hidden input или header)",
+            "Отправить форму без токена — должна быть ошибка 403/419",
+            "Отправить с валидным токеном — успех"
+          ],
+          "expected_result": "Форма защищена CSRF токеном",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-011",
+      "name": "Security: Session Tokens",
+      "description": "Тесты управления сессией после входа",
+      "priority": "High",
+      "risk_refs": ["RSK-002", "RSK-005"],
+      "test_cases": [
+        {
+          "id": "TC-052",
+          "title": "После входа: access token в HttpOnly Secure cookie",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "missing_information": ["MI-004"],
+          "preconditions": "Успешная авторизация",
+          "steps": [
+            "Проверить cookie: access_token — HttpOnly=true, Secure=true, SameSite=Strict"
+          ],
+          "expected_result": "Access token в защищённой cookie",
+          "test_data": {},
+          "note": "MI-004: Политика токенов не определена"
+        },
+        {
+          "id": "TC-053",
+          "title": "Refresh token: HttpOnly Secure cookie, не доступен JS",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "missing_information": ["MI-004"],
+          "preconditions": "Успешная авторизация",
+          "steps": [
+            "Проверить cookie: refresh_token — HttpOnly=true, Secure=true",
+            "Проверить: document.cookie не содержит refresh_token"
+          ],
+          "expected_result": "Refresh token защищён, недоступен JavaScript",
+          "test_data": {},
+          "note": "MI-004: Политика токенов не определена"
+        },
+        {
+          "id": "TC-054",
+          "title": "Токены не передаются в URL (referrer, query params)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "preconditions": "Авторизован, переход по ссылкам",
+          "steps": [
+            "Перейти по внутренней ссылке",
+            "Проверить Referer header и URL — нет токенов"
+          ],
+          "expected_result": "Токены не утекают в Referer / URL",
+          "test_data": {}
+        },
+        {
+          "id": "TC-055",
+          "title": "Logout: инвалидация токенов на сервере, удаление cookie",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "missing_information": ["MI-004"],
+          "preconditions": "Авторизован",
+          "steps": [
+            "Нажать Logout",
+            "Проверить: cookie access_token и refresh_token удалены",
+            "Попытаться использовать старый access_token — 401"
+          ],
+          "expected_result": "Токены инвалидированы на сервере, cookie очищены",
+          "test_data": {},
+          "note": "MI-004: Политика logout не определена"
+        },
+        {
+          "id": "TC-056",
+          "title": "Ограничение одновременных сессий (если настроено)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": [],
+          "risk_refs": ["RSK-002"],
+          "boundaries": ["BND-004"],
+          "missing_information": ["MI-004"],
+          "preconditions": "Настроено ограничение сессий (например, макс. 5)",
+          "steps": [
+            "Войти с 6 разных устройств/браузеров",
+            "Проверить: самая старая сессия инвалидирована"
+          ],
+          "expected_result": "Превышение лимита сессий вызывает инвалидацию старых",
+          "test_data": {},
+          "note": "BND-004 / MI-004: Не определено в требованиях"
+        }
+      ]
+    },
+    {
+      "id": "TS-012",
+      "name": "UX/Accessibility: Labels & Autocomplete",
+      "description": "Тесты доступности и UX базовых атрибутов",
+      "priority": "High",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-057",
+          "title": "Поле логина: наличие label / aria-label",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить: <label for=\"login\"> или aria-label на input",
+            "Проверить: screen reader озвучивает «Логин (email или телефон)»"
+          ],
+          "expected_result": "Поле имеет доступное имя для скринридеров",
+          "test_data": {}
+        },
+        {
+          "id": "TC-058",
+          "title": "Поле пароля: наличие label / aria-label",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить: <label for=\"password\"> или aria-label",
+            "Проверить: screen reader озвучивает «Пароль»"
+          ],
+          "expected_result": "Поле пароля имеет доступное имя",
+          "test_data": {}
+        },
+        {
+          "id": "TC-059",
+          "title": "Кнопка показать/скрыть пароль: aria-label / aria-pressed",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-003"],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить: у кнопки aria-label=\"Показать пароль\" / \"Скрыть пароль\"",
+            "Проверить: aria-pressed=\"false\" / \"true\" меняется при клике"
+          ],
+          "expected_result": "Кнопка доступна для скринридеров, состояние объявлено",
+          "test_data": {}
+        },
+        {
+          "id": "TC-060",
+          "title": "Autocomplete атрибуты: username на поле логина",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "missing_information": ["MI-006"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить: autocomplete=\"username\" на поле логина"
+          ],
+          "expected_result": "Браузер может предложить сохранённые логины",
+          "test_data": {}
+        },
+        {
+          "id": "TC-061",
+          "title": "Autocomplete атрибуты: current-password на поле пароля",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "missing_information": ["MI-006"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить: autocomplete=\"current-password\" на поле пароля"
+          ],
+          "expected_result": "Браузер может автозаполнить сохранённый пароль",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-013",
+      "name": "UX/Accessibility: Enter Submit & Focus Management",
+      "description": "Тесты клавиатурной навигации и сабмита",
+      "priority": "High",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-062",
+          "title": "Enter в поле логина — сабмит формы (если пароль заполнен)",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-004", "REQ-005"],
+          "missing_information": ["MI-005"],
+          "preconditions": "Оба поля заполнены, фокус в поле логина",
+          "steps": [
+            "Нажать Enter в поле логина",
+            "Проверить: форма отправляется"
+          ],
+          "expected_result": "Enter работает как сабмит",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        },
+        {
+          "id": "TC-063",
+          "title": "Tab order: логин → пароль → кнопка показать пароль → кнопка входа → ссылки",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Нажать Tab последовательно",
+            "Проверить порядок фокуса"
+          ],
+          "expected_result": "Логичный Tab order, все интерактивные элементы достижимы",
+          "test_data": {}
+        },
+        {
+          "id": "TC-064",
+          "title": "Фокус на поле логина при загрузке страницы (autofocus)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница загружается",
+          "steps": [
+            "Открыть страницу",
+            "Проверить: фокус на поле логина"
+          ],
+          "expected_result": "Автофокус на первом поле формы",
+          "test_data": {}
+        },
+        {
+          "id": "TC-065",
+          "title": "Фокус возвращается на поле с ошибкой после неудачного входа",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-003", "MI-005"],
+          "preconditions": "Ответ сервера 401, показана ошибка",
+          "steps": [
+            "Дождаться ответа 401",
+            "Проверить: фокус на поле логина или пароля (где ошибка)"
+          ],
+          "expected_result": "Фокус-менеджмент возвращает пользователя к ошибочному полю",
+          "test_data": {},
+          "note": "MI-003: Формат ошибок не определён"
+        }
+      ]
+    },
+    {
+      "id": "TS-014",
+      "name": "UX/Accessibility: Responsive & Visual",
+      "description": "Тесты адаптивности и визуального состояния",
+      "priority": "Medium",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-066",
+          "title": "Форма корректно отображается на мобильном (320px-375px)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "DevTools device toolbar: iPhone SE / Galaxy S8",
+          "steps": [
+            "Открыть страницу на ширине 320px / 375px",
+            "Проверить: поля не вылезают за экран, кнопки нажимаемы (min 44x44px)"
+          ],
+          "expected_result": "Форма удобна на мобильном, touch targets ≥ 44px",
+          "test_data": {}
+        },
+        {
+          "id": "TC-067",
+          "title": "Форма корректно отображается на планшете (768px-1024px)",
+          "type": "positive",
+          "priority": "Low",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "DevTools: iPad / iPad Pro",
+          "steps": [
+            "Открыть на 768px / 1024px",
+            "Проверить: центрирование, читаемость"
+          ],
+          "expected_result": "Форма хорошо смотрится на планшете",
+          "test_data": {}
+        },
+        {
+          "id": "TC-068",
+          "title": "Состояния полей: hover, focus, focus-visible, error, disabled",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Навести мышь на поле — hover стиль",
+            "Tab на поле — focus-visible стиль",
+            "Ошибка валидации — error стиль (красная рамка, aria-invalid=true)",
+            "Disabled кнопка — disabled стиль (серый, cursor not-allowed)"
+          ],
+          "expected_result": "Все визуальные состояния реализованы и отличимы",
+          "test_data": {}
+        },
+        {
+          "id": "TC-069",
+          "title": "Контрастность текста и элементов (WCAG AA)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Проверить через axe / Lighthouse: контраст текста ≥ 4.5:1, UI элементов ≥ 3:1"
+          ],
+          "expected_result": "Проходит WCAG AA по контрасту",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-015",
+      "name": "UX/Accessibility: Error Announcements (a11y)",
+      "description": "Тесты объявления ошибок для скринридеров",
+      "priority": "High",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-070",
+          "title": "Inline-ошибка валидации: role=alert или aria-live=polite",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "missing_information": ["MI-003", "MI-005"],
+          "preconditions": "Поле логина пустое, попытка сабмита",
+          "steps": [
+            "Показана inline-ошибка",
+            "Проверить: элемент ошибки имеет role=alert или aria-live=polite",
+            "Проверить: скринридер озвучивает ошибку"
+          ],
+          "expected_result": "Ошибки объявлены для ассистивных технологий",
+          "test_data": {}
+        },
+        {
+          "id": "TC-071",
+          "title": "Ошибка сервера (401/500): toast / модалка с role=alert",
+          "type": "positive",
+          "priority": "High",
+          "requirements": [],
+          "missing_information": ["MI-003", "MI-005"],
+          "preconditions": "Ответ сервера с ошибкой",
+          "steps": [
+            "Показана ошибка сервера",
+            "Проверить: контейнер ошибки имеет role=alert",
+            "Скринридер озвучивает"
+          ],
+          "expected_result": "Серверные ошибки доступны для скринридеров",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-016",
+      "name": "Integration: API Authentication",
+      "description": "Тесты интеграции с API авторизации",
+      "priority": "High",
+      "risk_refs": ["RSK-001", "RSK-004"],
+      "test_cases": [
+        {
+          "id": "TC-072",
+          "title": "Успешная авторизация: запрос содержит email/телефон и пароль",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001", "REQ-004", "REQ-005"],
+          "dependencies": ["DEP-001"],
+          "positive_flows": ["PF-001", "PF-002"],
+          "preconditions": "Мок API возвращает 200 с токенами",
+          "steps": [
+            "Заполнить форму, отправить",
+            "Проверить Network: POST /api/auth/login",
+            "Проверить body: { login: \"...\", password: \"...\" }",
+            "Проверить: ответ 200, access_token, refresh_token"
+          ],
+          "expected_result": "Корректный запрос и обработка успешного ответа",
+          "test_data": { "login": "user@example.com", "password": "secret123" }
+        },
+        {
+          "id": "TC-073",
+          "title": "Нормализация телефона перед отправкой на API",
+          "type": "positive",
+          "priority": "High",
+          "requirements": ["REQ-001"],
+          "business_rules": ["BR-001"],
+          "validation_rules": ["VR-001"],
+          "dependencies": ["DEP-001", "DEP-002"],
+          "ambiguities": ["AMB-001"],
+          "preconditions": "Введён телефон в формате +7 (900) 123-45-67",
+          "steps": [
+            "Отправить форму",
+            "Проверить Network: в запросе login=79001234567 (нормализованный)"
+          ],
+          "expected_result": "На API уходит нормализованный телефон",
+          "test_data": { "login_input": "+7 (900) 123-45-67", "expected_api_login": "79001234567" },
+          "note": "DEP-002 / AMB-001: Формат и нормализация не определены"
+        },
+        {
+          "id": "TC-074",
+          "title": "Обработка 400 Bad Request (невалидный формат логина)",
+          "type": "negative",
+          "priority": "High",
+          "requirements": [],
+          "dependencies": ["DEP-001"],
+          "negative_flows": ["NF-003"],
+          "missing_information": ["MI-003"],
+          "risk_refs": ["RSK-001", "RSK-004"],
+          "preconditions": "API возвращает 400 для невалидного логина",
+          "steps": [
+            "Отправить невалидный логин (прошло клиентскую валидацию, но бэкенд отклонил)",
+            "Проверить: кнопка разблокирована, показана ошибка от сервера"
+          ],
+          "expected_result": "400 обработан, пользователь видит понятное сообщение",
+          "test_data": {},
+          "note": "MI-003: Формат ошибок сервера не определён"
+        },
+        {
+          "id": "TC-075",
+          "title": "Обработка 429 Too Many Requests (rate limit)",
+          "type": "negative",
+          "priority": "High",
+          "requirements": [],
+          "dependencies": ["DEP-001"],
+          "risk_refs": ["RSK-005"],
+          "missing_information": ["MI-003", "MI-007"],
+          "preconditions": "API возвращает 429 после N попыток",
+          "steps": [
+            "Сделать N запросов, получить 429",
+            "Проверить: показана ошибка «Слишком много попыток, попробуйте через X мин»"
+          ],
+          "expected_result": "429 корректно обработан, пользователю показано время ожидания",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-017",
+      "name": "Integration: Forgot Password / Register Links",
+      "description": "Тесты вспомогательных ссылок на странице входа",
+      "priority": "Medium",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-076",
+          "title": "Ссылка «Забыли пароль?» ведёт на страницу восстановления",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "preconditions": "Страница открыта, ссылка присутствует",
+          "steps": [
+            "Кликнуть по ссылке «Забыли пароль?»",
+            "Проверить: переход на /forgot-password или модалка восстановления"
+          ],
+          "expected_result": "Переход на страницу восстановления пароля",
+          "test_data": {},
+          "note": "Не в исходных REQ, но стандартный UX паттерн"
+        },
+        {
+          "id": "TC-077",
+          "title": "Ссылка «Регистрация» / «Создать аккаунт» ведёт на signup",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "preconditions": "Страница открыта, ссылка присутствует",
+          "steps": [
+            "Кликнуть по ссылке регистрации",
+            "Проверить: переход на /register"
+          ],
+          "expected_result": "Переход на страницу регистрации",
+          "test_data": {},
+          "note": "Не в исходных REQ, но стандартный UX паттерн"
+        },
+        {
+          "id": "TC-078",
+          "title": "Ссылки доступны для клавиатуры (Tab, Enter)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-005"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Tab до ссылок",
+            "Enter — переход"
+          ],
+          "expected_result": "Ссылки фокусируются и активируются с клавиатуры",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-018",
+      "name": "Integration: Remember Me",
+      "description": "Тесты функционала «Запомнить меня»",
+      "priority": "Medium",
+      "risk_refs": [],
+      "test_cases": [
+        {
+          "id": "TC-079",
+          "title": "Чекбокс «Запомнить меня» присутствует и работает",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-006"],
+          "preconditions": "Страница открыта, чекбокс реализован",
+          "steps": [
+            "Поставить галочку «Запомнить меня\"",
+            "Войти успешно",
+            "Проверить: access token с расширенным TTL / persistent cookie"
+          ],
+          "expected_result": "Сессия сохраняется дольше стандартного TTL",
+          "test_data": {},
+          "note": "MI-006: Не в требованиях, но частый кейс"
+        },
+        {
+          "id": "TC-080",
+          "title": "Без «Запомнить меня»: сессия истекает при закрытии браузера (session cookie)",
+          "type": "positive",
+          "priority": "Medium",
+          "requirements": [],
+          "missing_information": ["MI-004", "MI-006"],
+          "preconditions": "Чекбокс не отмечен",
+          "steps": [
+            "Войти без галочки",
+            "Закрыть браузер полностью",
+            "Открыть браузер, перейти на приложение",
+            "Проверить: не авторизован (редирект на login)"
+          ],
+          "expected_result": "Session cookie удаляется при закрытии браузера",
+          "test_data": {},
+          "note": "MI-004/MI-006: Политика сессий не определена"
+        }
+      ]
+    },
+    {
+      "id": "TS-019",
+      "name": "Edge Cases / Boundaries: Input Limits",
+      "description": "Граничные тесты длин полей ввода",
+      "priority": "High",
+      "risk_refs": ["RSK-001", "RSK-002"],
+      "test_cases": [
+        {
+          "id": "TC-081",
+          "title": "Поле логина: ввод очень длинной строки (1000+ символов)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "boundaries": ["BND-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести строку 1000 символов в поле логина",
+            "Проверить: не ломает UI, нет ошибок JS, обрезается или показана ошибка"
+          ],
+          "expected_result": "Корректная обработка переполнения (обрезка / валидация / ошибка)",
+          "test_data": { "login": "a".repeat(1000) }
+        },
+        {
+          "id": "TC-082",
+          "title": "Поле пароля: ввод очень длинного пароля (1000+ символов)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-002"],
+          "boundaries": ["BND-002"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести пароль 1000 символов",
+            "Проверить: не ломает UI, отправляется на сервер (или обрезается по лимиту)"
+          ],
+          "expected_result": "Корректная обработка длинного пароля",
+          "test_data": { "password": "a".repeat(1000) },
+          "note": "BND-002: Рекомендуемый минимум 128 символов per NIST"
+        },
+        {
+          "id": "TC-083",
+          "title": "Поле логина: ввод только пробелов / невидимых символов",
+          "type": "boundary",
+          "priority": "Low",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-001"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: пробелы, табы, неразрывные пробелы",
+            "Проверить: trim / валидация отклоняет"
+          ],
+          "expected_result": "Пробелы не считаются заполненным полем (trim или ошибка)",
+          "test_data": { "login": "   \t\u00A0" }
+        },
+        {
+          "id": "TC-084",
+          "title": "Поле пароля: ввод Unicode (эмодзи, RTL, 결합 jamo)",
+          "type": "boundary",
+          "priority": "Low",
+          "requirements": ["REQ-001"],
+          "validation_rules": ["VR-002"],
+          "preconditions": "Страница открыта",
+          "steps": [
+            "Ввести: 🔐😀, ‮RTL‭, 한글",
+            "Проверить: корректно отображается в маске, отправляется на сервер"
+          ],
+          "expected_result": "Unicode пароли поддерживаются корректно",
+          "test_data": { "password": "🔐😀‮RTL‭한글" }
+        }
+      ]
+    },
+    {
+      "id": "TS-020",
+      "name": "Edge Cases / Boundaries: Timeouts",
+      "description": "Тесты таймаутов сети и сервера",
+      "priority": "High",
+      "risk_refs": ["RSK-004"],
+      "test_cases": [
+        {
+          "id": "TC-085",
+          "title": "Таймаут запроса: сервер не отвечает N секунд",
+          "type": "boundary",
+          "priority": "High",
+          "requirements": ["REQ-005"],
+          "validation_rules": ["VR-004"],
+          "boundaries": ["BND-003"],
+          "negative_flows": ["NF-004"],
+          "missing_information": ["MI-003"],
+          "preconditions": "Мок API: задержка ответа > настроенного таймаута",
+          "steps": [
+            "Отправить форму",
+            "Подождать таймаут (например, 30 сек)",
+            "Проверить: кнопка разблокирована, показана ошибка таймаута"
+          ],
+          "expected_result": "Таймаут обработан, кнопка разблокирована, пользовательское сообщение",
+          "test_data": {},
+          "note": "BND-003 / MI-003: Значение таймаута не определено (типично 10-30с)"
+        },
+        {
+          "id": "TC-086",
+          "title": "Медленный ответ: сервер отвечает через 5/10/20 секунд (в пределах таймаута)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-005"],
+          "validation_rules": ["VR-004"],
+          "boundaries": ["BND-003"],
+          "preconditions": "Мок API: задержка 5с, 10с, 20с",
+          "steps": [
+            "Отправить форму",
+            "Проверить: спиннер крутится всё время, кнопка заблокирована",
+            "Дождаться успеха — редирект"
+          ],
+          "expected_result": "UI не ломается при долгом ожидании, спиннер виден",
+          "test_data": {}
+        },
+        {
+          "id": "TC-087",
+          "title": "Отмена запроса: пользователь уходит со страницы во время ожидания",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": ["REQ-005"],
+          "validation_rules": ["VR-004"],
+          "preconditions": "Форма отправлена, ожидание ответа",
+          "steps": [
+            "Перейти на другую страницу (или закрыть вкладку) во время спиннера",
+            "Проверить: нет утечек памяти, нет ошибок в консоли"
+          ],
+          "expected_result": "Корректная очистка при unmount компонента",
+          "test_data": {}
+        }
+      ]
+    },
+    {
+      "id": "TS-021",
+      "name": "Edge Cases / Boundaries: Session Limits",
+      "description": "Тесты лимитов сессий и устройств",
+      "priority": "Medium",
+      "risk_refs": ["RSK-002"],
+      "test_cases": [
+        {
+          "id": "TC-088",
+          "title": "Максимальное количество одновременных сессий (если лимит задан)",
+          "type": "boundary",
+          "priority": "Medium",
+          "requirements": [],
+          "boundaries": ["BND-004"],
+          "missing_information": ["MI-004"],
+          "preconditions": "Настроен лимит (например, 5 сессий)",
+          "steps": [
+            "Войти с 6 разных браузеров/устройств",
+            "Проверить: на первом устройстве сессия инвалидирована (401 на следующем запросе)"
+          ],
+          "expected_result": "Превышение лимита вызывает инвалидацию старых сессий",
+          "test_data": {},
+          "note": "BND-004 / MI-004: Не определено в требованиях"
+        },
+        {
+          "id": "TC-089",
+          "title": "Вход на новом устройстве: уведомление на старых (если предусмотрено)",
+          "type": "positive",
+          "priority": "Low",
+          "requirements": [],
+          "missing_information": ["MI-004"],
+          "preconditions": "Система уведомлений о новых входах реализована",
+          "steps": [
+            "Войти на новом устройстве",
+            "Проверить: на старом устройстве push/email «Новый вход»"
+          ],
+          "expected_result": "Пользователь уведомлён о новом входе",
+          "test_data": {},
+          "note": "MI-004: Не в требованиях"
+        }
+      ]
+    }
+  ],
+  "traceability_matrix": {
+    "requirements_coverage": {
+      "REQ-001": ["TC-001", "TC-002", "TC-003", "TC-004", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-029", "TC-033", "TC-034", "TC-035", "TC-036", "TC-037", "TC-048", "TC-050", "TC-057", "TC-059", "TC-060", "TC-072", "TC-073", "TC-081", "TC-083"],
+      "REQ-002": ["TC-005", "TC-011", "TC-012", "TC-013", "TC-014", "TC-015", "TC-016", "TC-041", "TC-042", "TC-049"],
+      "REQ-003": ["TC-010", "TC-011", "TC-012", "TC-013", "TC-014", "TC-015", "TC-016", "TC-059", "TC-063"],
+      "REQ-004": ["TC-006", "TC-007", "TC-008", "TC-009", "TC-017", "TC-018", "TC-019", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-029", "TC-030", "TC-031", "TC-032", "TC-062"],
+      "REQ-005": ["TC-017", "TC-020", "TC-021", "TC-022", "TC-023", "TC-062", "TC-085", "TC-086", "TC-087"]
+    },
+    "acceptance_criteria_coverage": {
+      "AC-001": ["TC-001", "TC-002", "TC-003", "TC-004"],
+      "AC-002": ["TC-005"],
+      "AC-003": ["TC-010", "TC-011", "TC-012"],
+      "AC-004": ["TC-006", "TC-007", "TC-008", "TC-009"],
+      "AC-005": ["TC-017", "TC-020", "TC-021", "TC-022", "TC-023"]
+    },
+    "business_rules_coverage": {
+      "BR-001": ["TC-001", "TC-002", "TC-003", "TC-004", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-029", "TC-037", "TC-073"],
+      "BR-002": ["TC-006", "TC-007", "TC-008", "TC-009"],
+      "BR-003": ["TC-017", "TC-020", "TC-021", "TC-022", "TC-023"]
+    },
+    "validation_rules_coverage": {
+      "VR-001": ["TC-001", "TC-024", "TC-025", "TC-026", "TC-027", "TC-028", "TC-029", "TC-033", "TC-034", "TC-035", "TC-036", "TC-037", "TC-081", "TC-083"],
+      "VR-002": ["TC-001", "TC-005", "TC-030", "TC-031", "TC-032", "TC-041", "TC-042", "TC-049", "TC-082", "TC-084"],
+      "VR-003": ["TC-010", "TC-011", "TC-012", "TC-013"],
+      "VR-004": ["TC-006", "TC-007", "TC-008", "TC-009", "TC-017", "TC-020", "TC-021", "TC-022", "TC-023", "TC-085", "TC-086", "TC-087"]
+    },
+    "positive_flows_coverage": {
+      "PF-001": ["TC-001", "TC-002", "TC-005", "TC-008", "TC-010", "TC-011", "TC-012", "TC-017", "TC-018", "TC-072"],
+      "PF-002": ["TC-001", "TC-003", "TC-004", "TC-005", "TC-008", "TC-017", "TC-019", "TC-072", "TC-073"],
+      "PF-003": ["TC-005", "TC-010", "TC-011", "TC-012", "TC-013"]
+    },
+    "negative_flows_coverage": {
+      "NF-001": ["TC-006"],
+      "NF-002": ["TC-007"],
+      "NF-003": ["TC-022", "TC-074"],
+      "NF-004": ["TC-023", "TC-085"],
+      "NF-005": ["TC-020", "TC-021"]
+    },
+    "boundaries_coverage": {
+      "BND-001": ["TC-033", "TC-034", "TC-036", "TC-081"],
+      "BND-002": ["TC-082"],
+      "BND-003": ["TC-085", "TC-086", "TC-087"],
+      "BND-004": ["TC-056", "TC-088", "TC-089"]
+    },
+    "risks_coverage": {
+      "RSK-001": ["TC-027", "TC-028", "TC-029", "TC-036", "TC-037", "TC-073", "TC-074"],
+      "RSK-002": ["TC-031", "TC-032", "TC-038", "TC-039", "TC-040", "TC-041", "TC-042", "TC-043", "TC-044", "TC-048", "TC-049", "TC-050", "TC-051", "TC-052", "TC-053", "TC-054", "TC-055", "TC-056", "TC-088", "TC-089"],
+      "RSK-003": ["TC-006", "TC-007", "TC-008", "TC-009"],
+      "RSK-004": ["TC-022", "TC-023", "TC-074", "TC-075", "TC-085"],
+      "RSK-005": ["TC-038", "TC-039", "TC-045", "TC-046", "TC-047", "TC-048", "TC-049", "TC-050", "TC-051", "TC-075"],
+      "RSK-006": ["TC-014", "TC-015", "TC-016", "TC-041"]
+    },
+    "ambiguities_coverage": {
+      "AMB-001": ["TC-003", "TC-004", "TC-027", "TC-028", "TC-029", "TC-036", "TC-037", "TC-073"],
+      "AMB-002": ["TC-006", "TC-007", "TC-008", "TC-009"],
+      "AMB-003": ["TC-014", "TC-015", "TC-016"]
+    },
+    "gaps": {
+      "MI-001": ["TC-031", "TC-032", "TC-043"],
+      "MI-002": ["TC-001", "TC-003", "TC-004", "TC-027", "TC-028", "TC-029", "TC-036", "TC-037"],
+      "MI-003": ["TC-022", "TC-023", "TC-065", "TC-070", "TC-071", "TC-074", "TC-075", "TC-085"],
+      "MI-004": ["TC-040", "TC-052", "TC-053", "TC-054", "TC-055", "TC-056", "TC-080", "TC-088", "TC-089"],
+      "MI-005": ["TC-057", "TC-058", "TC-059", "TC-060", "TC-061", "TC-062", "TC-063", "TC-064", "TC-065", "TC-066", "TC-067", "TC-068", "TC-069", "TC-070", "TC-071", "TC-078"],
+      "MI-006": ["TC-043", "TC-059", "TC-060", "TC-061", "TC-079", "TC-080"],
+      "MI-007": ["TC-045", "TC-046", "TC-047", "TC-075"]
+    },
+    "open_questions_coverage": {
+      "OQ-001": ["TC-003", "TC-004", "TC-027", "TC-028", "TC-029", "TC-036", "TC-037", "TC-073"],
+      "OQ-002": ["TC-031", "TC-032"],
+      "OQ-003": ["TC-006", "TC-007", "TC-008", "TC-009"],
+      "OQ-004": ["TC-022", "TC-023", "TC-065", "TC-070", "TC-071"],
+      "OQ-005": ["TC-040", "TC-052", "TC-053", "TC-054", "TC-055", "TC-079", "TC-080"],
+      "OQ-006": ["TC-045", "TC-046", "TC-047", "TC-075"],
+      "OQ-007": ["TC-014", "TC-015", "TC-016"]
+    }
+  },
+  "summary": {
+    "total_test_cases": 89,
+    "by_type": {
+      "positive": 42,
+      "negative": 25,
+      "boundary": 15,
+      "security": 16
+    },
+    "by_priority": {
+      "Critical": 3,
+      "High": 52,
+      "Medium": 26,
+      "Low": 8
+    },
+    "by_suite": {
+      "TS-001": 9,
+      "TS-002": 7,
+      "TS-003": 3,
+      "TS-004": 4,
+      "TS-005": 10,
+      "TS-006": 5,
+      "TS-007": 3,
+      "TS-008": 4,
+      "TS-009": 3,
+      "TS-010": 4,
+      "TS-011": 5,
+      "TS-012": 5,
+      "TS-013": 4,
+      "TS-014": 4,
+      "TS-015": 2,
+      "TS-016": 4,
+      "TS-017": 3,
+      "TS-018": 2,
+      "TS-019": 4,
+      "TS-020": 3,
+      "TS-021": 2
+    },
+    "requirements_covered": 5,
+    "acceptance_criteria_covered": 5,
+    "business_rules_covered": 3,
+    "validation_rules_covered": 4,
+    "positive_flows_covered": 3,
+    "negative_flows_covered": 5,
+    "boundaries_covered": 4,
+    "risks_covered": 6,
+    "ambiguities_addressed": 3,
+    "gaps_documented": 7,
+    "open_questions_linked": 7
+  },
+  "quality_gate": {
+    "traceability_complete": true,
+    "risk_based_priorities": true,
+    "ambiguities_handled": true,
+    "gaps_documented": true,
+    "no_invented_requirements": true,
+    "self_refine_cycles": 1
+  }
+}

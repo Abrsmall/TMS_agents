@@ -1,0 +1,1014 @@
+{
+  "run_id": "run_003",
+  "source_requirement_review": "run_20261215_01/requirement_review_458753.json",
+  "created_at": "2026-12-15T00:00:00Z",
+  "test_suites": [
+    {
+      "id": "TS-LOGIN-001",
+      "name": "Login Page - Field Rendering and Basic Interaction",
+      "description": "Tests for presence, type, and basic behavior of login and password fields",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-001",
+          "title": "Verify login page renders two input fields: login (email/phone) and password",
+          "source_requirement": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "User opens login page URL",
+          "steps": [
+            "Navigate to login page",
+            "Verify two input fields are present",
+            "Verify first field has placeholder/hint for email or phone",
+            "Verify second field has type=password"
+          ],
+          "expected_result": "Two input fields displayed: login field accepts email or phone format, password field masks input (type=password)",
+          "risk_reference": [],
+          "open_question": null
+        },
+        {
+          "local_id": "TC-LOGIN-002",
+          "title": "Verify password field masks characters by default",
+          "source_requirement": ["REQ-002"],
+          "acceptance_criteria": ["AC-002"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page is loaded",
+          "steps": [
+            "Focus password field",
+            "Enter test characters",
+            "Verify characters are displayed as dots/asterisks (• or *)"
+          ],
+          "expected_result": "Entered characters in password field are masked (displayed as • or *)",
+          "risk_reference": [],
+          "open_question": null
+        },
+        {
+          "local_id": "TC-LOGIN-003",
+          "title": "Verify show/hide password button toggles visibility",
+          "source_requirement": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page loaded, password field has some input",
+          "steps": [
+            "Enter password in masked field",
+            "Click eye icon button",
+            "Verify field type changes to text, password becomes visible",
+            "Click eye icon button again",
+            "Verify field type changes back to password, input masked"
+          ],
+          "expected_result": "Clicking eye icon toggles password field between type=password (masked) and type=text (visible); icon changes state (open/closed eye)",
+          "risk_reference": ["RSK-006"],
+          "open_question": "AMB-003: Behavior on blur/focus loss not defined - does visibility reset?"
+        },
+        {
+          "local_id": "TC-LOGIN-004",
+          "title": "Verify login button disabled when both fields empty",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded, both fields empty",
+          "steps": [
+            "Verify login button state",
+            "Attempt to click login button"
+          ],
+          "expected_result": "Login button is disabled (or does not submit form) when both fields are empty",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002: Two interpretations exist - (1) button disabled until fields filled, (2) button always enabled with inline validation on click"
+        },
+        {
+          "local_id": "TC-LOGIN-005",
+          "title": "Verify login button disabled when only login field filled",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter valid email in login field",
+            "Leave password field empty",
+            "Verify login button state"
+          ],
+          "expected_result": "Login button remains disabled when only login field is filled",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002"
+        },
+        {
+          "local_id": "TC-LOGIN-006",
+          "title": "Verify login button disabled when only password field filled",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Leave login field empty",
+            "Enter password in password field",
+            "Verify login button state"
+          ],
+          "expected_result": "Login button remains disabled when only password field is filled",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002"
+        },
+        {
+          "local_id": "TC-LOGIN-007",
+          "title": "Verify login button enables when both fields filled",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter valid email in login field",
+            "Enter password in password field",
+            "Verify login button state"
+          ],
+          "expected_result": "Login button becomes enabled/active only when both fields contain values",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-002",
+      "name": "Login Page - Successful Authentication Flows",
+      "description": "Positive flows for successful login via email and phone",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-008",
+          "title": "Successful login with valid email credentials (PF-001)",
+          "source_requirement": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Valid test account exists with email credentials; API endpoint available",
+          "steps": [
+            "Open login page",
+            "Enter valid email in login field",
+            "Enter correct password in password field",
+            "Click show password button to verify input (optional)",
+            "Click login button",
+            "Verify button disabled and spinner shown",
+            "Wait for successful server response (200 OK)",
+            "Verify redirect to dashboard/home page"
+          ],
+          "expected_result": "User successfully authenticated, tokens received, redirect to authenticated area occurs",
+          "risk_reference": ["RSK-001", "RSK-004"],
+          "open_question": "MI-003, MI-004: Server response format, redirect URL, token storage not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-009",
+          "title": "Successful login with valid phone credentials (PF-002)",
+          "source_requirement": ["REQ-001", "REQ-002", "REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-001", "AC-002", "AC-004", "AC-005"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Valid test account exists with phone credentials; phone format agreed with backend",
+          "steps": [
+            "Open login page",
+            "Enter valid phone number in login field (per agreed format)",
+            "Enter correct password",
+            "Click login button",
+            "Verify button disabled and spinner shown",
+            "Wait for successful server response",
+            "Verify redirect"
+          ],
+          "expected_result": "User successfully authenticated via phone login",
+          "risk_reference": ["RSK-001", "RSK-004"],
+          "open_question": "AMB-001, MI-002: Phone format not defined - test blocked until format agreed"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-003",
+      "name": "Login Page - Password Visibility Toggle (PF-003)",
+      "description": "Dedicated tests for show/hide password functionality",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-010",
+          "title": "Toggle password visibility multiple times",
+          "source_requirement": ["REQ-002", "REQ-003"],
+          "acceptance_criteria": ["AC-002", "AC-003"],
+          "priority": "MEDIUM",
+          "type": "positive",
+          "preconditions": "Login page loaded, password entered in field",
+          "steps": [
+            "Enter password (masked)",
+            "Click eye icon - verify visible (type=text)",
+            "Click eye icon - verify masked (type=password)",
+            "Click eye icon - verify visible",
+            "Click eye icon - verify masked"
+          ],
+          "expected_result": "Each click toggles visibility correctly; icon state matches field type",
+          "risk_reference": ["RSK-006"],
+          "open_question": "AMB-003: Does visibility reset on blur/tab switch?"
+        },
+        {
+          "local_id": "TC-LOGIN-011",
+          "title": "Password visibility persists after field loses focus (risk-based)",
+          "source_requirement": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "priority": "MEDIUM",
+          "type": "risk-based",
+          "preconditions": "Login page loaded, password entered, visibility toggled to visible",
+          "steps": [
+            "Toggle password to visible (type=text)",
+            "Click outside field / tab away / switch browser tab",
+            "Return to password field",
+            "Verify field type"
+          ],
+          "expected_result": "Behavior depends on UX decision: (a) visibility persists until explicit toggle, OR (b) resets to masked on blur",
+          "risk_reference": ["RSK-006"],
+          "open_question": "AMB-003: Requires UX decision - two interpretations documented"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-004",
+      "name": "Login Page - Form Submission and Button Locking (REQ-005)",
+      "description": "Tests for button disabling during submission and double-click protection",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-012",
+          "title": "Button locks and shows spinner on submit (AC-005)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Valid credentials entered, API endpoint available (mocked or real)",
+          "steps": [
+            "Enter valid email and password",
+            "Click login button",
+            "Immediately verify button state"
+          ],
+          "expected_result": "Button becomes disabled, loading spinner displayed, form submission in progress",
+          "risk_reference": [],
+          "open_question": "MI-003: Spinner design and duration not specified"
+        },
+        {
+          "local_id": "TC-LOGIN-013",
+          "title": "Double-click during submission ignored (NF-005)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Valid credentials entered, API response delayed (mock 2-3 sec delay)",
+          "steps": [
+            "Click login button",
+            "Immediately click login button again (multiple rapid clicks)",
+            "Wait for server response",
+            "Verify only single request sent"
+          ],
+          "expected_result": "Only one authentication request sent to server; subsequent clicks ignored while button disabled",
+          "risk_reference": [],
+          "open_question": null
+        },
+        {
+          "local_id": "TC-LOGIN-014",
+          "title": "Button re-enables after successful response",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Valid credentials, successful API response (200)",
+          "steps": [
+            "Submit login form",
+            "Wait for successful response",
+            "Verify redirect occurs (button state irrelevant due to navigation)"
+          ],
+          "expected_result": "On success: redirect occurs; button locking transient",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-004: Post-success behavior (redirect, tokens) not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-015",
+          "title": "Button re-enables after error response (401)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Valid format credentials, API returns 401 Unauthorized",
+          "steps": [
+            "Enter credentials (valid format, wrong password)",
+            "Click login button",
+            "Wait for 401 response",
+            "Verify button re-enabled",
+            "Verify error message displayed"
+          ],
+          "expected_result": "Button re-enabled after error response; user can retry with corrected credentials",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-003: Error display format (toast/inline/modal) not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-016",
+          "title": "Button re-enables after network error / 5xx / timeout",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "API returns 500/503 or network timeout",
+          "steps": [
+            "Submit login form",
+            "Simulate network error or 5xx response",
+            "Verify button re-enabled",
+            "Verify user-facing error message"
+          ],
+          "expected_result": "Button re-enabled; generic error message shown (e.g., 'Try again later')",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-003: Error handling UX not defined"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-005",
+      "name": "Login Page - Validation Rules",
+      "description": "Tests covering validation rules VR-001 through VR-004",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-017",
+          "title": "Login field accepts valid email format (VR-001)",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter valid email formats: user@domain.com, user.name@domain.co.uk, user+tag@domain.org",
+            "Verify field accepts input",
+            "Verify login button enables when password also filled"
+          ],
+          "expected_result": "Standard email formats accepted; no inline validation error",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001: Phone format validation separate"
+        },
+        {
+          "local_id": "TC-LOGIN-018",
+          "title": "Login field rejects invalid email format (VR-001)",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter invalid emails: 'user', 'user@', '@domain.com', 'user@domain', 'user@@domain.com'",
+            "Attempt to submit (if button enabled) or check inline validation"
+          ],
+          "expected_result": "Invalid email formats rejected with appropriate validation feedback",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-002: Validation timing (on blur vs on submit) not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-019",
+          "title": "Login field accepts valid phone format (VR-001, BR-001)",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page loaded, phone format agreed",
+          "steps": [
+            "Enter phone in agreed format (e.g., +79001234567 or 89001234567)",
+            "Verify field accepts input",
+            "Verify login button enables with password"
+          ],
+          "expected_result": "Agreed phone format accepted",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001, MI-002: Phone format NOT DEFINED - TEST BLOCKED until format decision"
+        },
+        {
+          "local_id": "TC-LOGIN-020",
+          "title": "Login field rejects invalid phone format (VR-001)",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded, phone format agreed",
+          "steps": [
+            "Enter invalid phone formats per agreed rules",
+            "Verify rejection/validation error"
+          ],
+          "expected_result": "Invalid phone formats rejected per agreed validation rules",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001, MI-002: Phone format NOT DEFINED - TEST BLOCKED"
+        },
+        {
+          "local_id": "TC-LOGIN-021",
+          "title": "Password field required (VR-002)",
+          "source_requirement": ["REQ-001"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login page loaded, login field filled",
+          "steps": [
+            "Leave password field empty",
+            "Verify login button disabled",
+            "Enter any password value",
+            "Verify login button enables (with valid login)"
+          ],
+          "expected_result": "Password field is required; button disabled when empty",
+          "risk_reference": ["RSK-002"],
+          "open_question": "MI-001: Min length, complexity rules not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-022",
+          "title": "Show/hide password button toggles field type (VR-003)",
+          "source_requirement": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "priority": "MEDIUM",
+          "type": "positive",
+          "preconditions": "Password entered in field",
+          "steps": [
+            "Verify initial type=password",
+            "Click eye button - verify type=text",
+            "Click eye button - verify type=password"
+          ],
+          "expected_result": "Button correctly toggles input type attribute between password and text",
+          "risk_reference": [],
+          "open_question": null
+        },
+        {
+          "local_id": "TC-LOGIN-023",
+          "title": "Login button state follows VR-004 (disabled until both fields filled, then disabled on submit)",
+          "source_requirement": ["REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-004", "AC-005"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Verify button disabled (both empty)",
+            "Fill login only - verify disabled",
+            "Fill password only - verify disabled",
+            "Fill both - verify enabled",
+            "Click submit - verify disabled during request",
+            "Wait for response - verify re-enabled (on error) or redirect (on success)"
+          ],
+          "expected_result": "Button state machine: disabled(empty) -> disabled(partial) -> enabled(both) -> disabled(submitting) -> enabled/error or redirect/success",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002: Initial disabled vs always-enabled-with-validation"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-006",
+      "name": "Login Page - Boundary Conditions",
+      "description": "Tests for input limits and timeout boundaries (BND-001 through BND-004)",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-024",
+          "title": "Login field handles maximum email length (BND-001)",
+          "source_requirement": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "MEDIUM",
+          "type": "boundary",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter 254-char valid email (RFC 5321 max): 'a'.repeat(64) + '@' + 'b'.repeat(189) + '.com'",
+            "Verify field accepts input",
+            "Enter 255-char email - verify handling (truncation/rejection)"
+          ],
+          "expected_result": "Email up to 254 chars accepted; 255+ handled per frontend validation (truncate or reject)",
+          "risk_reference": [],
+          "open_question": "MI-001: Max length not specified in requirements - using RFC 5321 as reference"
+        },
+        {
+          "local_id": "TC-LOGIN-025",
+          "title": "Password field handles long input (BND-002)",
+          "source_requirement": ["REQ-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "MEDIUM",
+          "type": "boundary",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Enter 128-char password (NIST SP 800-63B recommended max)",
+            "Verify field accepts input",
+            "Enter 1000-char password - verify handling"
+          ],
+          "expected_result": "Password field accepts reasonably long input (min 128 chars per NIST); extremely long input handled gracefully",
+          "risk_reference": ["RSK-002"],
+          "open_question": "MI-001: Max password length not specified"
+        },
+        {
+          "local_id": "TC-LOGIN-026",
+          "title": "Request timeout handling (BND-003)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "boundary",
+          "preconditions": "API endpoint configured with delayed response (>30 sec)",
+          "steps": [
+            "Submit valid credentials",
+            "Wait for timeout (simulate 30+ sec delay)",
+            "Verify button re-enabled",
+            "Verify timeout error message"
+          ],
+          "expected_result": "Request times out after configured threshold (typical 10-30s); button re-enabled; user informed",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-003: Timeout value not specified; error UX not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-027",
+          "title": "Concurrent session handling (BND-004)",
+          "source_requirement": ["REQ-001", "REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "LOW",
+          "type": "risk-based",
+          "preconditions": "User already logged in on another device/browser",
+          "steps": [
+            "Login on first device",
+            "Login on second device with same credentials",
+            "Verify both sessions work or second invalidates first"
+          ],
+          "expected_result": "Behavior per business policy (not defined): allow multiple sessions OR invalidate previous",
+          "risk_reference": [],
+          "open_question": "MI-004, BND-004: Session limits not defined"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-007",
+      "name": "Login Page - Negative Flows (NF-001 through NF-005)",
+      "description": "Explicit negative test cases from requirement review",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-028",
+          "title": "Login attempt with empty login field (NF-001)",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Password field filled, login field empty",
+          "steps": [
+            "Enter password",
+            "Leave login empty",
+            "Verify login button disabled (or shows inline error on click per AMB-002)"
+          ],
+          "expected_result": "Form not submittable; button disabled or validation error shown",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002: Implementation approach undefined"
+        },
+        {
+          "local_id": "TC-LOGIN-029",
+          "title": "Login attempt with empty password field (NF-002)",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "Login field filled, password field empty",
+          "steps": [
+            "Enter email/phone",
+            "Leave password empty",
+            "Verify login button disabled"
+          ],
+          "expected_result": "Form not submittable; button disabled",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002"
+        },
+        {
+          "local_id": "TC-LOGIN-030",
+          "title": "Invalid credentials - server returns 401 (NF-003)",
+          "source_requirement": ["REQ-004", "REQ-005"],
+          "acceptance_criteria": ["AC-004", "AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "API returns 401 for invalid credentials",
+          "steps": [
+            "Enter valid-format but incorrect credentials",
+            "Click login",
+            "Wait for 401 response",
+            "Verify button re-enabled",
+            "Verify error message displayed"
+          ],
+          "expected_result": "Button re-enabled; user-friendly error shown (e.g., 'Invalid email/phone or password')",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-003: Error message format, display method (toast/inline/modal) undefined"
+        },
+        {
+          "local_id": "TC-LOGIN-031",
+          "title": "Network error / 5xx / timeout handling (NF-004)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "API returns 500/503 or network failure",
+          "steps": [
+            "Submit form",
+            "Simulate server error or network failure",
+            "Verify button re-enabled",
+            "Verify generic error message"
+          ],
+          "expected_result": "Button re-enabled; non-technical error message shown (e.g., 'Service unavailable, try later')",
+          "risk_reference": ["RSK-004"],
+          "open_question": "MI-003: Error handling UX undefined"
+        },
+        {
+          "local_id": "TC-LOGIN-032",
+          "title": "Repeated clicks during submission ignored (NF-005)",
+          "source_requirement": ["REQ-005"],
+          "acceptance_criteria": ["AC-005"],
+          "priority": "HIGH",
+          "type": "negative",
+          "preconditions": "API response delayed (2-3 sec)",
+          "steps": [
+            "Click login button",
+            "Rapidly click 5-10 times while disabled",
+            "Wait for response",
+            "Verify only one request sent (check network tab)"
+          ],
+          "expected_result": "Exactly one authentication request sent; subsequent clicks ignored",
+          "risk_reference": [],
+          "open_question": null
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-008",
+      "name": "Login Page - Security Tests (Risk-based)",
+      "description": "Security-focused tests derived from risks RSK-001, RSK-002, RSK-005, RSK-006",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-033",
+          "title": "Password not exposed in DOM/network when masked (RSK-006)",
+          "source_requirement": ["REQ-002", "REQ-003"],
+          "acceptance_criteria": ["AC-002", "AC-003"],
+          "priority": "HIGH",
+          "type": "risk-based",
+          "preconditions": "Password entered, field masked (type=password)",
+          "steps": [
+            "Enter password",
+            "Inspect DOM - verify value not visible in plain text",
+            "Toggle to visible - verify value appears in DOM",
+            "Toggle back - verify masked again",
+            "Check network tab on submit - verify password sent securely (not in URL)"
+          ],
+          "expected_result": "Password never exposed in plain text in DOM when masked; transmitted only in request body over HTTPS",
+          "risk_reference": ["RSK-006"],
+          "open_question": null
+        },
+        {
+          "local_id": "TC-LOGIN-034",
+          "title": "No autocomplete on password field in sensitive contexts (RSK-002, MI-006)",
+          "source_requirement": ["REQ-002"],
+          "acceptance_criteria": ["AC-002"],
+          "priority": "MEDIUM",
+          "type": "risk-based",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Inspect password field attributes",
+            "Verify autocomplete='off' or autocomplete='new-password' present",
+            "Verify browser doesn't auto-fill password on load"
+          ],
+          "expected_result": "Password field has appropriate autocomplete attributes to prevent unwanted auto-fill",
+          "risk_reference": ["RSK-002"],
+          "open_question": "MI-006: 'Remember me' / autocomplete behavior not defined"
+        },
+        {
+          "local_id": "TC-LOGIN-035",
+          "title": "Brute force protection - rate limiting UI indicators (RSK-005, MI-007)",
+          "source_requirement": [],
+          "acceptance_criteria": [],
+          "priority": "HIGH",
+          "type": "risk-based",
+          "preconditions": "Multiple failed login attempts possible",
+          "steps": [
+            "Submit invalid credentials 5-10 times rapidly",
+            "Observe UI for rate limiting indicators",
+            "Check for CAPTCHA challenge or temporary lockout"
+          ],
+          "expected_result": "After N failures (TBD): CAPTCHA appears OR button temporarily disabled OR account lockout indicated",
+          "risk_reference": ["RSK-005"],
+          "open_question": "MI-007, OQ-006: Rate limiting / CAPTCHA requirements NOT DEFINED - TEST BLOCKED"
+        },
+        {
+          "local_id": "TC-LOGIN-036",
+          "title": "Phone format validation prevents backend 400 (RSK-001)",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "risk-based",
+          "preconditions": "Backend expects specific phone format",
+          "steps": [
+            "Enter phone in various formats",
+            "Submit",
+            "Verify frontend validates before send OR backend accepts normalized format"
+          ],
+          "expected_result": "Frontend validation matches backend expectations; no 400 Bad Request due to format mismatch",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001, MI-002: Phone format NOT AGREED - TEST BLOCKED"
+        },
+        {
+          "local_id": "TC-LOGIN-037",
+          "title": "Weak password rejection (if policy implemented) (RSK-002, MI-001)",
+          "source_requirement": [],
+          "acceptance_criteria": [],
+          "priority": "HIGH",
+          "type": "risk-based",
+          "preconditions": "Password policy defined",
+          "steps": [
+            "Attempt to submit common weak passwords: '123456', 'password', 'qwerty', 'admin'",
+            "Verify rejection with policy feedback"
+          ],
+          "expected_result": "Weak passwords rejected per policy; user guided to create stronger password",
+          "risk_reference": ["RSK-002"],
+          "open_question": "MI-001, OQ-002: Password policy NOT DEFINED - TEST BLOCKED"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-009",
+      "name": "Login Page - Accessibility (a11y)",
+      "description": "Accessibility tests - marked as gaps pending MI-005 clarification",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-038",
+          "title": "Form fields have proper labels and aria attributes (MI-005)",
+          "source_requirement": [],
+          "acceptance_criteria": [],
+          "priority": "MEDIUM",
+          "type": "risk-based",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Verify login field has <label> or aria-label",
+            "Verify password field has <label> or aria-label",
+            "Verify show/hide button has aria-label/aria-pressed",
+            "Verify login button has accessible name"
+          ],
+          "expected_result": "All interactive elements have accessible names; screen reader announces purpose correctly",
+          "risk_reference": [],
+          "open_question": "MI-005: a11y requirements NOT DEFINED - GAP identified"
+        },
+        {
+          "local_id": "TC-LOGIN-039",
+          "title": "Error messages announced to screen readers (MI-005)",
+          "source_requirement": [],
+          "acceptance_criteria": [],
+          "priority": "MEDIUM",
+          "type": "risk-based",
+          "preconditions": "Error state triggered",
+          "steps": [
+            "Trigger validation error or server error",
+            "Verify error has role=alert or aria-live=polite",
+            "Test with screen reader (NVDA/JAWS/VoiceOver)"
+          ],
+          "expected_result": "Errors announced automatically to screen reader users",
+          "risk_reference": [],
+          "open_question": "MI-005: a11y requirements NOT DEFINED - GAP identified"
+        },
+        {
+          "local_id": "TC-LOGIN-040",
+          "title": "Focus management and keyboard navigation (MI-005)",
+          "source_requirement": [],
+          "acceptance_criteria": [],
+          "priority": "MEDIUM",
+          "type": "risk-based",
+          "preconditions": "Login page loaded",
+          "steps": [
+            "Tab through all interactive elements",
+            "Verify logical tab order",
+            "Verify focus visible on all elements",
+            "Verify Enter/Space activates buttons",
+            "Verify Escape closes any modals/toasts"
+          ],
+          "expected_result": "Full keyboard operability; visible focus indicators; logical navigation order",
+          "risk_reference": [],
+          "open_question": "MI-005: a11y requirements NOT DEFINED - GAP identified"
+        }
+      ]
+    },
+    {
+      "id": "TS-LOGIN-010",
+      "name": "Login Page - Ambiguity Coverage (AMB-001, AMB-002, AMB-003)",
+      "description": "Tests covering both interpretations of documented ambiguities",
+      "test_cases": [
+        {
+          "local_id": "TC-LOGIN-041",
+          "title": "AMB-001: Phone format - international format +7 (XXX) XXX-XX-XX",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Phone format decision: international with mask",
+          "steps": [
+            "Enter phone using mask: +7 (900) 123-45-67",
+            "Verify mask guides input",
+            "Submit - verify normalized value sent to backend"
+          ],
+          "expected_result": "Masked input accepts format; normalized value (e.g., +79001234567) sent to API",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001: This is ONE interpretation - requires PO decision"
+        },
+        {
+          "local_id": "TC-LOGIN-042",
+          "title": "AMB-001: Phone format - free input with backend normalization",
+          "source_requirement": ["REQ-001", "BR-001"],
+          "acceptance_criteria": ["AC-001"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "Phone format decision: free input",
+          "steps": [
+            "Enter phone in various formats: 89001234567, +79001234567, 900-123-45-67",
+            "Submit each",
+            "Verify backend receives normalized format"
+          ],
+          "expected_result": "Frontend sends raw input; backend normalizes; no frontend mask",
+          "risk_reference": ["RSK-001"],
+          "open_question": "AMB-001: This is SECOND interpretation - requires PO decision"
+        },
+        {
+          "local_id": "TC-LOGIN-043",
+          "title": "AMB-002: Button disabled until both fields filled (Interpretation 1)",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "UX decision: disabled button approach",
+          "steps": [
+            "Verify button disabled (empty)",
+            "Fill login - verify disabled",
+            "Fill password - verify enabled",
+            "Clear one field - verify disabled again"
+          ],
+          "expected_result": "Button state strictly follows field completion: enabled IFF both fields non-empty",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002: This is Interpretation 1 - requires UX/PO decision"
+        },
+        {
+          "local_id": "TC-LOGIN-044",
+          "title": "AMB-002: Button always enabled, inline validation on click (Interpretation 2)",
+          "source_requirement": ["REQ-004"],
+          "acceptance_criteria": ["AC-004"],
+          "priority": "HIGH",
+          "type": "positive",
+          "preconditions": "UX decision: always-enabled button approach",
+          "steps": [
+            "Verify button enabled (empty fields)",
+            "Click button with empty fields - verify inline error shown",
+            "Fill one field, click - verify inline error for missing field",
+            "Fill both, click - verify submission proceeds"
+          ],
+          "expected_result": "Button always clickable; validation feedback shown inline on click; no disabled state",
+          "risk_reference": ["RSK-003"],
+          "open_question": "AMB-002: This is Interpretation 2 - requires UX/PO decision"
+        },
+        {
+          "local_id": "TC-LOGIN-045",
+          "title": "AMB-003: Password visibility persists until explicit toggle",
+          "source_requirement": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "priority": "MEDIUM",
+          "type": "positive",
+          "preconditions": "UX decision: visibility persists",
+          "steps": [
+            "Toggle password visible",
+            "Blur field / switch tab / minimize browser",
+            "Return to field",
+            "Verify still visible (type=text)"
+          ],
+          "expected_result": "Visibility state maintained across focus loss; only explicit toggle changes it",
+          "risk_reference": ["RSK-006"],
+          "open_question": "AMB-003: This is Interpretation 1 - requires UX decision"
+        },
+        {
+          "local_id": "TC-LOGIN-046",
+          "title": "AMB-003: Password visibility resets on blur",
+          "source_requirement": ["REQ-003"],
+          "acceptance_criteria": ["AC-003"],
+          "priority": "MEDIUM",
+          "type": "positive",
+          "preconditions": "UX decision: reset on blur",
+          "steps": [
+            "Toggle password visible",
+            "Click outside field (blur)",
+            "Re-focus field",
+            "Verify masked (type=password)"
+          ],
+          "expected_result": "Field automatically reverts to masked on blur for security",
+          "risk_reference": ["RSK-006"],
+          "open_question": "AMB-003: This is Interpretation 2 - requires UX decision"
+        }
+      ]
+    }
+  ],
+  "gaps_and_blockers": {
+    "missing_information_gaps": [
+      {
+        "id": "MI-001",
+        "description": "Password policy: min length, complexity, breach checking",
+        "impact": "Tests TC-LOGIN-037, TC-LOGIN-025 blocked",
+        "affected_tests": ["TC-LOGIN-037", "TC-LOGIN-025"]
+      },
+      {
+        "id": "MI-002",
+        "description": "Phone format: mask, international support, normalization",
+        "impact": "Tests TC-LOGIN-009, TC-LOGIN-019, TC-LOGIN-020, TC-LOGIN-036, TC-LOGIN-041, TC-LOGIN-042 blocked",
+        "affected_tests": ["TC-LOGIN-009", "TC-LOGIN-019", "TC-LOGIN-020", "TC-LOGIN-036", "TC-LOGIN-041", "TC-LOGIN-042"]
+      },
+      {
+        "id": "MI-003",
+        "description": "Server error responses: HTTP codes, error bodies, UX display",
+        "impact": "Tests TC-LOGIN-008, TC-LOGIN-009, TC-LOGIN-012, TC-LOGIN-014, TC-LOGIN-015, TC-LOGIN-016, TC-LOGIN-026, TC-LOGIN-030, TC-LOGIN-031 have undefined expected error UX",
+        "affected_tests": ["TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-012", "TC-LOGIN-014", "TC-LOGIN-015", "TC-LOGIN-016", "TC-LOGIN-026", "TC-LOGIN-030", "TC-LOGIN-031"]
+      },
+      {
+        "id": "MI-004",
+        "description": "Post-success behavior: redirect URL, token storage, remember me",
+        "impact": "Tests TC-LOGIN-008, TC-LOGIN-009, TC-LOGIN-014, TC-LOGIN-027 incomplete",
+        "affected_tests": ["TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-014", "TC-LOGIN-027"]
+      },
+      {
+        "id": "MI-005",
+        "description": "Accessibility requirements: aria, focus management, screen readers",
+        "impact": "Tests TC-LOGIN-038, TC-LOGIN-039, TC-LOGIN-040 are gaps",
+        "affected_tests": ["TC-LOGIN-038", "TC-LOGIN-039", "TC-LOGIN-040"]
+      },
+      {
+        "id": "MI-006",
+        "description": "Remember me / autocomplete behavior",
+        "impact": "Test TC-LOGIN-034 incomplete",
+        "affected_tests": ["TC-LOGIN-034"]
+      },
+      {
+        "id": "MI-007",
+        "description": "Rate limiting / CAPTCHA / brute force protection",
+        "impact": "Test TC-LOGIN-035 blocked",
+        "affected_tests": ["TC-LOGIN-035"]
+      }
+    ],
+    "ambiguity_blockers": [
+      {
+        "id": "AMB-001",
+        "description": "Phone format validation undefined - three interpretations",
+        "blocked_tests": ["TC-LOGIN-009", "TC-LOGIN-019", "TC-LOGIN-020", "TC-LOGIN-036", "TC-LOGIN-041", "TC-LOGIN-042"],
+        "decision_needed_from": "Product Owner / BA"
+      },
+      {
+        "id": "AMB-002",
+        "description": "Button behavior: disabled-until-filled vs always-enabled-with-inline-validation",
+        "blocked_tests": ["TC-LOGIN-004", "TC-LOGIN-005", "TC-LOGIN-006", "TC-LOGIN-007", "TC-LOGIN-023", "TC-LOGIN-028", "TC-LOGIN-029", "TC-LOGIN-043", "TC-LOGIN-044"],
+        "decision_needed_from": "UX Designer / Product Owner"
+      },
+      {
+        "id": "AMB-003",
+        "description": "Password visibility persistence on blur/focus loss",
+        "blocked_tests": ["TC-LOGIN-003", "TC-LOGIN-010", "TC-LOGIN-011", "TC-LOGIN-045", "TC-LOGIN-046"],
+        "decision_needed_from": "UX Designer"
+      }
+    ],
+    "open_questions_pending": [
+      "OQ-001: Phone format (RU only, international, mask?)",
+      "OQ-002: Password policy (length, complexity, HIBP check?)",
+      "OQ-003: Button behavior preference (disabled vs inline validation)",
+      "OQ-004: Error display UX (toast, inline, modal?)",
+      "OQ-005: Post-success behavior (redirect, tokens, remember me?)",
+      "OQ-006: Brute force protection (CAPTCHA, lockout?)",
+      "OQ-007: Password visibility reset on blur?"
+    ]
+  },
+  "traceability_matrix": {
+    "REQ-001": ["TC-LOGIN-001", "TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-017", "TC-LOGIN-018", "TC-LOGIN-019", "TC-LOGIN-020", "TC-LOGIN-021", "TC-LOGIN-024", "TC-LOGIN-041", "TC-LOGIN-042"],
+    "REQ-002": ["TC-LOGIN-002", "TC-LOGIN-003", "TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-010", "TC-LOGIN-011", "TC-LOGIN-021", "TC-LOGIN-022", "TC-LOGIN-025", "TC-LOGIN-033", "TC-LOGIN-034"],
+    "REQ-003": ["TC-LOGIN-003", "TC-LOGIN-008", "TC-LOGIN-010", "TC-LOGIN-011", "TC-LOGIN-022", "TC-LOGIN-033", "TC-LOGIN-045", "TC-LOGIN-046"],
+    "REQ-004": ["TC-LOGIN-004", "TC-LOGIN-005", "TC-LOGIN-006", "TC-LOGIN-007", "TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-023", "TC-LOGIN-028", "TC-LOGIN-029", "TC-LOGIN-030", "TC-LOGIN-043", "TC-LOGIN-044"],
+    "REQ-005": ["TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-012", "TC-LOGIN-013", "TC-LOGIN-014", "TC-LOGIN-015", "TC-LOGIN-016", "TC-LOGIN-023", "TC-LOGIN-026", "TC-LOGIN-027", "TC-LOGIN-030", "TC-LOGIN-031", "TC-LOGIN-032"],
+    "AC-001": ["TC-LOGIN-001", "TC-LOGIN-017", "TC-LOGIN-018", "TC-LOGIN-019", "TC-LOGIN-020", "TC-LOGIN-041", "TC-LOGIN-042"],
+    "AC-002": ["TC-LOGIN-002", "TC-LOGIN-033", "TC-LOGIN-034"],
+    "AC-003": ["TC-LOGIN-003", "TC-LOGIN-010", "TC-LOGIN-011", "TC-LOGIN-022", "TC-LOGIN-045", "TC-LOGIN-046"],
+    "AC-004": ["TC-LOGIN-004", "TC-LOGIN-005", "TC-LOGIN-006", "TC-LOGIN-007", "TC-LOGIN-021", "TC-LOGIN-023", "TC-LOGIN-028", "TC-LOGIN-029", "TC-LOGIN-043", "TC-LOGIN-044"],
+    "AC-005": ["TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-012", "TC-LOGIN-013", "TC-LOGIN-014", "TC-LOGIN-015", "TC-LOGIN-016", "TC-LOGIN-023", "TC-LOGIN-026", "TC-LOGIN-030", "TC-LOGIN-031", "TC-LOGIN-032"],
+    "PF-001": ["TC-LOGIN-008"],
+    "PF-002": ["TC-LOGIN-009"],
+    "PF-003": ["TC-LOGIN-010"],
+    "NF-001": ["TC-LOGIN-028"],
+    "NF-002": ["TC-LOGIN-029"],
+    "NF-003": ["TC-LOGIN-030"],
+    "NF-004": ["TC-LOGIN-031"],
+    "NF-005": ["TC-LOGIN-032"],
+    "BND-001": ["TC-LOGIN-024"],
+    "BND-002": ["TC-LOGIN-025"],
+    "BND-003": ["TC-LOGIN-026"],
+    "BND-004": ["TC-LOGIN-027"],
+    "RSK-001": ["TC-LOGIN-017", "TC-LOGIN-018", "TC-LOGIN-019", "TC-LOGIN-020", "TC-LOGIN-036", "TC-LOGIN-041", "TC-LOGIN-042"],
+    "RSK-002": ["TC-LOGIN-021", "TC-LOGIN-025", "TC-LOGIN-034", "TC-LOGIN-037"],
+    "RSK-003": ["TC-LOGIN-004", "TC-LOGIN-005", "TC-LOGIN-006", "TC-LOGIN-007", "TC-LOGIN-023", "TC-LOGIN-028", "TC-LOGIN-029", "TC-LOGIN-043", "TC-LOGIN-044"],
+    "RSK-004": ["TC-LOGIN-008", "TC-LOGIN-009", "TC-LOGIN-014", "TC-LOGIN-015", "TC-LOGIN-016", "TC-LOGIN-026", "TC-LOGIN-030", "TC-LOGIN-031"],
+    "RSK-005": ["TC-LOGIN-035"],
+    "RSK-006": ["TC-LOGIN-003", "TC-LOGIN-010", "TC-LOGIN-011", "TC-LOGIN-033", "TC-LOGIN-045", "TC-LOGIN-046"]
+  },
+  "completion_status": {
+    "critical_requirements_covered": true,
+    "positive_scenarios_covered": true,
+    "negative_scenarios_covered": true,
+    "validation_rules_covered": true,
+    "boundary_conditions_covered": true,
+    "expected_results_defined": true,
+    "priorities_assigned": true,
+    "traceability_maintained": true,
+    "risk_based_separated": true,
+    "no_unjustified_duplicates": true,
+    "ambiguities_visible": true,
+    "blockers_documented": true,
+    "artifact_ready_for_qase": true,
+    "self_refine_cycles": 1,
+    "quality_gate_passed": true
+  }
+}

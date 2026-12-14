@@ -1,0 +1,308 @@
+{
+  "run_id": "run_20261215_01",
+  "source_review_artifact": "requirement_review_458753.json",
+  "created_timestamp": "2026-12-15T00:00:00Z",
+  "tasks": [
+    {
+      "local_id": "TASK-001",
+      "issue_type": "Story",
+      "summary": "Login page: Implement login and password input fields",
+      "description": "Create the login page with two input fields:\n- Login field: supports email OR phone number input (format TBD)\n- Password field: masked by default (type=password)\n\nThis is the foundational UI for the authentication flow.",
+      "source_requirements": ["REQ-001"],
+      "source_business_rules": ["BR-001"],
+      "acceptance_criteria": [
+        "Two input fields are rendered: one for login (email/phone), one for password",
+        "Login field has placeholder/hint indicating email or phone format",
+        "Password field has type=\"password\" masking characters as bullets or asterisks",
+        "Both fields are required for form submission"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "priority_justification": "Core authentication functionality, blocks all other login features",
+      "open_questions": [
+        "OQ-001: Phone format not defined (mask, international support, normalization)",
+        "OQ-002: Password policy not defined (min length, complexity, breach check)"
+      ],
+      "blockers": [
+        "MI-002: Phone format specification required for login field validation",
+        "MI-001: Password policy required for password field validation"
+      ],
+      "labels": ["login-page", "authentication", "frontend"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-002",
+      "issue_type": "Story",
+      "summary": "Login page: Password visibility toggle (show/hide)",
+      "description": "Implement the show/hide password button with eye icon next to the password field.\n\nBehavior:\n- Click toggles password field type between \"password\" (masked) and \"text\" (visible)\n- Eye icon changes state (open eye / crossed eye) to indicate current visibility\n- Initial state: password masked, eye icon shows \"show\" state",
+      "source_requirements": ["REQ-002", "REQ-003"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Eye icon button is present next to password field",
+        "Initial state: password field type=password, characters masked",
+        "Click on eye icon toggles field type to text, password becomes visible",
+        "Second click toggles back to type=password, password masked again",
+        "Eye icon updates visually to reflect current state (open/crossed)"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": "High",
+      "priority_justification": "Core UX feature for password entry, directly specified in requirements",
+      "open_questions": [
+        "OQ-007: Should password visibility reset on blur/focus loss/tab switch?"
+      ],
+      "blockers": [
+        "AMB-003: Behavior on focus loss / tab switch not defined - needs UX decision"
+      ],
+      "labels": ["login-page", "authentication", "frontend", "ux"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-003",
+      "issue_type": "Story",
+      "summary": "Login page: Login button state management (enable/disable, loading, double-click protection)",
+      "description": "Implement login button behavior:\n1. Button is disabled (or inactive) until BOTH login and password fields have values\n2. On click: button becomes disabled, shows loading spinner, prevents repeat clicks\n3. Button re-enables after server response (success or error)\n\nNote: Two implementation approaches possible - need decision on AMB-002.",
+      "source_requirements": ["REQ-004", "REQ-005"],
+      "source_business_rules": ["BR-002", "BR-003"],
+      "acceptance_criteria": [
+        "Button is disabled when either login or password field is empty",
+        "Button becomes enabled only when both fields contain non-whitespace values",
+        "On click: button disabled immediately, loading indicator shown",
+        "Repeat clicks during loading are ignored (no duplicate requests)",
+        "Button re-enables and loading hides after server response (success or error)"
+      ],
+      "dependencies": ["TASK-001"],
+      "priority": "High",
+      "priority_justification": "Critical for form submission flow and preventing duplicate requests",
+      "open_questions": [
+        "OQ-003: Preferred behavior - disabled until filled vs always enabled with inline validation",
+        "OQ-004: Error display format for server responses (toast, inline, modal)",
+        "OQ-005: Post-success behavior (redirect, tokens, remember me)"
+      ],
+      "blockers": [
+        "AMB-002: Two valid interpretations for button activation behavior - needs PO/UX decision",
+        "MI-003: Server error response handling not defined",
+        "MI-004: Post-success behavior (redirect, tokens) not defined"
+      ],
+      "labels": ["login-page", "authentication", "frontend", "form-validation"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-004",
+      "issue_type": "Task",
+      "summary": "Clarify and define phone number format for login field",
+      "description": "The requirements allow login via phone number but do not specify:\n- Input mask (e.g., +7 (XXX) XXX-XX-XX)\n- Supported countries / international format\n- Normalization before sending to backend\n- Max length\n\nThis blocks proper validation implementation for TASK-001.",
+      "source_requirements": ["REQ-001"],
+      "source_business_rules": ["BR-001"],
+      "acceptance_criteria": [
+        "Phone format specification documented and approved",
+        "Input mask defined (if required)",
+        "Normalization rules for backend submission defined",
+        "Supported country codes listed"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "priority_justification": "Blocks login field validation implementation (TASK-001)",
+      "open_questions": ["OQ-001"],
+      "blockers": ["AMB-001", "MI-002"],
+      "decision_needed_from": "Product Owner / BA",
+      "labels": ["login-page", "clarification", "blocker"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-005",
+      "issue_type": "Task",
+      "summary": "Define password policy requirements",
+      "description": "Requirements do not specify password complexity rules. Need to define:\n- Minimum length\n- Character requirements (uppercase, lowercase, digits, special chars)\n- Breach check integration (HaveIBeenPwned or similar)\n- Common password blacklist\n- Max length\n\nThis blocks frontend and backend validation implementation.",
+      "source_requirements": ["REQ-001"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Password policy documented and approved",
+        "Min/max length specified",
+        "Complexity requirements specified",
+        "Breach check strategy decided",
+        "Error messages for each violation defined"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "priority_justification": "Security requirement, blocks password validation (TASK-001), relates to RSK-002",
+      "open_questions": ["OQ-002"],
+      "blockers": ["MI-001"],
+      "decision_needed_from": "Security Owner / Product Owner",
+      "labels": ["login-page", "security", "clarification", "blocker"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-006",
+      "issue_type": "Task",
+      "summary": "Define server error handling UX for login flow",
+      "description": "Server response handling is not specified. Need to define:\n- Expected HTTP error codes (400, 401, 429, 500, etc.)\n- Error response body format\n- User-facing error display: toast, inline under form, modal\n- Design system components for errors\n- Retry behavior for network errors\n\nThis blocks completion of TASK-003 (button re-enable and error display).",
+      "source_requirements": ["REQ-005"],
+      "source_business_rules": ["BR-003"],
+      "acceptance_criteria": [
+        "Error code mapping documented",
+        "Error response format specified",
+        "UX pattern for error display approved (toast/inline/modal)",
+        "Design system components identified",
+        "Retry/backoff strategy for network errors defined"
+      ],
+      "dependencies": ["TASK-003"],
+      "priority": "High",
+      "priority_justification": "Blocks proper error UX after form submission, relates to RSK-004",
+      "open_questions": ["OQ-004"],
+      "blockers": ["MI-003"],
+      "decision_needed_from": "UX Designer / Frontend Lead",
+      "labels": ["login-page", "error-handling", "clarification", "blocker"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-007",
+      "issue_type": "Task",
+      "summary": "Define post-successful-login behavior",
+      "description": "Successful authentication flow completion is not specified. Need to define:\n- Redirect URL after login\n- Token storage: access/refresh tokens in cookies vs localStorage\n- HttpOnly cookie requirements\n- \"Remember me\" functionality\n- Session duration\n- Multi-device session limits\n\nThis completes the positive flow (PF-001, PF-002).",
+      "source_requirements": ["REQ-004", "REQ-005"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Redirect target URL specified",
+        "Token storage mechanism defined (cookies/localStorage)",
+        "Token refresh strategy defined",
+        "Remember me behavior specified",
+        "Session timeout/limits defined"
+      ],
+      "dependencies": ["TASK-003"],
+      "priority": "Medium",
+      "priority_justification": "Completes the happy path but can be iterated after core login works",
+      "open_questions": ["OQ-005"],
+      "blockers": ["MI-004", "MI-006"],
+      "decision_needed_from": "Architect / Product Owner",
+      "labels": ["login-page", "authentication", "session-management", "clarification"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-008",
+      "issue_type": "Task",
+      "summary": "Define accessibility (a11y) requirements for login page",
+      "description": "Accessibility requirements not specified. Need to define:\n- aria-labels for input fields\n- role=alert for error messages\n- Focus management on error/load states\n- Screen reader support\n- Keyboard navigation order\n- Color contrast requirements\n\nRequired for compliance and audit readiness.",
+      "source_requirements": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "A11y requirements documented",
+        "ARIA attributes specified for all interactive elements",
+        "Focus management behavior defined",
+        "Screen reader announcements specified",
+        "Contrast ratios meet WCAG level (AA/AAA)"
+      ],
+      "dependencies": ["TASK-001", "TASK-002", "TASK-003"],
+      "priority": "Medium",
+      "priority_justification": "Compliance requirement, can be implemented alongside core features",
+      "open_questions": [],
+      "blockers": ["MI-005"],
+      "decision_needed_from": "UX Designer / Accessibility Lead",
+      "labels": ["login-page", "accessibility", "compliance"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-009",
+      "issue_type": "Task",
+      "summary": "Define rate limiting / brute force protection for login",
+      "description": "No requirements for login attempt limiting. Need to define:\n- Max failed attempts before lockout/captcha\n- Lockout duration\n- Captcha integration (type, trigger)\n- Frontend indication of remaining attempts\n- Backend coordination\n\nSecurity risk RSK-005 rated HIGH.",
+      "source_requirements": [],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Rate limiting policy documented",
+        "Max failed attempts threshold defined",
+        "Lockout/captcha trigger conditions specified",
+        "Captcha type selected (reCAPTCHA, hCaptcha, custom)",
+        "Frontend UX for locked state defined"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "priority_justification": "Security risk RSK-005 rated HIGH, prevents credential stuffing",
+      "open_questions": ["OQ-006"],
+      "blockers": ["MI-007"],
+      "decision_needed_from": "Security Owner",
+      "labels": ["login-page", "security", "rate-limiting", "clarification", "blocker"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-010",
+      "issue_type": "Sub-task",
+      "summary": "Resolve AMB-002: Decide login button behavior (disabled vs inline validation)",
+      "description": "Two valid interpretations exist for REQ-004:\n1. Button disabled=true until both fields filled, then enabled\n2. Button always enabled, validation on click with inline error\n\nDecision needed from UX Designer / Product Owner before implementing TASK-003.",
+      "source_requirements": ["REQ-004"],
+      "source_business_rules": ["BR-002"],
+      "acceptance_criteria": [
+        "Decision documented and communicated to team",
+        "Chosen approach implemented in TASK-003"
+      ],
+      "dependencies": [],
+      "priority": "High",
+      "priority_justification": "Blocks TASK-003 implementation approach",
+      "open_questions": ["OQ-003"],
+      "blockers": ["AMB-002"],
+      "decision_needed_from": "UX Designer / Product Owner",
+      "labels": ["login-page", "clarification", "blocker", "ux-decision"],
+      "story_points": null
+    },
+    {
+      "local_id": "TASK-011",
+      "issue_type": "Sub-task",
+      "summary": "Resolve AMB-003: Decide password visibility behavior on blur/focus loss",
+      "description": "Two interpretations for REQ-003:\n1. Visibility persists until explicit toggle click\n2. Visibility resets to masked on blur/tab switch/browser minimize\n\nSecurity consideration: option 2 prevents password exposure on shared screens (RSK-006).",
+      "source_requirements": ["REQ-003"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Decision documented and communicated to team",
+        "Chosen approach implemented in TASK-002"
+      ],
+      "dependencies": [],
+      "priority": "Medium",
+      "priority_justification": "Security/UX consideration, blocks TASK-002 final behavior",
+      "open_questions": ["OQ-007"],
+      "blockers": ["AMB-003"],
+      "decision_needed_from": "UX Designer",
+      "labels": ["login-page", "clarification", "security", "ux-decision"],
+      "story_points": null
+    }
+  ],
+  "traceability_matrix": {
+    "REQ-001": ["TASK-001", "TASK-004", "TASK-005"],
+    "REQ-002": ["TASK-001", "TASK-002"],
+    "REQ-003": ["TASK-002", "TASK-011"],
+    "REQ-004": ["TASK-003", "TASK-010"],
+    "REQ-005": ["TASK-003", "TASK-006"],
+    "BR-001": ["TASK-001", "TASK-004"],
+    "BR-002": ["TASK-003", "TASK-010"],
+    "BR-003": ["TASK-003", "TASK-006"],
+    "AC-001": ["TASK-001"],
+    "AC-002": ["TASK-001", "TASK-002"],
+    "AC-003": ["TASK-002"],
+    "AC-004": ["TASK-003"],
+    "AC-005": ["TASK-003"],
+    "MI-001": ["TASK-005"],
+    "MI-002": ["TASK-004"],
+    "MI-003": ["TASK-006"],
+    "MI-004": ["TASK-007"],
+    "MI-005": ["TASK-008"],
+    "MI-006": ["TASK-007"],
+    "MI-007": ["TASK-009"],
+    "AMB-001": ["TASK-004"],
+    "AMB-002": ["TASK-003", "TASK-010"],
+    "AMB-003": ["TASK-002", "TASK-011"],
+    "RSK-001": ["TASK-004"],
+    "RSK-002": ["TASK-005"],
+    "RSK-003": ["TASK-010"],
+    "RSK-004": ["TASK-006"],
+    "RSK-005": ["TASK-009"],
+    "RSK-006": ["TASK-011"]
+  },
+  "completion_status": {
+    "all_requirements_covered": true,
+    "no_invented_requirements": true,
+    "traceability_preserved": true,
+    "ambiguities_flagged": true,
+    "missing_info_flagged": true,
+    "blockers_identified": true,
+    "self_refine_cycles": 1,
+    "quality_gate_passed": true
+  }
+}
