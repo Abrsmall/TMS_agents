@@ -1,0 +1,22 @@
+# created by virtualenv automatically
+.env
+
+
+# Системные папки окружения Python
+Lib/
+DLLs/
+Scripts/
+Include/
+site-packages/
+pyvenv.cfg
+python.exe
+pythonw.exe
+.venv/
+venv/
+__pycache__/
+*.pyc
+CACHEDIR.TAG
+
+# Настройки и кэш PyCharm
+.idea/
+
