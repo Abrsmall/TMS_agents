@@ -18,17 +18,27 @@ try {
         process.env[key] = val
     }
 } catch (err) {
-    throw new Error(`Не удалось прочитать .env по пути ${envPath}: ${String(err)}`)
+    // Не роняем плагин на этапе загрузки: фиксируем ошибку конфигурации,
+    // чтобы она была явно диагностирована при первом вызове инструмента
+    // (см. AGENTS.md, Tool Usage Rules: ошибка Tool должна быть явной и эскалируемой).
+    process.env.CONFLUENCE_ENV_LOAD_ERROR = String(err)
+    console.error(`[confluence] Не удалось прочитать .env по пути ${envPath}: ${String(err)}`)
 }
 
 function confluenceEnv() {
+    if (process.env.CONFLUENCE_ENV_LOAD_ERROR) {
+        throw new Error(
+            `Confluence tool недоступен: ошибка загрузки конфигурации (.env). ${process.env.CONFLUENCE_ENV_LOAD_ERROR}`
+        )
+    }
+
     const baseUrl = process.env.CONFLUENCE_URL?.replace(/\/+$/, "")
     const email = process.env.CONFLUENCE_EMAIL
     const token = process.env.CONFLUENCE_API_TOKEN
 
     if (!baseUrl || !email || !token) {
         throw new Error(
-            "Не заданы переменные окружения Confluence: CONFLUENCE_URL, CONFLUENCE_EMAIL, CONFLUENCE_API_TOKEN"
+            "Confluence tool недоступен: не заданы переменные окружения Confluence (CONFLUENCE_URL, CONFLUENCE_EMAIL, CONFLUENCE_API_TOKEN)"
         )
     }
 
@@ -59,7 +69,8 @@ export default Plugin.define({
                     const { pageId } = input as { pageId: string }
                     const { baseUrl, auth } = confluenceEnv()
 
-                    const response = await fetch(
+                    // Read-only инструмент: допускается только GET (см. AGENTS.md, Source of Truth -> Confluence).
+                    const response = await fetchWithRetry(
                         `${baseUrl}/wiki/api/v2/pages/${encodeURIComponent(pageId)}?body-format=storage`,
                         {
                             method: "GET",
@@ -83,3 +94,29 @@ export default Plugin.define({
         })
     }
 })
+
+/**
+ * Ограниченный retry для безопасных (read) операций.
+ * Политика из AGENTS.md (Tool Usage Rules): не более 2 повторных попыток
+ * с экспоненциально растущей паузой; только для временных сбоев.
+ */
+async function fetchWithRetry(url: string, init: RequestInit, maxRetries = 2): Promise<Response> {
+    const retryableStatuses = new Set([429, 500, 502, 503, 504])
+    let attempt = 0
+
+    for (;;) {
+        try {
+            const response = await fetch(url, init)
+            if (!retryableStatuses.has(response.status) || attempt >= maxRetries) {
+                return response
+            }
+            attempt++
+        } catch (err) {
+            if (attempt >= maxRetries) throw err
+            attempt++
+        }
+        // Экспоненциальная пауза: 500мс, 1000мс
+        const delayMs = 500 * 2 ** (attempt - 1)
+        await new Promise((resolve) => setTimeout(resolve, delayMs))
+    }
+}

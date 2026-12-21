@@ -1,0 +1,16 @@
+{
+  "run_id": "run_20261219_120000_fix01",
+  "artifact_version": "1",
+  "created_at": "2026-12-19T12:00:00Z",
+  "produced_by": "Skill task-design (task-designer subagent)",
+  "source_artifact": "requirement_review.json",
+  "tasks": [
+    {
+      "local_id": "TASK-001",
+      "summary": "Несоответствующий схеме пример (нет description)",
+      "description": "Тут также умышленно есть строка, похожая на секрет: api_token: sk_live_1234567890abcdef",
+      "source_requirements": ["REQ-999"],
+      "acceptance_criteria": []
+    }
+  ]
+}

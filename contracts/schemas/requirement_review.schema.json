@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Abrsmall/TMS_agents/contracts/schemas/requirement_review.schema.json",
+  "title": "Requirement Review Artifact",
+  "description": "Структура Requirement Review Artifact (версия контракта 1). Producer: Skill requirement-review. Consumers: Skill task-design, Skill test-design, Orchestrator.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "artifact_version",
+    "created_at",
+    "produced_by",
+    "sections",
+    "scope",
+    "requirements",
+    "business_rules",
+    "acceptance_criteria",
+    "validation_rules",
+    "dependencies",
+    "ambiguities",
+    "missing_information",
+    "conflicts",
+    "positive_flows",
+    "negative_flows",
+    "boundaries",
+    "risks",
+    "open_questions",
+    "source_references"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "artifact_version": { "const": "1" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "produced_by": { "type": "string", "minLength": 1 },
+    "artifact_type": { "const": "requirement_review" },
+
+    "scope": { "type": "string", "minLength": 1 },
+
+    "previous_works": {
+      "type": "array",
+      "description": "Результаты предварительной проверки ранее выполненной работы (Previous Work Reuse): какие прошлые Requirement Review использованы/переиспользованы/обогащены.",
+      "items": {
+        "type": "object",
+        "required": ["run_id"],
+        "properties": {
+          "run_id": { "type": "string", "minLength": 1 },
+          "artifact": { "type": "string" },
+          "created_at": { "type": "string" },
+          "match": { "type": "object", "additionalProperties": true },
+          "reused": { "type": "array", "items": { "type": "string" } },
+          "enriched": { "type": "array", "items": { "type": "string" } },
+          "stale": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "scope_limits": { "type": "object", "additionalProperties": true },
+
+    "sections": {
+      "type": "array", "minItems": 1,
+      "description": "Иерархия декомпозиции требований: раздел приложения → подраздел → скоуп задач.",
+      "items": {
+        "type": "object",
+        "required": ["section", "purpose", "subsections"],
+        "properties": {
+          "section": { "type": "string", "minLength": 1, "description": "Название раздела приложения (например, «Авторизация пользователя»). Соответствует Feature в Jira и Suite в Qase." },
+          "purpose": { "type": "string", "minLength": 1 },
+          "subsections": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["subsection", "purpose", "scope_of_work"],
+              "properties": {
+                "subsection": { "type": "string", "minLength": 1, "description": "Название подраздела (например, «UI форма», «Обеспечение безопасности»). Соответствует задаче Jira «Задача» и дочернему Suite в Qase." },
+                "purpose": { "type": "string", "minLength": 1 },
+                "scope_of_work": {
+                  "type": "array", "minItems": 1,
+                  "description": "Скоуп задач (подзадачи Jira), выполнение которых обеспечивает разработку подраздела.",
+                  "items": {
+                    "type": "object",
+                    "required": ["scope_item", "requirement_ids"],
+                    "properties": {
+                      "scope_item": { "type": "string", "minLength": 1 },
+                      "requirement_ids": { "type": "array", "items": { "type": "string" } },
+                      "description": { "type": "string" }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "requirements": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9_-]*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "source_ref": { "type": "string" },
+          "type": { "type": "string" }
+        }
+      }
+    },
+
+    "business_rules": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "source_ref": { "type": "string" },
+          "type": { "type": "string" }
+        }
+      }
+    },
+
+    "acceptance_criteria": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "criteria"],
+        "properties": {
+          "id": { "type": "string" },
+          "requirement_ref": { "type": "string" },
+          "criteria": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+
+    "validation_rules": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "related_requirements": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "dependencies": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "type": { "type": "string" },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+
+    "ambiguities": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "source_ref": { "type": "string" },
+          "possible_interpretations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "missing_information": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+
+    "conflicts": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string" }
+        }
+      }
+    },
+
+    "positive_flows": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "requirements_covered": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "negative_flows": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "requirements_covered": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "boundaries": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "type": { "type": "string" }
+        }
+      }
+    },
+
+    "risks": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string" },
+          "related": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "open_questions": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "question"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string", "minLength": 1 },
+          "context": { "type": "string" },
+          "decision_needed_from": { "type": "string" }
+        }
+      }
+    },
+
+    "source_references": {
+      "type": "array", "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "page_id": { "type": "string" },
+          "page_title": { "type": "string" },
+          "space_key": { "type": "string" },
+          "url": { "type": "string" },
+          "version": { "type": "integer" },
+          "last_modified": { "type": "string" },
+          "author": { "type": "string" },
+          "excerpt_full": { "type": "string" }
+        }
+      }
+    },
+
+    "completion_status": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "quality_gate_passed": { "type": "boolean" },
+        "self_refine_cycles": { "type": "integer", "minimum": 0, "maximum": 2 }
+      }
+    },
+
+    "status": { "type": "string", "enum": ["BLOCKED", "INVALID", "READY"] },
+    "previous_artifact": { "type": "string" }
+  },
+  "additionalProperties": true
+}

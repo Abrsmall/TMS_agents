@@ -1,0 +1,75 @@
+{
+  "run_id": "run_20261219_120000_fix01",
+  "artifact_version": "1",
+  "created_at": "2026-12-19T12:00:00Z",
+  "produced_by": "Skill requirement-review (requirement-reviewer subagent)",
+  "sections": [
+    {
+      "section": "Авторизация пользователя",
+      "purpose": "Декомпозиция требований: раздел приложения «Авторизация пользователя».",
+      "subsections": [
+        {
+          "subsection": "UI форма",
+          "purpose": "Форма входа: поля логина/пароля, кнопка входа, показ пароля.",
+          "scope_of_work": [
+            { "scope_item": "Поля логина и пароля", "requirement_ids": ["REQ-001", "REQ-002"] },
+            { "scope_item": "Кнопка показа/скрытия пароля и кнопка входа", "requirement_ids": ["REQ-003", "REQ-004"] }
+          ]
+        },
+        {
+          "subsection": "Обеспечение безопасности",
+          "purpose": "Защита учётных данных и сессии.",
+          "scope_of_work": [
+            { "scope_item": "Проверка учётных данных на сервере", "requirement_ids": ["REQ-004"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Страница авторизации: поля логина/пароля, кнопка входа, показ пароля, валидация.",
+  "requirements": [
+    { "id": "REQ-001", "description": "Поля ввода: логин (email или телефон) и пароль.", "source_ref": "Confluence: Поля ввода", "type": "functional" },
+    { "id": "REQ-002", "description": "Пароль по умолчанию скрыт (точки/звёздочки).", "source_ref": "Confluence: Поле пароля", "type": "functional" },
+    { "id": "REQ-003", "description": "Кнопка показа/скрытия пароля (иконка глаза).", "source_ref": "Confluence: Кнопка показа пароля", "type": "functional" },
+    { "id": "REQ-004", "description": "Кнопка входа активна (или отправляет запрос) только при заполнении обоих полей.", "source_ref": "Confluence: Кнопка входа", "type": "functional" }
+  ],
+  "business_rules": [
+    { "id": "BR-001", "description": "Логин может быть email или телефоном.", "source_ref": "REQ-001", "type": "validation" }
+  ],
+  "acceptance_criteria": [
+    { "id": "AC-001", "requirement_ref": "REQ-001", "criteria": "Отображаются два поля ввода с видимыми labels." },
+    { "id": "AC-002", "requirement_ref": "REQ-002", "criteria": "Пароль по умолчанию маскируется." }
+  ],
+  "validation_rules": [
+    { "id": "VR-001", "description": "Оба поля обязательны.", "related_requirements": ["REQ-001"] }
+  ],
+  "dependencies": [
+    { "id": "DEP-001", "description": "API авторизации.", "type": "external_api", "impact": "REQ-004" }
+  ],
+  "ambiguities": [
+    { "id": "AMB-001", "description": "Формат телефона не определён.", "source_ref": "REQ-001", "possible_interpretations": ["Только РФ", "Международный формат"] }
+  ],
+  "missing_information": [
+    { "id": "MI-001", "description": "Политика паролей не задана.", "impact": "Блокирует валидацию пароля." }
+  ],
+  "conflicts": [],
+  "positive_flows": [
+    { "id": "PF-001", "name": "Успешный вход по email", "steps": ["Открыть страницу", "Ввести email/пароль", "Нажать Войти"], "requirements_covered": ["REQ-001", "REQ-002", "REQ-004"] }
+  ],
+  "negative_flows": [
+    { "id": "NF-001", "name": "Пустое поле", "steps": ["Открыть страницу", "Оставить поле пустым", "Нажать Войти"], "requirements_covered": ["REQ-004"] }
+  ],
+  "boundaries": [
+    { "id": "BND-001", "description": "Максимальная длина email — 254 символа (RFC 5321).", "type": "input_limit" }
+  ],
+  "risks": [
+    { "id": "RSK-001", "description": "Риск слабых паролей при отсутствии политики.", "severity": "high", "related": ["MI-001"] }
+  ],
+  "open_questions": [
+    { "id": "OQ-001", "question": "Какой формат телефона поддерживается (только РФ, международный, маска)?", "context": "REQ-001, AMB-001", "decision_needed_from": "Product Owner / BA" }
+  ],
+  "source_references": [
+    { "id": "SRC-001", "type": "confluence_page", "page_id": "458753", "page_title": "Страница авторизации", "space_key": "~5fb27990aa1d30006faba062", "url": "https://abrsmall.atlassian.net/wiki/spaces/~5fb27990aa1d30006faba062/pages/458753", "version": 1 }
+  ],
+  "completion_status": { "quality_gate_passed": true, "self_refine_cycles": 1 }
+}

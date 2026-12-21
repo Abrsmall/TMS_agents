@@ -1,0 +1,51 @@
+{
+  "run_id": "run_20261219_120000_fix01",
+  "artifact_version": "1",
+  "created_at": "2026-12-19T12:00:00Z",
+  "produced_by": "Skill test-design (test-designer subagent)",
+  "source_artifact": "requirement_review.json",
+  "test_suites": [
+    {
+      "id": "TS-AUTH-001",
+      "name": "Авторизация пользователя",
+      "description": "Suite раздела приложения (как Jira Feature).",
+      "test_cases": [],
+      "child_suites": [
+        {
+          "id": "TS-AUTH-001-UI",
+          "name": "UI форма",
+          "description": "Дочерний Suite подраздела (как Jira задача «Задача»).",
+          "parent_suite_id": "TS-AUTH-001",
+          "test_cases": [
+            {
+              "case_number": "TC-LOGIN-001",
+              "local_id": "TC-LOGIN-001",
+              "title": "Отображение двух полей ввода логина и пароля",
+              "source_requirement": ["REQ-001"],
+              "acceptance_criteria": ["AC-001"],
+              "preconditions": "Открыта страница авторизации",
+              "steps": [
+                { "action": "Открыть страницу авторизации", "expected_result": "Страница открыта" },
+                { "action": "Проверить наличие двух полей ввода", "expected_result": "Отображаются два поля ввода: логин и пароль" }
+              ],
+              "tags": ["login-page", "JIRA-SUB-001", "positive"],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "ready",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "not automated",
+              "to_be_automated": true,
+              "risk_reference": [],
+              "open_question": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded_blocked": [],
+  "qase_tool_result": null,
+  "completion_status": { "quality_gate_passed": true, "self_refine_cycles": 0 }
+}

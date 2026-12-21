@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Abrsmall/TMS_agents/contracts/schemas/test_model.schema.json",
+  "title": "Test Model Artifact",
+  "description": "Структура Test Model Artifact (версия контракта 1). Producer: Skill test-design. Consumers: test-designer subagent (Qase Tool), Orchestrator. Иерархия Qase: Suite раздела (как у Feature) → дочерний Suite подраздела (как у задачи «Задача») → ТК.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "artifact_version",
+    "created_at",
+    "produced_by",
+    "source_artifact",
+    "test_suites"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "artifact_version": { "const": "1" },
+    "created_at": { "type": "string", "minLength": 1 },
+    "produced_by": { "type": "string", "minLength": 1 },
+    "artifact_type": { "const": "test_model" },
+
+    "source_artifact": { "type": "string", "minLength": 1 },
+    "source_requirement_review": { "type": "string", "minLength": 1 },
+
+    "test_suites": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "test_cases"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1, "description": "Название Suite = названию раздела приложения (как у Jira Feature)" },
+          "description": { "type": "string" },
+          "parent_suite_id": { "type": "string", "description": "Для дочернего Suite — ID родительского Suite" },
+          "child_suites": {
+            "type": "array", "minItems": 0,
+            "description": "Дочерние Suite подразделов (название = названию подраздела и Jira-задачи «Задача»).",
+            "items": { "$ref": "#/$defs/suite_or_child" }
+          },
+          "test_cases": {
+            "type": "array", "minItems": 0,
+            "items": { "$ref": "#/$defs/test_case" }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "excluded_blocked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["local_id", "reason"],
+        "properties": {
+          "local_id": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1 },
+          "question": { "type": "string" },
+          "escalation": { "$ref": "#/$defs/escalation" }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "designed_not_created": {
+      "type": "array",
+      "description": "Требования/подразделы, спроектированные в Requirement Review, но НЕ покрытые ТК/не созданные в Qase из-за ограничения объёма (Task Prompt/Inputs). Явная трассировка неполного покрытия.",
+      "items": {
+        "type": "object",
+        "required": ["requirement_ids", "section", "subsection", "reason"],
+        "properties": {
+          "section": { "type": "string", "minLength": 1 },
+          "subsection": { "type": "string", "minLength": 1 },
+          "requirement_ids": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string", "minLength": 1 },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+
+    "qase_tool_result": {
+      "type": ["object", "null"],
+      "properties": {
+        "performed": { "type": "boolean" },
+        "created": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "reused_existing": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "failed": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+      },
+      "additionalProperties": true
+    },
+
+    "gaps_and_blockers": { "type": "object", "additionalProperties": true },
+    "traceability_matrix": { "type": "object", "additionalProperties": true },
+
+    "completion_status": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "quality_gate_passed": { "type": "boolean" },
+        "self_refine_cycles": { "type": "integer", "minimum": 0, "maximum": 2 }
+      }
+    },
+
+    "escalation": { "$ref": "#/$defs/escalation" },
+    "status": { "type": "string", "enum": ["BLOCKED", "INVALID", "READY"] },
+    "previous_artifact": { "type": "string" }
+  },
+  "additionalProperties": true,
+
+  "$defs": {
+    "test_case": {
+      "type": "object",
+      "required": [
+        "case_number",
+        "title",
+        "preconditions",
+        "steps",
+        "tags",
+        "severity",
+        "priority",
+        "type",
+        "status",
+        "behavior",
+        "layer",
+        "automation_status",
+        "to_be_automated",
+        "source_requirement"
+      ],
+      "properties": {
+        "case_number": { "type": "string", "minLength": 1, "description": "Номер ТК" },
+        "local_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 5 },
+        "source_requirement": { "type": "array", "items": { "type": "string" } },
+        "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+        "preconditions": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          ]
+        },
+        "steps": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["action", "expected_result"],
+            "properties": {
+              "action": { "type": "string", "minLength": 1 },
+              "expected_result": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": true
+          }
+        },
+        "test_intent": { "type": ["string", "null"] },
+        "tags": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Теги; обязательно включают номер подзадачи Jira, в покрытие которой входит ТК" },
+        "severity": { "type": "string", "enum": ["critical", "blocker", "major", "normal", "minor", "trivial"] },
+        "priority": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "high", "medium", "low"] },
+        "type": { "type": "string", "enum": ["positive", "negative", "boundary", "risk-based"] },
+        "status": { "type": "string", "minLength": 1 },
+        "behavior": { "type": "string", "enum": ["positive", "negative"] },
+        "layer": { "type": "string", "minLength": 1 },
+        "automation_status": { "type": "string", "minLength": 1 },
+        "to_be_automated": { "type": "boolean", "description": "true for must have cases" },
+        "risk_reference": { "type": ["array", "string", "null"] },
+        "open_question": { "type": ["string", "null"] },
+        "blocker": { "type": ["string", "null"] },
+        "escalation": { "$ref": "#/$defs/escalation" },
+        "qase_id": { "type": ["string", "null"] },
+        "duplicate_of": { "type": ["string", "null"] },
+        "reused_existing_id": { "type": ["string", "null"] }
+      },
+      "if": { "properties": { "status": { "const": "BLOCKED" } }, "required": ["status"] },
+      "then": { "required": ["escalation"] },
+      "additionalProperties": true
+    },
+
+    "suite_or_child": {
+      "type": "object",
+      "required": ["id", "name", "test_cases"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "parent_suite_id": { "type": "string" },
+        "child_suites": { "type": "array", "items": { "$ref": "#/$defs/suite_or_child" } },
+        "test_cases": { "type": "array", "minItems": 0, "items": { "$ref": "#/$defs/test_case" } }
+      },
+      "additionalProperties": true
+    },
+
+    "escalation": {
+      "type": "object",
+      "required": ["question"],
+      "properties": {
+        "escalation_id": { "type": "string" },
+        "run_id": { "type": "string" },
+        "stage": { "type": "string" },
+        "artifact_ref": { "type": "string" },
+        "problem": { "type": "string" },
+        "impact": { "type": "string" },
+        "question": { "type": "string", "minLength": 1 },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "required_from": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

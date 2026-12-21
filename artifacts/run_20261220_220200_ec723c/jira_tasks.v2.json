@@ -1,0 +1,1079 @@
+{
+  "run_id": "run_20261220_220200_ec723c",
+  "artifact_type": "jira_tasks",
+  "artifact_version": "1",
+  "created_at": "2026-12-20T19:30:00+00:00",
+  "produced_by": "task-designer subagent (Skill task-design)",
+  "source_artifact": "requirement_review.json",
+  "source_review_artifact": "requirement_review.json",
+  "jira_project": "KAN",
+  "jira_project_note": "Context: Jira-проект TMS; фактический project key — KAN (id 10000, name TMS). Создание разрешено только в этом проекте.",
+  "scope_limits": {
+    "limit_type": "first_n_requirements_in_page_order",
+    "limit_n": 10,
+    "first_10_requirement_ids": [
+      "FR-01",
+      "FR-02",
+      "FR-03",
+      "FR-04",
+      "FR-05",
+      "FR-06",
+      "FR-07",
+      "FR-08",
+      "FR-09",
+      "FR-10"
+    ],
+    "designed_not_created_requirement_ids": [
+      "FR-11",
+      "FR-12",
+      "FR-13",
+      "FR-14",
+      "FR-15",
+      "FR-16",
+      "FR-17",
+      "FR-18",
+      "FR-19",
+      "FR-20"
+    ],
+    "note": "В Jira проектируются/создаются сущности только для FR-01..FR-10 (подразделы «UI форма входа» и «Клиентская валидация и обработка ответов входа»). Пустые сущности не создаются."
+  },
+  "hierarchy": {
+    "features": [
+      {
+        "local_id": "FEAT-01",
+        "section": "Страница авторизации пользователя",
+        "tasks": [
+          {
+            "local_id": "TASK-01",
+            "subsection": "UI форма входа",
+            "subtasks": [
+              "SUB-01",
+              "SUB-02",
+              "SUB-03",
+              "SUB-04",
+              "SUB-05"
+            ]
+          },
+          {
+            "local_id": "TASK-02",
+            "subsection": "Клиентская валидация и обработка ответов входа",
+            "subtasks": [
+              "SUB-06",
+              "SUB-07",
+              "SUB-08"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "issue_type": "Feature",
+      "local_id": "FEAT-01",
+      "summary": "Страница авторизации пользователя",
+      "priority": "High",
+      "priority_justification": "Корневой раздел функциональности: страница входа — точка входа пользователя в продукт; блокирует подразделы «UI форма входа» и «Клиентская валидация и обработка ответов входа».",
+      "labels": [
+        "authorization"
+      ],
+      "description": "Feature-контейнер раздела «Страница авторизации пользователя» (Requirement Review, sections[], раздел 1.1.1; Confluence page_id 458753, версия 2).\nОбласть раздела: страница входа пользователя по логину (email или телефон) и паролю — форма входа, клиентская валидация и обработка ответов входа, безопасность, доступность, адаптивность.\nВ ограниченный объём текущего запуска (первые 10 требований FR-01..FR-10) входят дочерние подразделы: «UI форма входа» (TASK-01) и «Клиентская валидация и обработка ответов входа» (TASK-02).\nПодразделы «Обеспечение безопасности» и «Доступность и адаптивность» (FR-11..FR-20, NFR-01/NFR-02) в данной итерации спроектированы, но не создаются (ограничение объёма — см. designed_not_created[] в артефакте).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_parent_of)\n- TASK-02 (is_parent_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [],
+      "source_business_rules": [],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Feature — контейнер раздела; собственных критериев приёмки нет (AC детализированы в дочерних задачах/подзадачах).",
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-48",
+      "jira_issue_id": "10047",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-01",
+      "summary": "UI форма входа",
+      "priority": "High",
+      "priority_justification": "Подраздел входит в объём текущей итерации (FR-01..FR-07); без элементов формы входа невозможно выполнить вход пользователя.",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Подраздел «UI форма входа» раздела «Страница авторизации пользователя» (Requirement Review, sections[], п. 1.1.2).\nЭлементы формы входа и их поведение: поле логина (email или телефон), поле пароля и кнопка показа/скрытия пароля, кнопка «Войти» и отправка по Enter, ссылки «Забыли пароль?» и «Зарегистрироваться», чекбокс «Запомнить меня».\nТребования подраздела: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07; валидация: VR-05; бизнес-правило: BR-02.\nДекомпозиция: подзадачи SUB-01..SUB-05 (элементы скоупа из scope_of_work подраздела).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- FEAT-01 (is_child_of)\n- SUB-01 (is_parent_of)\n- SUB-02 (is_parent_of)\n- SUB-03 (is_parent_of)\n- SUB-04 (is_parent_of)\n- SUB-05 (is_parent_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-04",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-05",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07"
+      ],
+      "source_business_rules": [
+        "BR-02"
+      ],
+      "acceptance_criteria": [
+        "У полей логина и пароля есть видимые label (AC-01).",
+        "Кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые (AC-02).",
+        "После отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы (AC-03).",
+        "Enter в любом поле при заполненных полях отправляет форму (AC-04).",
+        "Кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label (AC-05).",
+        "«Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration (AC-06).",
+        "Чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней (AC-07)."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-49",
+      "jira_issue_id": "10048",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-02",
+      "summary": "Клиентская валидация и обработка ответов входа",
+      "priority": "High",
+      "priority_justification": "Подраздел входит в объём текущей итерации (FR-08..FR-10, API-01); без обработки ответов входа невозможно завершить сценарий входа и информировать пользователя об ошибках.",
+      "labels": [
+        "authorization",
+        "validation",
+        "frontend"
+      ],
+      "description": "Подраздел «Клиентская валидация и обработка ответов входа» раздела «Страница авторизации пользователя» (Requirement Review, sections[], п. 1.1.2).\nКлиентская валидация логина и пароля, обработка успешного входа (редирект, cookie), обработка ошибок входа (401) и API-контракт входа.\nТребования подраздела: FR-08, FR-09, FR-10, API-01; валидация: VR-01..VR-04; бизнес-правила: BR-01, BR-06, BR-07.\nДекомпозиция: подзадачи SUB-06..SUB-08 (элементы скоупа из scope_of_work подраздела).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- FEAT-01 (is_child_of)\n- SUB-06 (is_parent_of)\n- SUB-07 (is_parent_of)\n- SUB-08 (is_parent_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "is_parent_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "API-01"
+      ],
+      "source_business_rules": [
+        "BR-01",
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [
+        "Успешный вход редиректит по приоритету: safe returnUrl → role default → /home; внешние URL запрещены (AC-08).",
+        "При неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён (AC-09).",
+        "Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается (AC-10).",
+        "Неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается (AC-11).",
+        "При 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована (AC-12)."
+      ],
+      "dependencies": [
+        "DEP-03 (Backend API POST /api/auth/login)"
+      ],
+      "open_questions": [
+        "AMB-02: источник значения returnUrl (FR-08, AC-08) — см. OQ-02.",
+        "AMB-05: обработка ответа 400 (ошибка валидации) — тексты 400/403/500 не заданы (см. OQ-01, MI-01).",
+        "AMB-06: role-based default для ролей, отличных от admin/user (FR-08, AC-08) — см. OQ-05.",
+        "CNF-01: соотношение redirectUrl (FR-08) и returnUrl (AC-08)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product (OQ-01, OQ-02, OQ-05)",
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-50",
+      "jira_issue_id": "10049",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-01",
+      "summary": "Поле логина (Email или телефон)",
+      "priority": "High",
+      "priority_justification": "Базовый элемент формы входа: без поля логина невозможна авторизация (FR-01).",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Поле логина (Email или телефон)» подраздела «UI форма входа» (Requirement Review, sections[], scope_of_work).\nРеализовать поле ввода логина: одно поле с видимой подписью «Email или телефон»; type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\"; максимальная длина 254 символа; placeholder может содержать пример, но не заменяет label; при ошибке введённое значение не очищается.\nТребования: FR-01; валидация формата — VR-02; сохранение ввода — VR-04.\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-01",
+        "VR-02",
+        "VR-04"
+      ],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "У поля логина есть видимая label «Email или телефон» (AC-01).",
+        "Поле логина: type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\", maxlength=254 (FR-01).",
+        "При ошибке введённое значение логина не очищается (FR-01, VR-04)."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-51",
+      "jira_issue_id": "10050",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-02",
+      "summary": "Поле пароля и кнопка показа/скрытия пароля",
+      "priority": "High",
+      "priority_justification": "Базовый элемент формы входа: поле пароля и переключатель видимости критичны для сценария входа (FR-02, FR-03).",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Поле пароля и кнопка показа/скрытия пароля» подраздела «UI форма входа» (Requirement Review, sections[], scope_of_work).\nПоле пароля: видимая подпись «Пароль»; type=\"password\", name=\"password\", autocomplete=\"current-password\"; по умолчанию символы скрыты; максимальная длина 128 символов; пароль не логируется и не выводится в сообщениях об ошибках (FR-02).\nКнопка показа/скрытия: иконка глаза, type=\"button\"; по умолчанию пароль скрыт; клик, Enter или Space переключает type поля между password и text; aria-label меняется («Показать пароль» / «Скрыть пароль»); aria-pressed отражает состояние; при отправке формы состояние сбрасывается в «скрыто» (FR-03).\nТребования: FR-02, FR-03; валидация длины — VR-03.\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-02",
+        "FR-03",
+        "VR-03"
+      ],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "У поля пароля есть видимая label «Пароль» (AC-01).",
+        "Кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label (AC-05).",
+        "Поле пароля: type=\"password\", name=\"password\", autocomplete=\"current-password\", maxlength=128; пароль не логируется (FR-02).",
+        "Кнопка показа/скрытия: aria-label «Показать пароль»/«Скрыть пароль», aria-pressed отражает состояние, при отправке формы состояние сбрасывается в «скрыто» (FR-03)."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-52",
+      "jira_issue_id": "10051",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-03",
+      "summary": "Кнопка входа и отправка формы по Enter",
+      "priority": "High",
+      "priority_justification": "Основное действие формы — отправка входа; блокирует сценарий входа и предотвращает дублирующие запросы (FR-04, FR-05).",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Кнопка входа и отправка формы по Enter» подраздела «UI форма входа» (Requirement Review, sections[], scope_of_work).\nКнопка входа: текст «Войти»; disabled, если хотя бы одно поле пустое; если оба поля непустые — активна (формат логина проверяется при отправке); при отправке блокируется до ответа сервера или таймаута 10 секунд; повторные клики не создают новые запросы; во время запроса устанавливается aria-busy=\"true\" (FR-04).\nОтправка по Enter: Enter в любом поле формы инициирует отправку, если оба поля заполнены; Enter не должен приводить к двойной отправке (FR-05).\nТребования: FR-04, FR-05; валидация — VR-01, VR-05.\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-04",
+        "FR-05",
+        "VR-01",
+        "VR-05"
+      ],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые (AC-02).",
+        "После отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы (AC-03).",
+        "Enter в любом поле при заполненных полях отправляет форму (AC-04)."
+      ],
+      "dependencies": [
+        "DEP-03 (Backend API POST /api/auth/login)"
+      ],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-53",
+      "jira_issue_id": "10052",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-04",
+      "summary": "Ссылки «Забыли пароль?» и «Зарегистрироваться»",
+      "priority": "Medium",
+      "priority_justification": "Навигационные ссылки второстепенны по отношению к основному сценарию входа, но входят в объём UI формы (FR-06).",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Ссылки «Забыли пароль?» и «Зарегистрироваться»» подраздела «UI форма входа» (Requirement Review, sections[], scope_of_work).\nДополнительные ссылки: «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» ведёт на /registration; ссылки доступны с клавиатуры и имеют понятный текст (FR-06).\nВнешние страницы — DEP-01 (/password-recovery) и DEP-02 (/registration) — вне scope страницы авторизации.\nТребования: FR-06.\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-06"
+      ],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "«Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration (AC-06).",
+        "Ссылки доступны с клавиатуры и имеют понятный текст (FR-06)."
+      ],
+      "dependencies": [
+        "DEP-01 (/password-recovery)",
+        "DEP-02 (/registration)"
+      ],
+      "open_questions": [],
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-54",
+      "jira_issue_id": "10053",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-05",
+      "summary": "Опция «Запомнить меня»",
+      "priority": "Medium",
+      "priority_justification": "Дополнительная опция продления сессии; влияет на TTL сессии и cookie (FR-07, BR-02).",
+      "labels": [
+        "authorization",
+        "ui",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Опция «Запомнить меня»» подраздела «UI форма входа» (Requirement Review, sections[], scope_of_work).\nЧекбокс с видимой подписью «Запомнить меня»; по умолчанию выключен; при включении сессия продлевается на 30 календарных дней; при выключении используется обычная сессия (idle TTL 30 минут, absolute TTL 12 часов) (FR-07).\nБизнес-правило BR-02: «Запомнить меня» продлевает сессию на 30 дней.\nТребования: FR-07; BR-02; AC-07. Зависимость: DEP-04 (серверное управление сессиями и TTL).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-01 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-07"
+      ],
+      "source_business_rules": [
+        "BR-02"
+      ],
+      "acceptance_criteria": [
+        "Чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней (AC-07)."
+      ],
+      "dependencies": [
+        "DEP-04 (серверное управление сессиями и TTL)"
+      ],
+      "open_questions": [
+        "AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (см. OQ-06)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend (OQ-06)",
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-55",
+      "jira_issue_id": "10054",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-06",
+      "summary": "Клиентская валидация формы",
+      "priority": "High",
+      "priority_justification": "Клиентская валидация определяет корректность отправки формы и тексты ошибок под полями (FR-10); входит в объём первых 10 требований.",
+      "labels": [
+        "authorization",
+        "validation",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Клиентская валидация формы» подраздела «Клиентская валидация и обработка ответов входа» (Requirement Review, sections[], scope_of_work).\nОбязательность логина и пароля, проверка формата логина (email или телефон), тексты ошибок, показ ошибок под полем, сохранение ввода, скрытие ошибки после исправления.\nТребования: FR-10; валидация: VR-01, VR-02, VR-03, VR-04.\nТексты ошибок: «Введите логин», «Введите пароль», «Введите корректный email или телефон» (FR-10).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-02 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-10",
+        "VR-01",
+        "VR-02",
+        "VR-03",
+        "VR-04"
+      ],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается (AC-10).",
+        "Неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается (AC-11)."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "AMB-05: поведение UI при ответе 400 (ошибка валидации) — см. OQ-01, MI-01."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product (OQ-01)",
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-56",
+      "jira_issue_id": "10055",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-07",
+      "summary": "Успешный вход: редирект и cookie сессии",
+      "priority": "High",
+      "priority_justification": "Обработка успешного входа завершает основной сценарий авторизации и содержит риск open redirect (FR-08, RSK-06).",
+      "labels": [
+        "authorization",
+        "validation",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Успешный вход: редирект и cookie сессии» подраздела «Клиентская валидация и обработка ответов входа» (Requirement Review, sections[], scope_of_work).\nПроверка redirectUrl на relative same-origin (не страница логина), приоритет редиректа (safe returnUrl → role-based default → /home), запрет внешних URL и javascript:, установка cookie сессии с HttpOnly, Secure, SameSite=Lax.\nТребования: FR-08; бизнес-правила: BR-06, BR-07; AC-08, AC-15; API-контракт: API-01 (раздел 6; 200 — redirectUrl и Set-Cookie).\nРиск: RSK-06 (open redirect). Зависимости: DEP-03 (Backend API POST /api/auth/login), DEP-04 (сессии).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-02 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-08",
+        "BR-06",
+        "BR-07",
+        "API-01",
+        "RSK-06"
+      ],
+      "source_business_rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [
+        "Успешный вход редиректит по приоритету: safe returnUrl → role default → /home; внешние URL запрещены (AC-08).",
+        "Cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage (AC-15)."
+      ],
+      "dependencies": [
+        "DEP-03 (Backend API POST /api/auth/login)",
+        "DEP-04 (серверное управление сессиями и TTL)"
+      ],
+      "open_questions": [
+        "AMB-02: источник значения returnUrl (FR-08, AC-08) — см. OQ-02.",
+        "AMB-06: role-based default для ролей, отличных от admin/user (FR-08, AC-08) — см. OQ-05, MI-05.",
+        "CNF-01: соотношение redirectUrl (FR-08) и returnUrl (AC-08) — требует решения владельца требований."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product (OQ-02, OQ-05, CNF-01)",
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-57",
+      "jira_issue_id": "10056",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-08",
+      "summary": "Обработка ошибок входа (401) и API-контракт входа",
+      "priority": "High",
+      "priority_justification": "Обработка 401 и контракт POST /api/auth/login обеспечивают корректное информирование о неверных учётных данных (FR-09, BR-01).",
+      "labels": [
+        "authorization",
+        "validation",
+        "frontend"
+      ],
+      "description": "Элемент скоупа «Обработка ошибок входа (401) и API-контракт входа» подраздела «Клиентская валидация и обработка ответов входа» (Requirement Review, sections[], scope_of_work).\nНейтральное сообщение «Неверный логин или пароль», сохранение логина, очистка пароля после 401, фокус в поле пароля, разблокировка кнопки (FR-09); контракт POST /api/auth/login (200/400/401/403/429/500) (API-01).\nТребования: FR-09, API-01; бизнес-правило BR-01; AC-09, AC-12; VR-04.\nЗависимости: DEP-03 (Backend API POST /api/auth/login), DEP-06 (CSRF-токен, поле csrfToken).\n\nАвтор задачи: Оркестратор (Orchestrator Agent) по Task Prompt пользователя\nСвязанные задачи:\n- TASK-02 (is_child_of)",
+      "author": "Оркестратор (Orchestrator Agent) по Task Prompt пользователя",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of",
+          "direction": "outward"
+        }
+      ],
+      "source_requirements": [
+        "FR-09",
+        "API-01",
+        "VR-04",
+        "BR-01"
+      ],
+      "source_business_rules": [
+        "BR-01"
+      ],
+      "acceptance_criteria": [
+        "При неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён (AC-09).",
+        "При 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована (AC-12)."
+      ],
+      "dependencies": [
+        "DEP-03 (Backend API POST /api/auth/login)",
+        "DEP-06 (CSRF-токен)"
+      ],
+      "open_questions": [
+        "AMB-01: UI-тексты и поведение для ответов 400, 403, 500 не заданы (см. OQ-01, MI-01).",
+        "MI-04: формат/механизм передачи CSRF-токена на страницу логина (поле csrfToken)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product (OQ-01), Backend + Frontend (MI-04)",
+      "blockers": [],
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-58",
+      "jira_issue_id": "10057",
+      "jira_status": "К выполнению",
+      "status_matches_expected": true
+    }
+  ],
+  "not_requiring_task": [
+    {
+      "requirement_id": "FEAT-01 (Feature-контейнер раздела)",
+      "reason": "Не отдельное требование; корневая сущность иерархии (раздел → Feature), собственных AC не имеет."
+    },
+    {
+      "requirement_id": "TASK-01 (Задача-контейнер подраздела)",
+      "reason": "Не отдельное требование; контейнер иерархии подраздела «UI форма входа», детализировано в подзадачах SUB-01..SUB-05."
+    },
+    {
+      "requirement_id": "TASK-02 (Задача-контейнер подраздела)",
+      "reason": "Не отдельное требование; контейнер иерархии подраздела «Клиентская валидация и обработка ответов входа», детализировано в подзадачах SUB-06..SUB-08."
+    }
+  ],
+  "designed_not_created": [
+    {
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности",
+      "requirement_ids": [
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "NFR-01"
+      ],
+      "reason": "Ограничение объёма запуска: создаются сущности только для первых 10 требований (FR-01..FR-10) в порядке страницы (scope_limits Task Prompt пользователя).",
+      "note": "Спроектировано в Requirement Review (scope_of_work подраздела «Обеспечение безопасности»: «Обработка сетевых ошибок и таймаута», «Brute-force защита и rate limiting API», «HTTPS и транспортная безопасность», «Хранение паролей и защита от атак», «Сессии, cookie и логирование»); Jira-сущности (Задача/подзадачи) не создаются."
+    },
+    {
+      "section": "Страница авторизации пользователя",
+      "subsection": "Доступность и адаптивность",
+      "requirement_ids": [
+        "FR-18",
+        "FR-19",
+        "FR-20",
+        "NFR-02"
+      ],
+      "reason": "Ограничение объёма запуска: создаются сущности только для первых 10 требований (FR-01..FR-10) в порядке страницы (scope_limits Task Prompt пользователя).",
+      "note": "Спроектировано в Requirement Review (scope_of_work подраздела «Доступность и адаптивность»: «Доступность (a11y)», «Адаптивность (mobile/desktop)», «Автозаполнение, поддерживаемые браузеры и локализация»); Jira-сущности (Задача/подзадачи) не создаются."
+    }
+  ],
+  "requirement_traceability": [
+    {
+      "requirement_id": "FR-01",
+      "covered_by": [
+        "SUB-01"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-02",
+      "covered_by": [
+        "SUB-02"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-03",
+      "covered_by": [
+        "SUB-02"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-04",
+      "covered_by": [
+        "SUB-03"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-05",
+      "covered_by": [
+        "SUB-03"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-06",
+      "covered_by": [
+        "SUB-04"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-07",
+      "covered_by": [
+        "SUB-05"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-08",
+      "covered_by": [
+        "SUB-07"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-09",
+      "covered_by": [
+        "SUB-08"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-10",
+      "covered_by": [
+        "SUB-06"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "API-01",
+      "covered_by": [
+        "SUB-08",
+        "SUB-07"
+      ],
+      "status": "covered"
+    },
+    {
+      "requirement_id": "FR-11",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-12",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-13",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-14",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-15",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-16",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-17",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "NFR-01",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности"
+    },
+    {
+      "requirement_id": "FR-18",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Доступность и адаптивность"
+    },
+    {
+      "requirement_id": "FR-19",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Доступность и адаптивность"
+    },
+    {
+      "requirement_id": "FR-20",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Доступность и адаптивность"
+    },
+    {
+      "requirement_id": "NFR-02",
+      "covered_by": [],
+      "status": "designed_not_created",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Доступность и адаптивность"
+    }
+  ],
+  "jira_tool_result": {
+    "performed": true,
+    "cloud_id": "f6b76e52-475d-4db1-be4e-654b58e5ad3b",
+    "project": {
+      "key": "KAN",
+      "name": "TMS"
+    },
+    "performed_at": "2026-12-20T19:22:00+00:00",
+    "duplicate_check": {
+      "performed": true,
+      "jql": "project = KAN ORDER BY created DESC",
+      "found": 0,
+      "result": "Проект KAN (TMS) до запуска не содержал задач — дублей не обнаружено; все сущности созданы заново."
+    },
+    "created": [
+      {
+        "local_id": "FEAT-01",
+        "issue_type": "Feature",
+        "summary": "Страница авторизации пользователя",
+        "jira_issue_key": "KAN-48",
+        "jira_issue_id": "10047",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "TASK-01",
+        "issue_type": "Задача",
+        "summary": "UI форма входа",
+        "jira_issue_key": "KAN-49",
+        "jira_issue_id": "10048",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "TASK-02",
+        "issue_type": "Задача",
+        "summary": "Клиентская валидация и обработка ответов входа",
+        "jira_issue_key": "KAN-50",
+        "jira_issue_id": "10049",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-01",
+        "issue_type": "Подзадача",
+        "summary": "Поле логина (Email или телефон)",
+        "jira_issue_key": "KAN-51",
+        "jira_issue_id": "10050",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-02",
+        "issue_type": "Подзадача",
+        "summary": "Поле пароля и кнопка показа/скрытия пароля",
+        "jira_issue_key": "KAN-52",
+        "jira_issue_id": "10051",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-03",
+        "issue_type": "Подзадача",
+        "summary": "Кнопка входа и отправка формы по Enter",
+        "jira_issue_key": "KAN-53",
+        "jira_issue_id": "10052",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-04",
+        "issue_type": "Подзадача",
+        "summary": "Ссылки «Забыли пароль?» и «Зарегистрироваться»",
+        "jira_issue_key": "KAN-54",
+        "jira_issue_id": "10053",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-05",
+        "issue_type": "Подзадача",
+        "summary": "Опция «Запомнить меня»",
+        "jira_issue_key": "KAN-55",
+        "jira_issue_id": "10054",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-06",
+        "issue_type": "Подзадача",
+        "summary": "Клиентская валидация формы",
+        "jira_issue_key": "KAN-56",
+        "jira_issue_id": "10055",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-07",
+        "issue_type": "Подзадача",
+        "summary": "Успешный вход: редирект и cookie сессии",
+        "jira_issue_key": "KAN-57",
+        "jira_issue_id": "10056",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      },
+      {
+        "local_id": "SUB-08",
+        "issue_type": "Подзадача",
+        "summary": "Обработка ошибок входа (401) и API-контракт входа",
+        "jira_issue_key": "KAN-58",
+        "jira_issue_id": "10057",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "status_matches_expected": true
+      }
+    ],
+    "reused_existing": [],
+    "failed": [],
+    "links": [
+      {
+        "link_type": "Relates",
+        "inward": "KAN-48",
+        "outward": "KAN-49",
+        "verification": "Feature FEAT-01 ↔ Задача TASK-01 (принадлежность в иерархии; тип is_child_of в проекте не поддерживается — использован Relates)."
+      },
+      {
+        "link_type": "Relates",
+        "inward": "KAN-48",
+        "outward": "KAN-50",
+        "verification": "Feature FEAT-01 ↔ Задача TASK-02 (принадлежность в иерархии; использован Relates)."
+      }
+    ],
+    "hierarchy_links": [
+      {
+        "parent": "KAN-49",
+        "children": [
+          "KAN-51",
+          "KAN-52",
+          "KAN-53",
+          "KAN-54",
+          "KAN-55"
+        ],
+        "source": "Subtask parent field (подтверждено JQL parent = KAN-49)"
+      },
+      {
+        "parent": "KAN-50",
+        "children": [
+          "KAN-56",
+          "KAN-57",
+          "KAN-58"
+        ],
+        "source": "Subtask parent field (подтверждено JQL parent = KAN-50)"
+      }
+    ],
+    "status_discrepancy": {
+      "expected_initial_status": "To Do",
+      "actual_initial_status": "К выполнению",
+      "status_resolved": true,
+      "resolved_by": "человек (владелец Jira), 2026-12-20: ручное изменение статуса на To Do + изменение настроек проекта (новые задачи создаются в To Do)",
+      "resolved_at": "2026-12-20T19:30:00+00:00",
+      "agent_transitioned_status": false,
+      "description": "Ранее созданные задачи (KAN-48..KAN-58) получили начальный статус «В работе» (In Progress) из-за настроек проекта. Человек (владелец Jira) вручную перевёл все 11 задач в статус To Do («К выполнению») и изменил настройки проекта: новые задачи создаются в статусе To Do. Read-back подтвердил: все 11 задач в статусе «К выполнению». Агент статусы не менял (read-only проверка). Расхождение снято, блокировка Jira Gate снята."
+    },
+    "notes": [
+      "Создание выполнено в порядке иерархии: Feature (KAN-48) → Задачи (KAN-49, KAN-50) → подзадачи (KAN-51..KAN-58).",
+      "Описание задач заполнено из Jira Tasks Artifact (editJiraIssue, поле «Описание»); priority: API edit не позволил изменить поле «Приоритет» (not editable) — в Jira установлен приоритет по умолчанию «Medium».",
+      "Внешние зависимости (DEP-01..DEP-06) не являются Jira-задачами текущего объёма — отдельные Jira-связи для них не создавались."
+    ],
+    "readback_verification": {
+      "performed_at": "2026-12-20T19:30:00+00:00",
+      "cloud_id": "f6b76e52-475d-4db1-be4e-654b58e5ad3b",
+      "method": "read-only: searchJiraIssuesUsingJql + getJiraIssue + JQL parent = ...; write-операции не выполнялись",
+      "all_11_status": "К выполнению",
+      "all_11_status_display": "To Do / «К выполнению»",
+      "all_match_expected": true,
+      "statuses_before_fix": "В работе (In Progress)",
+      "status_fixed_by": "человек (владелец Jira) вручную — не агентом",
+      "agent_performed_write_operations": false
+    },
+    "integrity_check": {
+      "performed": true,
+      "parent_links": {
+        "KAN-49": [
+          "KAN-51",
+          "KAN-52",
+          "KAN-53",
+          "KAN-54",
+          "KAN-55"
+        ],
+        "KAN-50": [
+          "KAN-56",
+          "KAN-57",
+          "KAN-58"
+        ],
+        "status": "intact — подтверждено JQL parent = KAN-49 / parent = KAN-50"
+      },
+      "feature_task_links": [
+        {
+          "link_type": "Relates",
+          "inward": "KAN-48",
+          "outward": "KAN-49",
+          "status": "intact"
+        },
+        {
+          "link_type": "Relates",
+          "inward": "KAN-48",
+          "outward": "KAN-50",
+          "status": "intact"
+        }
+      ],
+      "fields_changed_by_agent": false,
+      "labels_intact": true,
+      "descriptions_intact": true,
+      "summaries_intact": true,
+      "notes": "Проверка выполнена только чтением; статусы, поля, связи и иерархия агентом не изменялись."
+    }
+  },
+  "completion_status": {
+    "quality_gate_passed": true,
+    "self_refine_cycles": 2,
+    "self_refine_notes": [
+      "Цикл 1: проверены атрибуты всех 11 задач (Feature/Задача/Подзадача), трассировка FR-01..FR-10, отсутствие пустых сущностей; удалена справочная запись из designed_not_created (FR-06).",
+      "Цикл 2: сверены Summary с каноническими section/subsection/scope_item из sections[] Requirement Review (дословно), проверены related_tasks[] (is_child_of/is_parent_of), priority_justification, согласованные labels; JSON Schema + валидатор — EXIT 0."
+    ],
+    "jira_gate": {
+      "passed": true,
+      "reason": "Read-back подтвердил: все 11 созданных задач (KAN-48..KAN-58) в статусе «К выполнению» (To Do = expected). Иерархия (parent-связи) и Relates-связи Feature↔Задачи сохранены, поля не изменились. Блокировка снята человеком (владелец Jira, 2026-12-20).",
+      "verified_at": "2026-12-20T19:30:00+00:00"
+    }
+  },
+  "status": "READY",
+  "previous_artifact": "jira_tasks.json",
+  "previous_artifact_note": "Версия 1 (jira_tasks.json) — append-only, не изменялась. v2 создана для фиксации результата верификации снятия блокировки Jira Gate (read-back статусов после ручного изменения человеком).",
+  "change_reason": "Человек (владелец Jira) сообщил: «Статус задач изменён вручную на To Do, а также изменены настройки, теперь задачи будут создаваться в статусе To Do (по умолчанию)». Выполнен read-back Jira: все 11 задач KAN-48..KAN-58 в статусе «К выполнению» (To Do). Расхождение статуса снято.",
+  "human_decision_source": {
+    "source": "пользователь (владелец Jira)",
+    "when": "2026-12-20 (сообщение в чате)",
+    "decision": "Статус задач изменён вручную на To Do; настройки проекта изменены — новые задачи создаются в статусе To Do (по умолчанию).",
+    "scope": "Jira-проект KAN (TMS), задачи KAN-48..KAN-58; начальный статус создаваемых задач."
+  }
+}

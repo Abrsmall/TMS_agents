@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "$comment": "Конфигурация MCP-серверов. Инструменты MCP намеренно НЕ ограничиваются на этом уровне (решение пользователя, A25). Изоляция инструментов по агентам выполнена в секции permissions front-matter каждого агента: .opencode/agents/qa-orchestrator.md (deny edit/shell, jira_*, qase_*, confluence_*, opencode_*mcp*), requirement-reviewer.md (deny jira_*, qase_*), task-designer.md (deny confluence_get_page, qase_*), test-designer.md (deny confluence_get_page, jira_*). Подробнее — AGENTS.md, Tool Usage Rules -> 'Изоляция инструментов по агентам'.",
   "mcp": {
     "servers": {
       "jira": {

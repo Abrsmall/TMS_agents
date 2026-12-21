@@ -1,0 +1,96 @@
+{
+  "run_id": "run_20261219_120000_fix01",
+  "artifact_version": "1",
+  "created_at": "2026-12-19T12:00:00Z",
+  "produced_by": "Skill task-design (task-designer subagent)",
+  "source_artifact": "requirement_review.json",
+  "hierarchy": {
+    "features": [
+      {
+        "local_id": "FEAT-001",
+        "section": "Авторизация пользователя",
+        "tasks": [
+          {
+            "local_id": "TASK-001",
+            "subsection": "UI форма",
+            "subtasks": ["SUB-001", "SUB-002"]
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "issue_type": "Feature",
+      "local_id": "FEAT-001",
+      "summary": "Авторизация пользователя",
+      "description": "Раздел приложения: авторизация пользователя. Объединяет подразделы: UI форма, Обеспечение безопасности.",
+      "author": "task-designer",
+      "related_tasks": [],
+      "source_requirements": ["REQ-001", "REQ-002", "REQ-003", "REQ-004"],
+      "acceptance_criteria": ["AC-001", "AC-002"],
+      "priority": "High",
+      "labels": ["авторизация", "login-page"],
+      "status": "READY"
+    },
+    {
+      "issue_type": "Task",
+      "local_id": "TASK-001",
+      "summary": "UI форма",
+      "description": "Подраздел требований: UI форма страницы авторизации.",
+      "author": "task-designer",
+      "related_tasks": [
+        { "local_id": "FEAT-001", "link_type": "is_child_of" }
+      ],
+      "source_requirements": ["REQ-001", "REQ-002", "REQ-003", "REQ-004"],
+      "acceptance_criteria": ["AC-001", "AC-002"],
+      "dependencies": ["DEP-001"],
+      "priority": "High",
+      "labels": ["авторизация", "login-page", "ui"],
+      "blockers": ["MI-001: Политика паролей не задана"],
+      "open_questions": ["OQ-001: Какой формат телефона?"],
+      "requires_human_decision": true,
+      "decision_needed_from": "Product Owner / BA",
+      "status": "READY"
+    },
+    {
+      "issue_type": "Sub-task",
+      "local_id": "SUB-001",
+      "summary": "Поля ввода логина и пароля",
+      "description": "Реализовать поля ввода логина (email/телефон) и пароля с видимыми labels.",
+      "author": "task-designer",
+      "related_tasks": [
+        { "local_id": "TASK-001", "link_type": "is_child_of" },
+        { "local_id": "FEAT-001", "link_type": "relates" }
+      ],
+      "source_requirements": ["REQ-001", "REQ-002"],
+      "acceptance_criteria": ["AC-001: Отображаются два поля ввода", "AC-002: Пароль по умолчанию маскируется"],
+      "dependencies": ["DEP-001"],
+      "priority": "High",
+      "labels": ["авторизация", "login-page", "ui"],
+      "status": "READY"
+    },
+    {
+      "issue_type": "Sub-task",
+      "local_id": "SUB-002",
+      "summary": "Кнопка показа/скрытия пароля и кнопка входа",
+      "description": "Реализовать кнопку показа/скрытия пароля (иконка глаза) и кнопку входа.",
+      "author": "task-designer",
+      "related_tasks": [
+        { "local_id": "TASK-001", "link_type": "is_child_of" },
+        { "local_id": "FEAT-001", "link_type": "relates" }
+      ],
+      "source_requirements": ["REQ-003", "REQ-004"],
+      "acceptance_criteria": ["AC-002: Пароль по умолчанию маскируется"],
+      "dependencies": ["DEP-001"],
+      "priority": "Medium",
+      "labels": ["авторизация", "login-page", "ui"],
+      "status": "READY"
+    }
+  ],
+  "not_requiring_task": [
+    { "requirement_id": "BR-001", "reason": "Техническое правило валидации, покрывается в рамках TASK-001." }
+  ],
+  "jira_tool_result": null,
+  "completion_status": { "quality_gate_passed": true, "self_refine_cycles": 0 }
+}

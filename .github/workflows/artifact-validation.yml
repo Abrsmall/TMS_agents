@@ -1,0 +1,39 @@
+name: Artifact Validation
+
+# Кросс-проверка артефактов Workflow: JSON Schema + ссылки + трассируемость + отсутствие секретов
+# (см. AGENTS.md -> «Архитектура и хранение артефактов»).
+# Валидатор запускается по путям, указанным при push/pull_request; artifacts/ проходит
+# через --legacy, т.к. артефакты, созданные до введения JSON-схем, могут иметь старый формат.
+on:
+  push:
+    paths:
+      - "artifacts/**"
+      - "contracts/**"
+      - "scripts/**"
+      - "tests/**"
+  pull_request:
+    paths:
+      - "artifacts/**"
+      - "contracts/**"
+      - "scripts/**"
+      - "tests/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: python -m pip install jsonschema
+      - name: Validate fixture artifacts (strict)
+        run: python scripts/validate_artifacts.py tests/fixtures/valid_artifacts
+      - name: Validate repository artifacts (legacy-compatible)
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACM HEAD~1 2>/dev/null | grep -E '^artifacts/.*\.json$' || true)
+          if [ -z "$changed" ]; then
+            echo "No changed artifact JSON files"; exit 0
+          fi
+          echo "$changed" | xargs python scripts/validate_artifacts.py --legacy
