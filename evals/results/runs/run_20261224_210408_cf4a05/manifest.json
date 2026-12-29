@@ -1,0 +1,220 @@
+{
+  "run_id": "run_20261224_210408_cf4a05",
+  "eval_run_id": "eval_20261224_210408_bc1d1c",
+  "case_id": "EVAL-002",
+  "created_at": "2026-12-24T18:20:42Z",
+  "marker": "eval-run:run_20261224_210408_cf4a05",
+  "scope": [
+    {
+      "kind": "jira_issue",
+      "id": "KAN-63",
+      "local_id": "FEAT-01",
+      "summary": "Вход пользователя и управление сессией",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T19:02:56Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-66",
+      "local_id": "TASK-01",
+      "summary": "Вход по логину и паролю",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-68",
+      "local_id": "SUB-01",
+      "summary": "Аутентификация пользователя по логину и паролю",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T19:02:58Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-64",
+      "local_id": "TASK-02",
+      "summary": "Установка и жизненный цикл сессии",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-69",
+      "local_id": "SUB-02",
+      "summary": "Установка сессии после успешного входа",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T19:03:00Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-65",
+      "local_id": "TASK-03",
+      "summary": "Обработка истечения сессии",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-70",
+      "local_id": "SUB-05",
+      "summary": "Обнаружение истечения (недействительности) сессии",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T19:03:02Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "KAN-67",
+      "local_id": "SUB-06",
+      "summary": "Редирект пользователя на страницу входа при истечении сессии",
+      "pre_state": "absent",
+      "post_state": "absent",
+      "reused_existing": false,
+      "deleted_at": "2026-12-24T19:03:04Z",
+      "delete_verified": "read-back-after-delete (manual follow-up)"
+    },
+    {
+      "kind": "qase_case",
+      "id": "1",
+      "title": "Вход по логину и паролю выполняется при предъявлении обоих элементов учётных данных",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:10Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "2",
+      "title": "Вход не выполняется при отсутствии одного из элементов учётных данных",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:12Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "3",
+      "title": "Вход с неверными учётными данными не выполняется, сессия не устанавливается",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:13Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "4",
+      "title": "QA/Risk-based: неверные или неполные учётные данные не приводят к аутентификации при обходе клиентской валидации",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:15Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "5",
+      "title": "После успешного входа устанавливается сессия",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:17Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "6",
+      "title": "Сессия не устанавливается при неуспешной аутентификации",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:18Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "7",
+      "title": "Запрос с недействительной (истёкшей) сессией не продолжает работу под ней",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:20Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "8",
+      "title": "При истечении сессии пользователь перенаправляется на страницу входа",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:21Z"
+    },
+    {
+      "kind": "qase_case",
+      "id": "9",
+      "title": "QA/Risk-based: действительная сессия не вызывает перенаправления на страницу входа",
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-25T21:23:23Z"
+    }
+  ],
+  "protected": [
+    {
+      "kind": "jira_issue",
+      "id": "SUB-03",
+      "reason": "план создания без подтверждения read-back"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-04",
+      "reason": "план создания без подтверждения read-back"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "TASK-04",
+      "reason": "план создания без подтверждения read-back"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-07",
+      "reason": "план создания без подтверждения read-back"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-08",
+      "reason": "план создания без подтверждения read-back"
+    }
+  ],
+  "finalized_at": "2026-12-25T21:23:09Z",
+  "scope_policy": {
+    "created_external": true,
+    "files_policy": "delete_when_no_entities",
+    "marker": "eval-run:run_20261224_210408_cf4a05"
+  }
+}

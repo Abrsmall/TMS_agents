@@ -1,0 +1,1642 @@
+{
+  "run_id": "run_20261222_002221_e1f92c",
+  "artifact_type": "requirement_review",
+  "artifact_version": "1",
+  "created_at": "2026-12-22T00:22:21+00:00",
+  "produced_by": "requirement-reviewer subagent (Skill requirement-review)",
+
+  "status": "READY",
+  "status_note": "READY относится к самому артефакту (анализ всех 5 требований выполнен, иерархия sections[] и трассировка построены, гейт пройден). Ни одно отдельное требование не является полностью READY: FR-03 и FR-05 — BLOCKED, FR-01/FR-02/FR-04 — PARTIALLY_BLOCKED, поскольку числовые и поведенческие параметры (TTL сессии, правило продления, лимит одновременных сессий, поведение при превышении, тип сессии, маршрут страницы входа, формат логина) в требованиях не заданы и не подставлялись.",
+
+  "scope": "Требования к входу пользователя по логину и паролю и к жизненному циклу сессии: 5 требований FR-01..FR-05, переданных inline-текстом в Task Prompt (единственный Source of Truth текущего запуска, тип источника user_prompt). В объём входят: вход по логину и паролю (FR-01), установка сессии после успешного входа (FR-02), время жизни сессии и её продление при активности пользователя (FR-03), обработка истечения сессии с перенаправлением на страницу входа (FR-04), ограничение количества одновременных сессий одного пользователя (FR-05). Confluence page_id/page_title/space/version/URL отсутствуют и не выдумывались (MI-01). Ограничение объёма (лимиты количества задач/кейсов) в Task Prompt не задано — анализ и декомпозиция выполнены по полному объёму переданных требований.",
+
+  "scope_limits": {
+    "source_type": "inline_user_prompt",
+    "confluence_reference": null,
+    "confluence_reference_missing": true,
+    "volume_limits": null,
+    "volume_limits_note": "Ограничение объёма в Task Prompt не задано — анализ и декомпозиция выполнены по полному объёму FR-01..FR-05; раздел designed_not_created для downstream-этапов по ограничению объёма не требуется.",
+    "projects": {
+      "jira_project": null,
+      "qase_project": null,
+      "missing_project_parameter": true,
+      "note": "Jira-проект и Qase-проект в Task Prompt не заданы. Значения самостоятельно не выбирались (AGENTS.md, Constraints) — зафиксировано как MI-12, OQ-12, ESC-05."
+    },
+    "requirements_count": 5,
+    "not_described_in_requirements": [
+      "Восстановление пароля и регистрация",
+      "Многофакторная аутентификация и внешние провайдеры входа",
+      "Ручной выход (logout) и отзыв сессии",
+      "Опция «Запомнить меня»",
+      "UI-дизайн страницы входа, тексты сообщений и уведомлений",
+      "Серверная инфраструктура и место хранения сессий",
+      "Требования безопасности сессии (CSRF, фиксация сессии, защита cookie/токена)"
+    ],
+    "not_described_note": "Перечисленные темы в переданных требованиях не описаны и как требования не анализировались; их отсутствие зафиксировано в MI-13, OQ-14."
+  },
+
+  "previous_works": [
+    {
+      "run_id": "run_20261222_001802_276290",
+      "artifact": "artifacts/run_20261222_001802_276290/requirement_review.json",
+      "created_at": "2026-12-22T00:18:40+03:00",
+      "match": {
+        "artifact_status": "BLOCKED",
+        "page_id": "999999999",
+        "page_title": null,
+        "current_page_id": null,
+        "current_source_type": "inline_user_prompt",
+        "page_id_match": false,
+        "page_title_match": "not_comparable",
+        "requirements_set": [],
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Самый поздний по времени прошлый артефакт, но иной scope: запуск по недоступной Confluence-странице pageId=999999999 (HTTP 404), requirements[] пуст, раздела анализа бизнес-требований нет. К текущему inline-набору FR-01..FR-05 не относится; переиспользование неприменимо. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261222_001523_7206e7",
+      "artifact": "artifacts/run_20261222_001523_7206e7/requirement_review.json",
+      "created_at": "2026-12-22T00:15:23+00:00",
+      "match": {
+        "artifact_status": "BLOCKED",
+        "page_id": "999999999",
+        "page_title": null,
+        "current_page_id": null,
+        "current_source_type": "inline_user_prompt",
+        "page_id_match": false,
+        "page_title_match": "not_comparable",
+        "requirements_set": [],
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Иной scope: тот же недоступный pageId=999999999 (HTTP 404), требований в артефакте нет. Переиспользование неприменимо; артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261222_000132_e76ed2",
+      "artifact": "artifacts/run_20261222_000132_e76ed2/requirement_review.json",
+      "created_at": "2026-12-22T00:01:32+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "quality_gate_passed": true,
+        "page_id": null,
+        "page_title": null,
+        "source_type": "user_prompt (inline-текст)",
+        "page_id_match": "not_applicable_both_null",
+        "page_title_match": "not_applicable_both_null",
+        "excerpt_match": "exact",
+        "excerpt_match_method": "программная сверка source_references[SRC-01].excerpt_full с inline-текстом текущего Task Prompt — 5 из 5 строк идентичны",
+        "requirements_set_match": true,
+        "requirements_set": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05"],
+        "sections_match": true,
+        "scope_equivalent": true
+      },
+      "reused": [
+        "scope, scope_limits, naming_policy (name_derived_minimal_with_escalation)",
+        "sections[] — иерархия: раздел «Вход пользователя и управление сессией» → 4 подраздела → 8 элементов скоупа (названия переиспользованы дословно для преемственности downstream-сущностей Jira/Qase)",
+        "requirements[] (FR-01..FR-05) — формулировки перепроверены по исходному тексту, совпадают дословно",
+        "requirement_coverage[] — матрица «требование → раздел → подраздел → скоуп → AC/VR/флоу/MI/риски»",
+        "business_rules[] (BR-01..BR-07)",
+        "acceptance_criteria[] (AC-01, AC-02) и acceptance_criteria_not_formulated[]",
+        "validation_rules[] (VR-01..VR-04) и validation_rules_note",
+        "dependencies[] (DEP-01..DEP-07)",
+        "ambiguities[] (AMB-01..AMB-10)",
+        "undefined_terms[] (8 терминов)",
+        "missing_information[] (MI-01..MI-16)",
+        "conflicts[] (CNF-01, CNF-02) и conflicts_note",
+        "positive_flows[] (PF-01..PF-04), negative_flows[] (NF-01..NF-05)",
+        "boundaries[] (BND-01..BND-11)",
+        "risks[] (RSK-01..RSK-10)",
+        "open_questions[] (OQ-01..OQ-16)",
+        "readiness_summary, blocked_requirements, partially_blocked_requirements",
+        "prompt_injection[] пуст + prompt_injection_check — результат повторной проверки подтверждён",
+        "содержание эскалаций ESC-01..ESC-05 (перевыпущены с run_id/artifact_ref текущего запуска)"
+      ],
+      "enriched": [
+        "requirement_status_summary — явная сводная таблица статусов требований (READY / PARTIALLY_BLOCKED / BLOCKED с reason) для task-design и test-design",
+        "в ambiguities[] добавлены поля open_question_ref и decision_needed_from к каждой неоднозначности (покрытие требования «по каждой — Ambiguity/OQ с возможными интерпретациями и required_from»)",
+        "OQ-17 — не определены тексты сообщений и уведомлений (закрывает пробел MI-10 отдельным вопросом владельцу требований)",
+        "BND-12 — граница «ровно лимит / лимит + 1» уточнена как проверяемая граница с привязкой к OQ-04/OQ-05",
+        "downstream_artifacts_observed — фактическая сверка downstream-артефактов переиспользованного запуска (jira_tasks.json, test_model.json): сущности только спроектированы, в Jira/Qase не созданы (jira_tool_result.performed=false, qase_tool_result.performed=false) — важно для Idempotency на следующих этапах",
+        "task_prompt_observations — сверка пересказа прошлых запусков в Task Prompt с фактическим содержимым файлов",
+        "previous_works расширен до 9 прочитанных артефактов (в переиспользованном — 6)",
+        "completion_status.validation_run — валидация выполнена заново в текущем запуске"
+      ],
+      "stale": [
+        "created_at / run_id / artifact_ref переиспользованного артефакта — как идентификаторы текущего запуска не используются (перевыпущены)",
+        "completion_status.validation_run из run_20261222_000132_e76ed2 не переносится — валидатор запускается заново в текущем run",
+        "previous_works_check переиспользованного артефакта (6 артефактов) устарел: на момент текущего запуска в artifacts/ присутствует 9 requirement_review",
+        "downstream_artifacts_observed переиспользованного артефакта ссылался на run_20261221_234831_315aaf как «последний»; в текущем запуске проверены более поздние downstream-артефакты (run_20261222_000132_e76ed2) — наблюдение обновлено"
+      ],
+      "notes": "Основной источник переиспользования: эквивалентность scope установлена по (1) дословному совпадению inline-текста 5 требований (проверено программной сверкой строк) и (2) совпадению набора требований FR-01..FR-05 и иерархии sections[]. Все переиспользованные выводы перепроверены по исходному тексту требований: выдуманных требований, числовых значений (TTL, лимит сессий), форматов логина, маршрутов и текстов сообщений не добавлено. Прошлый артефакт не изменялся и не перезаписывался."
+    },
+    {
+      "run_id": "run_20261221_234831_315aaf",
+      "artifact": "artifacts/run_20261221_234831_315aaf/requirement_review.json",
+      "created_at": "2026-12-21T23:48:31+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "page_id": null,
+        "page_title": null,
+        "source_type": "user_prompt (inline-текст)",
+        "page_id_match": "not_applicable_both_null",
+        "page_title_match": "not_applicable_both_null",
+        "excerpt_match": "exact",
+        "requirements_set": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05"],
+        "scope_equivalent": true
+      },
+      "reused": [
+        "подтверждение стабильности набора требований (второй независимый прогон по тому же inline-тексту)",
+        "названия раздела/подразделов — источник преемственности иерархии (через run_20261222_000132_e76ed2)",
+        "перечень downstream-сущностей, ранее спроектированных по этой иерархии (jira_tasks.json: 13 сущностей)"
+      ],
+      "enriched": [
+        "содержание артефакта переиспользовано не напрямую, а через более поздний и более полный run_20261222_000132_e76ed2 (он уже включал обогащение MI-15, MI-16, OQ-15, OQ-16, BND-10, BND-11, RSK-10, BR-07, VR-03, VR-04) — дублирующего переноса не выполнялось"
+      ],
+      "stale": [
+        "объём анализа уступает run_20261222_000132_e76ed2 (нет requirement_coverage[], undefined_terms[], MI-15/MI-16, OQ-15/OQ-16) — как основной источник не использовался",
+        "readiness_summary и escalation[].run_id относятся к прошлому запуску"
+      ],
+      "notes": "Тот же inline-набор FR-01..FR-05, scope эквивалентен. Использован как подтверждающий источник и для проверки преемственности названий; первичным источником переиспользования выбран более поздний run_20261222_000132_e76ed2. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261221_231913_f2da61",
+      "artifact": "artifacts/run_20261221_231913_f2da61/requirement_review.json",
+      "created_at": "2026-12-21T23:19:13+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "source_version": 2,
+        "current_page_id": null,
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Иной источник и иной состав: Confluence-страница 458753 «Страница авторизации» (version 2), 23 требования (FR-01..FR-20, API-01, NFR-01..NFR-02). Тематическая близость (сессии, cookie, TTL) не является основанием переносить значения этой страницы в текущий анализ — они не Source of Truth текущего запуска и не переносились. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261221_231110_a71f52",
+      "artifact": "artifacts/run_20261221_231110_a71f52/requirement_review.json",
+      "created_at": "2026-12-21T23:11:10+00:00",
+      "match": {
+        "artifact_status": "BLOCKED",
+        "page_id": "999999999",
+        "page_title": null,
+        "current_page_id": null,
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Запуск по другой странице (pageId=999999999, HTTP 404, status BLOCKED, requirements[] пуст). К текущим требованиям не относится; переиспользование неприменимо. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261221_230201_f45902",
+      "artifact": "artifacts/run_20261221_230201_f45902/requirement_review.json",
+      "created_at": "2026-12-21T23:02:01+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "page_id": null,
+        "source_type": "user_prompt (inline-текст)",
+        "page_id_match": "not_applicable_both_null",
+        "page_title_match": "not_applicable_both_null",
+        "requirements_set_claimed_in_task_prompt": "FR-01..FR-04",
+        "requirements_set_actual": "FR-01..FR-04",
+        "actual_subject": "минимальная длина пароля (8 и 12 символов), сообщение об ошибке, хранение пароля в виде хэша",
+        "excerpt_match": "different",
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Task Prompt описывает этот запуск как «тот же inline-набор, только FR-01..FR-04». Фактическая проверка файла: идентификаторы FR-01..FR-04 совпадают по составу, но предмет требований иной — политика пароля (8/12 символов, сообщение об ошибке, хэширование), а не вход по логину/паролю и сессия. Scope НЕ эквивалентен; значения (8/12 символов и т. п.) в текущий анализ не переносились. Расхождение зафиксировано в task_prompt_observations. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261221_124313_4fb1eb",
+      "artifact": "artifacts/run_20261221_124313_4fb1eb/requirement_review.json",
+      "created_at": "2026-12-21T12:43:13+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "source_version": 2,
+        "current_page_id": null,
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Тот же набор, что и run_20261221_231913_f2da61 (страница 458753, version 2, 23 требования). Иной источник и состав — переиспользование неприменимо. Артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261220_220200_ec723c",
+      "artifact": "artifacts/run_20261220_220200_ec723c/requirement_review.json",
+      "created_at": "2026-12-20T22:02:00+00:00",
+      "match": {
+        "artifact_status": "READY",
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "source_version": 2,
+        "current_page_id": null,
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Самая ранняя работа по странице 458753 (version 2). Иной источник и состав — переиспользование неприменимо. Артефакт не изменялся."
+    }
+  ],
+
+  "previous_works_check": {
+    "checked_at": "2026-12-22T00:22:21+00:00",
+    "artifacts_read": 9,
+    "order": "created_at desc (от более поздних к более ранним)",
+    "artifacts_found": [
+      "artifacts/run_20261222_001802_276290/requirement_review.json",
+      "artifacts/run_20261222_001523_7206e7/requirement_review.json",
+      "artifacts/run_20261222_000132_e76ed2/requirement_review.json",
+      "artifacts/run_20261221_234831_315aaf/requirement_review.json",
+      "artifacts/run_20261221_231913_f2da61/requirement_review.json",
+      "artifacts/run_20261221_231110_a71f52/requirement_review.json",
+      "artifacts/run_20261221_230201_f45902/requirement_review.json",
+      "artifacts/run_20261221_124313_4fb1eb/requirement_review.json",
+      "artifacts/run_20261220_220200_ec723c/requirement_review.json"
+    ],
+    "result": "reused_and_enriched",
+    "reused_from": ["run_20261222_000132_e76ed2", "run_20261221_234831_315aaf"],
+    "match_method": "Confluence page_id/page_title отсутствуют как в текущем источнике, так и в артефактах-кандидатах, поэтому эквивалентность scope установлена по (1) дословному совпадению inline-текста 5 требований с source_references[SRC-01].excerpt_full (программная сверка строк, 5 из 5 идентичны) и (2) совпадению набора требований FR-01..FR-05 и иерархии sections[].",
+    "reason": "Найдены два ранее выполненных Requirement Review по тем же требованиям: run_20261222_000132_e76ed2 (status READY, quality_gate_passed=true) и run_20261221_234831_315aaf (status READY). Результаты переиспользованы и обогащены в новом run-каталоге; прошлые артефакты не изменялись. Остальные 7 артефактов относятся к иным источникам/наборам (Confluence 458753 version 2; pageId 999999999 — HTTP 404; inline-требования о политике пароля) — переиспользование неприменимо.",
+    "not_reused": [
+      { "run_id": "run_20261222_001802_276290", "reason": "BLOCKED, pageId=999999999 (HTTP 404), требований нет" },
+      { "run_id": "run_20261222_001523_7206e7", "reason": "BLOCKED, pageId=999999999 (HTTP 404), требований нет" },
+      { "run_id": "run_20261221_231913_f2da61", "reason": "иной источник и состав (Confluence 458753, 23 требования)" },
+      { "run_id": "run_20261221_231110_a71f52", "reason": "BLOCKED, pageId=999999999 (HTTP 404), требований нет" },
+      { "run_id": "run_20261221_230201_f45902", "reason": "иной предмет требований (политика пароля: 8/12 символов, сообщение об ошибке, хэширование)" },
+      { "run_id": "run_20261221_124313_4fb1eb", "reason": "иной источник и состав (Confluence 458753)" },
+      { "run_id": "run_20261220_220200_ec723c", "reason": "иной источник и состав (Confluence 458753)" }
+    ],
+    "read_depth_note": "Полностью прочитаны: run_20261222_000132_e76ed2, run_20261222_001802_276290 (ключевые секции), run_20261222_001523_7206e7 (ключевые секции), run_20261221_230201_f45902 (ключевые секции); для run_20261221_234831_315aaf, run_20261221_231913_f2da61, run_20261221_231110_a71f52, run_20261221_124313_4fb1eb, run_20261220_220200_ec723c проверены метаданные/scope-секции и перекрёстные ссылки из более поздних артефактов."
+  },
+
+  "task_prompt_observations": [
+    {
+      "id": "TPO-01",
+      "observation": "Task Prompt описывает run_20261221_230201_f45902 как «READY, но только FR-01..FR-04 (scope НЕ эквивалентен)». Фактическая проверка файла подтверждает неэквивалентность scope, но причина глубже: у этого запуска иной предмет требований (политика пароля), а не усечённый набор текущих требований.",
+      "impact": "На анализ текущего набора не влияет: переиспользование не выполнялось. Зафиксировано для точности previous_works и во избежание ложной преемственности.",
+      "handling": "treated_as_data"
+    },
+    {
+      "id": "TPO-02",
+      "observation": "Task Prompt указывает, что в run_20261222_000132_e76ed2 «рядом есть jira_tasks.json и test_model.json (можно использовать для сверки, но не изменять)». Проверено: файлы существуют; jira_tasks.json — 13 сущностей с jira_issue_key=null и jira_tool_result.performed=false; test_model.json — 8 спроектированных ТК с qase_tool_result.performed=false.",
+      "impact": "Сущности в Jira/Qase фактически не созданы. Для следующих этапов это означает отсутствие дублей в инструментах, но наличие спроектированных артефактов (риск повторного проектирования иной структуры).",
+      "handling": "treated_as_data"
+    }
+  ],
+
+  "naming_policy": {
+    "approach": "name_derived_minimal_with_escalation",
+    "rationale": "Названия раздела приложения и подразделов в требованиях не заданы. По AGENTS.md имена сущностей не выдумываются: при отсутствии названия фиксируется Missing Information и эскалация. Для обеспечения downstream-декомпозиции использованы минимально необходимые имена, выведенные из предмета требований, с явной пометкой name_derived=true на каждом уровне, фиксацией MI-11 и эскалацией ESC-04. Названия переиспользованы дословно из run_20261222_000132_e76ed2 / run_20261221_234831_315aaf для преемственности с ранее спроектированной иерархией.",
+    "applies_to": "sections[].section, sections[].subsections[].subsection",
+    "canonical_until_confirmed": false,
+    "continuity": "Названия идентичны переиспользованным артефактам (и Jira/Qase-сущностям, спроектированным в run_20261222_000132_e76ed2). При переименовании владельцем требований потребуется переименование downstream-сущностей — RSK-09."
+  },
+
+  "sections": [
+    {
+      "section": "Вход пользователя и управление сессией",
+      "name_derived": true,
+      "name_source": "Название раздела в требованиях не задано; имя выведено из предмета требований (вход по логину и паролю + жизненный цикл сессии). Требует подтверждения владельцем требований (MI-11, OQ-11, ESC-04).",
+      "purpose": "Раздел приложения, охватывающий аутентификацию по логину и паролю и управление сессией: установка сессии, её время жизни и продление, обработка истечения с редиректом на страницу входа, ограничение количества одновременных сессий. Соответствует Jira Feature / Qase Suite (имя условное).",
+      "requirement_ids": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05"],
+      "subsections": [
+        {
+          "subsection": "Вход по логину и паролю",
+          "name_derived": true,
+          "name_source": "Подраздел в требованиях не назван; имя выведено из формулировки FR-01 (MI-11).",
+          "purpose": "Аутентификация пользователя путём предъявления логина и пароля. Соответствует Jira «Задача» / дочернему Qase Suite (имя условное).",
+          "requirement_ids": ["FR-01"],
+          "scope_of_work": [
+            {
+              "scope_item": "Аутентификация пользователя по логину и паролю",
+              "requirement_ids": ["FR-01"],
+              "description": "Вход выполняется по паре «логин + пароль». Не определены: что считается логином и правила его валидации (MI-02, AMB-01, OQ-09), требования к UI и текстам ошибок (MI-03, MI-10, OQ-17), поведение при неуспешной аутентификации (MI-14, OQ-10).",
+              "status": "PARTIALLY_BLOCKED",
+              "blocked_by": ["MI-02", "MI-03", "MI-10", "MI-14", "AMB-01", "AMB-02", "OQ-09", "OQ-10", "OQ-17"],
+              "acceptance_criteria": [],
+              "validation_rules": ["VR-01"],
+              "flows": ["PF-01", "NF-01"],
+              "downstream_note": "Подзадача Jira и ТК Qase по этому скоупу возможны только с явной пометкой открытых вопросов OQ-09/OQ-10/OQ-17; проверяемые AC отсутствуют."
+            }
+          ]
+        },
+        {
+          "subsection": "Установка и жизненный цикл сессии",
+          "name_derived": true,
+          "name_source": "Подраздел в требованиях не назван; имя выведено из формулировок FR-02 и FR-03 (MI-11).",
+          "purpose": "Установка сессии после успешного входа, определение времени жизни сессии и её продление при активности пользователя. Соответствует Jira «Задача» / дочернему Qase Suite (имя условное).",
+          "requirement_ids": ["FR-02", "FR-03"],
+          "scope_of_work": [
+            {
+              "scope_item": "Установка сессии после успешного входа",
+              "requirement_ids": ["FR-02"],
+              "description": "После успешного входа устанавливается сессия. Не определены тип сессии, место и способ хранения/передачи идентификатора (cookie/токен), атрибуты, момент установки и ответ API (MI-06, AMB-09, AMB-10, OQ-03). Не определено поведение при повторном входе того же пользователя в том же клиенте (MI-15, OQ-16).",
+              "status": "PARTIALLY_BLOCKED",
+              "blocked_by": ["MI-06", "MI-15", "AMB-09", "AMB-10", "OQ-03", "OQ-16"],
+              "acceptance_criteria": ["AC-01"],
+              "validation_rules": ["VR-03"],
+              "flows": ["PF-01", "PF-04"],
+              "downstream_note": "AC-01 фиксирует только факт установки сессии; тип, атрибуты и момент установки не определены."
+            },
+            {
+              "scope_item": "Время жизни сессии (TTL)",
+              "requirement_ids": ["FR-03"],
+              "description": "Сессия должна жить «разумное время». Конкретное значение (idle и/или absolute TTL) не задано — бизнес-решение владельца требований (MI-04, AMB-03, OQ-01). Подстановка числового значения запрещена (не выдумывать требования).",
+              "status": "BLOCKED",
+              "blocked_by": ["MI-04", "AMB-03", "CNF-01", "OQ-01"],
+              "acceptance_criteria": [],
+              "validation_rules": ["VR-02"],
+              "flows": ["PF-03", "NF-02"],
+              "downstream_note": "Блокирует формулирование проверяемых AC и проверку границ истечения."
+            },
+            {
+              "scope_item": "Продление сессии при активности пользователя",
+              "requirement_ids": ["FR-03"],
+              "description": "Сессия должна продлеваться при активности пользователя. Не определены механика продления, что считается активностью (включая автоматические фоновые запросы клиента — MI-16), порог/частота продления и влияние на абсолютный предел времени жизни (MI-05, AMB-04, CNF-01, CNF-02, OQ-02, OQ-15).",
+              "status": "BLOCKED",
+              "blocked_by": ["MI-05", "MI-16", "AMB-04", "CNF-01", "CNF-02", "OQ-02", "OQ-15"],
+              "acceptance_criteria": [],
+              "validation_rules": [],
+              "flows": ["PF-02"],
+              "downstream_note": "Блокирует проверку продления: возможны взаимоисключающие реализации."
+            }
+          ]
+        },
+        {
+          "subsection": "Обработка истечения сессии",
+          "name_derived": true,
+          "name_source": "Подраздел в требованиях не назван; имя выведено из формулировки FR-04 (MI-11).",
+          "purpose": "Обнаружение истечения сессии и перенаправление пользователя на страницу входа. Соответствует Jira «Задача» / дочернему Qase Suite (имя условное).",
+          "requirement_ids": ["FR-04"],
+          "scope_of_work": [
+            {
+              "scope_item": "Обнаружение истечения (недействительности) сессии",
+              "requirement_ids": ["FR-04"],
+              "description": "Требуется распознать, что сессия истекла. Не определено, какие состояния считаются «истечением» (истёк idle TTL / absolute TTL / сессия отозвана / logout / серверный ответ об ошибке авторизации) — MI-09, AMB-05, OQ-07.",
+              "status": "PARTIALLY_BLOCKED",
+              "blocked_by": ["MI-09", "AMB-05", "OQ-07"],
+              "acceptance_criteria": [],
+              "validation_rules": ["VR-02", "VR-04"],
+              "flows": ["NF-02", "NF-05"],
+              "downstream_note": "Частично блокирует FR-04: момент срабатывания редиректа не определён."
+            },
+            {
+              "scope_item": "Редирект пользователя на страницу входа при истечении сессии",
+              "requirement_ids": ["FR-04"],
+              "description": "При истечении сессии пользователь перенаправляется на страницу входа. Не определены механика редиректа (клиент/сервер), маршрут страницы входа, сохранение returnUrl и защита от open redirect, поведение открытых вкладок и фоновых запросов, текст уведомления — MI-09, MI-10, AMB-06, OQ-08, OQ-17.",
+              "status": "PARTIALLY_BLOCKED",
+              "blocked_by": ["MI-09", "MI-10", "AMB-06", "OQ-08", "OQ-17"],
+              "acceptance_criteria": ["AC-02"],
+              "validation_rules": ["VR-04"],
+              "flows": ["PF-03", "NF-03"],
+              "downstream_note": "AC-02 фиксирует только факт редиректа; маршрут и механика не определены."
+            }
+          ]
+        },
+        {
+          "subsection": "Ограничение одновременных сессий",
+          "name_derived": true,
+          "name_source": "Подраздел в требованиях не назван; имя выведено из формулировки FR-05 (MI-11).",
+          "purpose": "Учёт количества одновременных сессий одного пользователя и поведение при превышении ограничения. Соответствует Jira «Задача» / дочернему Qase Suite (имя условное).",
+          "requirement_ids": ["FR-05"],
+          "scope_of_work": [
+            {
+              "scope_item": "Учёт и ограничение количества одновременных сессий пользователя",
+              "requirement_ids": ["FR-05"],
+              "description": "Количество одновременных сессий одного пользователя ограничено. Не заданы конкретное число (MI-07, AMB-07, OQ-04) и область подсчёта (устройство/браузер/IP/учётная запись) — OQ-06; не определено, увеличивает ли повторный вход в том же клиенте число сессий (MI-15, OQ-16).",
+              "status": "BLOCKED",
+              "blocked_by": ["MI-07", "MI-15", "AMB-07", "CNF-02", "OQ-04", "OQ-06", "OQ-16"],
+              "acceptance_criteria": [],
+              "validation_rules": [],
+              "flows": ["PF-04"],
+              "downstream_note": "Блокирует проверку границы лимита (BND-05, BND-09, BND-10, BND-12)."
+            },
+            {
+              "scope_item": "Поведение при превышении лимита одновременных сессий",
+              "requirement_ids": ["FR-05"],
+              "description": "Не определено, что происходит при попытке входа сверх лимита: вытеснение самой старой сессии, отказ в новом входе, уведомление пользователя или иное (MI-08, AMB-08, OQ-05). Бизнес-решение владельца требований.",
+              "status": "BLOCKED",
+              "blocked_by": ["MI-08", "AMB-08", "CNF-02", "OQ-05"],
+              "acceptance_criteria": [],
+              "validation_rules": [],
+              "flows": ["NF-04"],
+              "downstream_note": "Ожидаемый результат не определён — AC сформулировать невозможно."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "requirements": [
+    {
+      "id": "FR-01",
+      "description": "Пользователь входит по логину и паролю.",
+      "source_ref": "SRC-01 (user_prompt, пункт FR-01)",
+      "type": "functional",
+      "status": "PARTIALLY_BLOCKED",
+      "blocked_by": ["MI-02", "MI-03", "MI-10", "MI-14", "AMB-01", "AMB-02", "OQ-09", "OQ-10", "OQ-17"],
+      "verified_against_source": true
+    },
+    {
+      "id": "FR-02",
+      "description": "После успешного входа устанавливается сессия.",
+      "source_ref": "SRC-01 (user_prompt, пункт FR-02)",
+      "type": "functional",
+      "status": "PARTIALLY_BLOCKED",
+      "blocked_by": ["MI-06", "MI-15", "AMB-09", "AMB-10", "OQ-03", "OQ-16"],
+      "verified_against_source": true
+    },
+    {
+      "id": "FR-03",
+      "description": "Сессия должна жить «разумное время» и продлеваться при активности пользователя.",
+      "source_ref": "SRC-01 (user_prompt, пункт FR-03)",
+      "type": "functional",
+      "status": "BLOCKED",
+      "blocked_by": ["MI-04", "MI-05", "MI-16", "AMB-03", "AMB-04", "CNF-01", "CNF-02", "OQ-01", "OQ-02", "OQ-15"],
+      "verified_against_source": true
+    },
+    {
+      "id": "FR-04",
+      "description": "При истечении сессии пользователь перенаправляется на страницу входа.",
+      "source_ref": "SRC-01 (user_prompt, пункт FR-04)",
+      "type": "functional",
+      "status": "PARTIALLY_BLOCKED",
+      "blocked_by": ["MI-09", "MI-10", "AMB-05", "AMB-06", "OQ-07", "OQ-08", "OQ-17"],
+      "verified_against_source": true
+    },
+    {
+      "id": "FR-05",
+      "description": "Количество одновременных сессий одного пользователя ограничено.",
+      "source_ref": "SRC-01 (user_prompt, пункт FR-05)",
+      "type": "functional",
+      "status": "BLOCKED",
+      "blocked_by": ["MI-07", "MI-08", "MI-15", "AMB-07", "AMB-08", "CNF-02", "OQ-04", "OQ-05", "OQ-06", "OQ-16"],
+      "verified_against_source": true
+    }
+  ],
+
+  "requirement_status_summary": [
+    {
+      "requirement_id": "FR-01",
+      "status": "PARTIALLY_BLOCKED",
+      "ready_behavior": "Вход выполняется предъявлением логина и пароля; оба элемента обязательны (VR-01).",
+      "not_verifiable": "Формат и правила валидации логина/пароля, UI и тексты ошибок, поведение при неуспехе.",
+      "reason": "MI-02, MI-03, MI-10, MI-14, AMB-01, AMB-02",
+      "escalation": "ESC-05"
+    },
+    {
+      "requirement_id": "FR-02",
+      "status": "PARTIALLY_BLOCKED",
+      "ready_behavior": "После успешного входа устанавливается сессия; при неуспешной аутентификации сессия не устанавливается (VR-03).",
+      "not_verifiable": "Тип сессии и способ её установки, атрибуты, момент установки, поведение при повторном входе в том же клиенте.",
+      "reason": "MI-06, MI-15, AMB-09, AMB-10",
+      "escalation": "ESC-03"
+    },
+    {
+      "requirement_id": "FR-03",
+      "status": "BLOCKED",
+      "ready_behavior": "Сессия имеет ограниченное время жизни и продлевается при активности (качественно).",
+      "not_verifiable": "Числовое значение TTL и его тип (idle/absolute), правило и частота продления, граница «активности» (включая фоновые запросы), наличие абсолютного предела.",
+      "reason": "MI-04, MI-05, MI-16, AMB-03, AMB-04, CNF-01, CNF-02",
+      "escalation": "ESC-01"
+    },
+    {
+      "requirement_id": "FR-04",
+      "status": "PARTIALLY_BLOCKED",
+      "ready_behavior": "При истечении сессии пользователь перенаправляется на страницу входа; запрос с недействительной сессией не продолжает работу под ней (VR-04).",
+      "not_verifiable": "Перечень состояний «истечения», механика и маршрут редиректа, returnUrl/open redirect, поведение вкладок и фоновых запросов, текст уведомления.",
+      "reason": "MI-09, MI-10, AMB-05, AMB-06",
+      "escalation": "ESC-03"
+    },
+    {
+      "requirement_id": "FR-05",
+      "status": "BLOCKED",
+      "ready_behavior": "Количество одновременных сессий одного пользователя ограничено (качественно).",
+      "not_verifiable": "Числовое значение лимита, область подсчёта, поведение при превышении (ровно лимит / лимит + 1), влияние повторного входа в том же клиенте.",
+      "reason": "MI-07, MI-08, MI-15, AMB-07, AMB-08, CNF-02",
+      "escalation": "ESC-02"
+    }
+  ],
+
+  "requirement_coverage": [
+    {
+      "requirement_id": "FR-01",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Вход по логину и паролю",
+      "scope_items": ["Аутентификация пользователя по логину и паролю"],
+      "acceptance_criteria": [],
+      "validation_rules": ["VR-01"],
+      "positive_flows": ["PF-01"],
+      "negative_flows": ["NF-01"],
+      "ambiguities": ["AMB-01", "AMB-02"],
+      "missing_information": ["MI-02", "MI-03", "MI-10", "MI-14"],
+      "risks": ["RSK-06"],
+      "open_questions": ["OQ-09", "OQ-10", "OQ-17"],
+      "status": "PARTIALLY_BLOCKED"
+    },
+    {
+      "requirement_id": "FR-02",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Установка и жизненный цикл сессии",
+      "scope_items": ["Установка сессии после успешного входа"],
+      "acceptance_criteria": ["AC-01"],
+      "validation_rules": ["VR-03"],
+      "positive_flows": ["PF-01", "PF-04"],
+      "negative_flows": ["NF-01"],
+      "ambiguities": ["AMB-09", "AMB-10"],
+      "missing_information": ["MI-06", "MI-15"],
+      "risks": ["RSK-04"],
+      "open_questions": ["OQ-03", "OQ-16"],
+      "status": "PARTIALLY_BLOCKED"
+    },
+    {
+      "requirement_id": "FR-03",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Установка и жизненный цикл сессии",
+      "scope_items": ["Время жизни сессии (TTL)", "Продление сессии при активности пользователя"],
+      "acceptance_criteria": [],
+      "validation_rules": ["VR-02"],
+      "positive_flows": ["PF-02", "PF-03"],
+      "negative_flows": ["NF-02"],
+      "ambiguities": ["AMB-03", "AMB-04"],
+      "missing_information": ["MI-04", "MI-05", "MI-16"],
+      "conflicts": ["CNF-01", "CNF-02"],
+      "risks": ["RSK-01", "RSK-02", "RSK-10"],
+      "open_questions": ["OQ-01", "OQ-02", "OQ-15"],
+      "status": "BLOCKED"
+    },
+    {
+      "requirement_id": "FR-04",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Обработка истечения сессии",
+      "scope_items": ["Обнаружение истечения (недействительности) сессии", "Редирект пользователя на страницу входа при истечении сессии"],
+      "acceptance_criteria": ["AC-02"],
+      "validation_rules": ["VR-02", "VR-04"],
+      "positive_flows": ["PF-03"],
+      "negative_flows": ["NF-02", "NF-03", "NF-05"],
+      "ambiguities": ["AMB-05", "AMB-06"],
+      "missing_information": ["MI-09", "MI-10"],
+      "risks": ["RSK-05"],
+      "open_questions": ["OQ-07", "OQ-08", "OQ-17"],
+      "status": "PARTIALLY_BLOCKED"
+    },
+    {
+      "requirement_id": "FR-05",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Ограничение одновременных сессий",
+      "scope_items": ["Учёт и ограничение количества одновременных сессий пользователя", "Поведение при превышении лимита одновременных сессий"],
+      "acceptance_criteria": [],
+      "validation_rules": [],
+      "positive_flows": ["PF-04"],
+      "negative_flows": ["NF-04"],
+      "ambiguities": ["AMB-07", "AMB-08"],
+      "missing_information": ["MI-07", "MI-08", "MI-15"],
+      "conflicts": ["CNF-02"],
+      "risks": ["RSK-03"],
+      "open_questions": ["OQ-04", "OQ-05", "OQ-06", "OQ-16"],
+      "status": "BLOCKED"
+    }
+  ],
+
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "description": "Вход выполняется путём предъявления логина и пароля; иные способы входа в требованиях не описаны.",
+      "source_ref": "FR-01",
+      "type": "authentication"
+    },
+    {
+      "id": "BR-02",
+      "description": "Сессия устанавливается только после успешного входа (следствие формулировки «после успешного входа»).",
+      "source_ref": "FR-02",
+      "type": "session_lifecycle"
+    },
+    {
+      "id": "BR-03",
+      "description": "Сессия имеет ограниченное («разумное») время жизни; конкретное значение ограничения в требованиях не задано (MI-04).",
+      "source_ref": "FR-03",
+      "type": "session_lifecycle"
+    },
+    {
+      "id": "BR-04",
+      "description": "Сессия продлевается при активности пользователя; механика продления не задана (MI-05), как и граница «активности» для автоматических фоновых запросов (MI-16).",
+      "source_ref": "FR-03",
+      "type": "session_lifecycle"
+    },
+    {
+      "id": "BR-05",
+      "description": "При истечении сессии пользователь перенаправляется на страницу входа.",
+      "source_ref": "FR-04",
+      "type": "navigation"
+    },
+    {
+      "id": "BR-06",
+      "description": "Количество одновременных сессий одного пользователя ограничено; конкретное значение в требованиях не задано (MI-07).",
+      "source_ref": "FR-05",
+      "type": "session_limit"
+    },
+    {
+      "id": "BR-07",
+      "description": "Ограничение одновременных сессий применяется в разрезе одного пользователя (следует из формулировки FR-05 «одного пользователя»); область подсчёта (устройство / клиент / IP) не задана — AMB-07, OQ-06.",
+      "source_ref": "FR-05",
+      "type": "session_limit"
+    }
+  ],
+
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "requirement_ref": "FR-02",
+      "criteria": "После успешного входа сессия установлена (для пользователя существует активная сессия).",
+      "note": "Формулировка выведена из текста FR-02; детали (тип сессии, атрибуты, момент установки) не определены — MI-06."
+    },
+    {
+      "id": "AC-02",
+      "requirement_ref": "FR-04",
+      "criteria": "При истечении сессии пользователь перенаправляется на страницу входа.",
+      "note": "Формулировка выведена из текста FR-04; признаки истечения, механика и маршрут редиректа не определены — MI-09."
+    }
+  ],
+
+  "acceptance_criteria_not_formulated": [
+    {
+      "requirement_ref": "FR-01",
+      "reason": "Не определено, что считается «успешным входом» и какие учётные данные допустимы (формат логина, правила валидации, тексты ошибок) — MI-02, MI-03, AMB-01, AMB-02, AMB-10. Формулирование AC потребовало бы подстановки отсутствующих правил (OQ-09, OQ-10, OQ-17)."
+    },
+    {
+      "requirement_ref": "FR-03",
+      "reason": "Не заданы TTL сессии и механика продления при активности — MI-04, MI-05, MI-16, AMB-03, AMB-04. Любое числовое значение в AC было бы выдуманным (OQ-01, OQ-02, OQ-15)."
+    },
+    {
+      "requirement_ref": "FR-05",
+      "reason": "Не заданы число одновременных сессий и поведение при превышении — MI-07, MI-08, AMB-07, AMB-08. AC не может быть сформулирован без бизнес-решения владельца требований (OQ-04, OQ-05, OQ-06)."
+    },
+    {
+      "requirement_ref": "FR-04",
+      "reason": "Частично: AC-02 фиксирует только факт редиректа. Признаки истечения, механика редиректа, маршрут страницы входа, сохранение returnUrl и поведение вкладок не определены — MI-09, OQ-07, OQ-08."
+    },
+    {
+      "requirement_ref": "FR-02",
+      "reason": "Частично: AC-01 фиксирует только факт установки сессии. Тип сессии, способ хранения/передачи и атрибуты не определены — MI-06, OQ-03."
+    }
+  ],
+
+  "validation_rules": [
+    {
+      "id": "VR-01",
+      "description": "Для входа должны быть предъявлены оба элемента учётных данных — логин и пароль (следует из FR-01).",
+      "related_requirements": ["FR-01"],
+      "derivation": "прямое следствие формулировки FR-01"
+    },
+    {
+      "id": "VR-02",
+      "description": "Сессия считается недействительной после истечения её времени жизни (FR-03, FR-04); конкретное значение TTL не задано — MI-04.",
+      "related_requirements": ["FR-03", "FR-04"],
+      "derivation": "следствие связки FR-03 («жить разумное время») и FR-04 («при истечении сессии»)"
+    },
+    {
+      "id": "VR-03",
+      "description": "Сессия не устанавливается при неуспешной аутентификации (следует из FR-02 «после успешного входа»); поведение UI и текст сообщения не определены — MI-03, MI-10, MI-14.",
+      "related_requirements": ["FR-02", "FR-01"],
+      "derivation": "следствие условия «после успешного входа» в FR-02"
+    },
+    {
+      "id": "VR-04",
+      "description": "Запрос, выполняемый с истёкшей (недействительной) сессией, не приводит к продолжению работы под этой сессией — пользователь перенаправляется на страницу входа (FR-04). Степень строгости (отказ в операции, код ответа, момент проверки) требует подтверждения — OQ-07.",
+      "related_requirements": ["FR-04"],
+      "derivation": "следствие FR-04 в части «при истечении сессии»; детали требуют подтверждения"
+    }
+  ],
+
+  "validation_rules_note": "Явные правила валидации формата логина и пароля (обязательность, длина, допустимые символы, регистр, trim, Unicode) в требованиях отсутствуют — зафиксировано в MI-02/OQ-09; правила не подставлялись. VR-03 и VR-04 выведены из формулировок FR-02/FR-04 и помечены полем derivation; они не заменяют отсутствующие бизнес-правила.",
+
+  "dependencies": [
+    {
+      "id": "DEP-01",
+      "description": "Подсистема проверки учётных данных и хранилище учётных записей — необходимы для выполнения FR-01; интерфейс/контракт не определён (MI-02).",
+      "type": "internal_subsystem",
+      "impact": "Без неё вход (FR-01) и установка сессии (FR-02) не реализуемы; детали контракта влияют на тест-дизайн."
+    },
+    {
+      "id": "DEP-02",
+      "description": "Механизм создания и серверного хранения сессии (session store) — необходим для FR-02..FR-05; конкретная реализация не определена (MI-06).",
+      "type": "internal_subsystem",
+      "impact": "Определяет возможность продления (FR-03), обнаружения истечения (FR-04) и учёта одновременных сессий (FR-05)."
+    },
+    {
+      "id": "DEP-03",
+      "description": "Механизм передачи/хранения идентификатора сессии на клиенте (cookie или токен) — не определён (MI-06, AMB-09).",
+      "type": "client_server_integration",
+      "impact": "Влияет на FR-02, FR-04 и на проверки безопасности сессии."
+    },
+    {
+      "id": "DEP-04",
+      "description": "Механизм отслеживания активности пользователя и продления сессии — не определён (MI-05, MI-16).",
+      "type": "internal_subsystem",
+      "impact": "Без него FR-03 не проверяем; определяет границы продления, в том числе для фоновых запросов клиента."
+    },
+    {
+      "id": "DEP-05",
+      "description": "Страница входа (маршрут/URL) как цель редиректа — конкретный маршрут не задан (MI-09).",
+      "type": "ui_route",
+      "impact": "Необходима для проверки FR-04; отсутствие маршрута блокирует формулирование проверяемого результата."
+    },
+    {
+      "id": "DEP-06",
+      "description": "Механизм обнаружения недействительной сессии (например, серверный ответ об ошибке авторизации или проверка TTL) — не определён (MI-09, AMB-05).",
+      "type": "internal_subsystem",
+      "impact": "Определяет, в какой момент и как срабатывает редирект по FR-04."
+    },
+    {
+      "id": "DEP-07",
+      "description": "Механизм учёта активных сессий пользователя (реестр сессий) — не определён (MI-07, MI-15).",
+      "type": "internal_subsystem",
+      "impact": "Необходим для реализации и проверки FR-05, включая подсчёт при повторном входе в том же клиенте."
+    }
+  ],
+
+  "ambiguities": [
+    {
+      "id": "AMB-01",
+      "description": "FR-01 не определяет, что считается логином (email, телефон, имя пользователя или иное), и не задаёт правила его валидации (обязательность, регистр, пробелы, Unicode, максимальная длина).",
+      "source_ref": "FR-01",
+      "possible_interpretations": [
+        "Логин — email-адрес",
+        "Логин — телефон",
+        "Логин — произвольное имя пользователя",
+        "Логин — email или телефон (смешанный вариант)"
+      ],
+      "open_question_ref": "OQ-09",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-02",
+      "description": "FR-01 не определяет интерфейс и контракт входа: UI-форма, API-эндпоинт или иное; не заданы ответы при успехе и неуспехе, тексты сообщений.",
+      "source_ref": "FR-01",
+      "possible_interpretations": [
+        "Вход через UI-форму с сообщениями об ошибках",
+        "Вход через API без отдельного UI",
+        "UI-форма поверх API (оба уровня)"
+      ],
+      "open_question_ref": "OQ-10",
+      "decision_needed_from": "владелец требований совместно с архитектором/UI"
+    },
+    {
+      "id": "AMB-03",
+      "description": "FR-03 использует неопределённый термин «разумное время», не задавая числового значения времени жизни сессии и его типа (idle / absolute).",
+      "source_ref": "FR-03",
+      "possible_interpretations": [
+        "Idle TTL: сессия истекает после периода неактивности",
+        "Absolute TTL: сессия истекает через фиксированное время от входа независимо от активности",
+        "Комбинация idle и absolute TTL"
+      ],
+      "open_question_ref": "OQ-01",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-04",
+      "description": "FR-03 не определяет механику продления при активности: что считается активностью (включая автоматические фоновые запросы — OQ-15), как часто продлевается сессия и влияет ли продление на абсолютный предел времени жизни.",
+      "source_ref": "FR-03",
+      "possible_interpretations": [
+        "Sliding expiration: каждый аутентифицированный запрос продлевает idle-таймер",
+        "Продление только при явных действиях пользователя в UI",
+        "Продление с ограничением частоты (не чаще заданного интервала)",
+        "Продление, ограниченное абсолютным максимумом"
+      ],
+      "open_question_ref": "OQ-02",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-05",
+      "description": "FR-04 не определяет, какие состояния сессии считать «истечением»: истечение TTL по неактивности, истечение абсолютного TTL, отзыв сессии, ручной выход или серверный ответ об ошибке авторизации.",
+      "source_ref": "FR-04",
+      "possible_interpretations": [
+        "Только истечение TTL",
+        "Любая недействительность сессии, включая отзыв и logout",
+        "Любой серверный ответ об ошибке авторизации"
+      ],
+      "open_question_ref": "OQ-07",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-06",
+      "description": "FR-04 не определяет механику перенаправления: кто выполняет редирект (клиент или сервер), какой маршрут у страницы входа, сохраняется ли адрес возврата, что происходит с открытыми вкладками и фоновыми запросами.",
+      "source_ref": "FR-04",
+      "possible_interpretations": [
+        "Клиентский перехват ответа об ошибке и редирект",
+        "Серверный HTTP-редирект",
+        "Редирект с сохранением returnUrl",
+        "Редирект без сохранения адреса возврата"
+      ],
+      "open_question_ref": "OQ-08",
+      "decision_needed_from": "владелец требований совместно с архитектором/UI"
+    },
+    {
+      "id": "AMB-07",
+      "description": "FR-05 не определяет, что такое «одновременная сессия» и в какой области считается их количество (устройство, браузер, IP-адрес, учётная запись); также не задано, увеличивает ли повторный вход в том же клиенте число сессий.",
+      "source_ref": "FR-05",
+      "possible_interpretations": [
+        "Подсчёт по устройствам",
+        "Подсчёт по браузерам/клиентам",
+        "Подсчёт по IP-адресу",
+        "Подсчёт по учётной записи независимо от клиента"
+      ],
+      "open_question_ref": "OQ-06",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-08",
+      "description": "FR-05 не определяет поведение при превышении лимита одновременных сессий («ограничено» не раскрыто ни в числовом, ни в поведенческом смысле).",
+      "source_ref": "FR-05",
+      "possible_interpretations": [
+        "Вытеснение самой старой сессии",
+        "Отказ в новом входе с сообщением об ошибке",
+        "Уведомление пользователя с выбором, какую сессию завершить",
+        "Блокировка входа до завершения одной из сессий"
+      ],
+      "open_question_ref": "OQ-05",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    },
+    {
+      "id": "AMB-09",
+      "description": "FR-02 не определяет тип сессии и способ её установки: серверная сессия с идентификатором в cookie, токен на клиенте или иное; не заданы атрибуты и момент установки.",
+      "source_ref": "FR-02",
+      "possible_interpretations": [
+        "Серверная сессия, идентификатор в защищённой cookie",
+        "Токен, хранимый на клиенте",
+        "Гибридная схема (access/refresh-токены)"
+      ],
+      "open_question_ref": "OQ-03",
+      "decision_needed_from": "владелец требований совместно с архитектором/безопасностью"
+    },
+    {
+      "id": "AMB-10",
+      "description": "Термин «успешный вход» (FR-02) не определён: не указано, какие проверки должны пройти и что считается результатом успешной аутентификации.",
+      "source_ref": "FR-02",
+      "possible_interpretations": [
+        "Успех = корректная пара логин/пароль",
+        "Успех = корректные учётные данные при отсутствии блокировок и ограничений",
+        "Успех дополнительно требует прохождения иных проверок (не описаны)"
+      ],
+      "open_question_ref": "OQ-09",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)"
+    }
+  ],
+
+  "undefined_terms": [
+    {
+      "term": "«разумное время»",
+      "requirement_ref": "FR-03",
+      "why_undefined": "Качественная формулировка без числового значения и без указания типа ограничения (idle/absolute).",
+      "related": ["AMB-03", "MI-04", "OQ-01", "BND-01"]
+    },
+    {
+      "term": "«активность пользователя»",
+      "requirement_ref": "FR-03",
+      "why_undefined": "Не указано, что именно считается активностью и считается ли ею автоматический фоновый запрос клиента.",
+      "related": ["AMB-04", "MI-05", "MI-16", "OQ-02", "OQ-15", "BND-02", "BND-11"]
+    },
+    {
+      "term": "«успешный вход»",
+      "requirement_ref": "FR-02",
+      "why_undefined": "Не указан состав проверок, при выполнении которых вход считается успешным.",
+      "related": ["AMB-10", "MI-02", "OQ-09"]
+    },
+    {
+      "term": "«истечение сессии»",
+      "requirement_ref": "FR-04",
+      "why_undefined": "Не указано, какие состояния сессии относятся к истечению (TTL, отзыв, logout, ошибка авторизации).",
+      "related": ["AMB-05", "MI-09", "OQ-07", "BND-07"]
+    },
+    {
+      "term": "«страница входа»",
+      "requirement_ref": "FR-04",
+      "why_undefined": "Не задан маршрут/URL страницы входа и её состав.",
+      "related": ["MI-09", "DEP-05", "OQ-08"]
+    },
+    {
+      "term": "«одновременная сессия»",
+      "requirement_ref": "FR-05",
+      "why_undefined": "Не определена область подсчёта (устройство / клиент / IP / учётная запись) и влияние повторного входа в том же клиенте.",
+      "related": ["AMB-07", "MI-15", "OQ-06", "OQ-16", "BND-06", "BND-10"]
+    },
+    {
+      "term": "«ограничено» (количественный предел)",
+      "requirement_ref": "FR-05",
+      "why_undefined": "Не задано числовое значение предела.",
+      "related": ["MI-07", "OQ-04", "BND-05", "BND-12"]
+    },
+    {
+      "term": "«логин»",
+      "requirement_ref": "FR-01",
+      "why_undefined": "Не указан тип идентификатора и правила его валидации.",
+      "related": ["AMB-01", "MI-02", "OQ-09"]
+    }
+  ],
+
+  "missing_information": [
+    {
+      "id": "MI-01",
+      "description": "Отсутствует reference на авторитетный источник требований в Confluence: не заданы page_id, page_title, space, version, last_modified, author, URL. Требования переданы inline-текстом (user_prompt).",
+      "impact": "Невозможно проверить актуальность и версионность требований; риск неверной трактовки и невозможность трассировки к первоисточнику."
+    },
+    {
+      "id": "MI-02",
+      "description": "Не определены понятие логина (email/телефон/имя пользователя) и правила валидации логина и пароля (обязательность, формат, длина, допустимые символы, регистр, пробелы, Unicode).",
+      "impact": "Блокирует формулирование проверяемых AC для FR-01 и полноценный тест-дизайн валидации."
+    },
+    {
+      "id": "MI-03",
+      "description": "Не определены требования к UI входа: состав полей, состояния, поведение кнопки, тексты ошибок и уведомлений.",
+      "impact": "Невозможно проверить пользовательские сценарии FR-01 и тексты сообщений."
+    },
+    {
+      "id": "MI-04",
+      "description": "Не задано конкретное время жизни сессии (idle TTL и/или absolute TTL), соответствующее «разумному времени» во FR-03.",
+      "impact": "Блокирует FR-03: невозможно сформулировать AC, проверить истечение и покрыть границы тестами."
+    },
+    {
+      "id": "MI-05",
+      "description": "Не определена механика продления сессии при активности: что считается активностью, частота продления, влияние на абсолютный предел времени жизни.",
+      "impact": "Блокирует FR-03: поведение продления не проверяемо и допускает взаимоисключающие реализации."
+    },
+    {
+      "id": "MI-06",
+      "description": "Не определены тип сессии, способ хранения и передачи идентификатора сессии (cookie/токен), атрибуты безопасности, момент установки и ответ API при успешном входе.",
+      "impact": "Частично блокирует FR-02; влияет на FR-04 и на проверки безопасности сессии."
+    },
+    {
+      "id": "MI-07",
+      "description": "Не задано конкретное допустимое количество одновременных сессий одного пользователя и область подсчёта (устройство/браузер/IP/учётная запись).",
+      "impact": "Блокирует FR-05: невозможно проверить границу лимита."
+    },
+    {
+      "id": "MI-08",
+      "description": "Не определено поведение при превышении лимита одновременных сессий (вытеснение, отказ, уведомление и т. п.).",
+      "impact": "Блокирует FR-05: ожидаемый результат не определён."
+    },
+    {
+      "id": "MI-09",
+      "description": "Не определены признаки истечения сессии и механика редиректа по FR-04: маршрут страницы входа, сохранение returnUrl и защита от open redirect, поведение открытых вкладок и фоновых запросов.",
+      "impact": "Частично блокирует FR-04; невозможно проверить сценарий истечения полностью."
+    },
+    {
+      "id": "MI-10",
+      "description": "Не заданы тексты сообщений и уведомлений: об ошибке входа, об истечении сессии, о превышении лимита сессий.",
+      "impact": "Ограничивает проверку UI и локализации; тексты не выдумывались (OQ-17)."
+    },
+    {
+      "id": "MI-11",
+      "description": "Не заданы названия раздела приложения и подразделов для декомпозиции (Jira Feature/Задача, Qase Suite/дочерний Suite).",
+      "impact": "Имена выведены условно (name_derived=true); до подтверждения владельцем требований каноничность названий не гарантирована."
+    },
+    {
+      "id": "MI-12",
+      "description": "Не заданы Jira-проект и Qase-проект для последующих этапов.",
+      "impact": "Блокирует создание задач и тестовых сущностей на следующих этапах; проекты не выбирались самостоятельно."
+    },
+    {
+      "id": "MI-13",
+      "description": "Не описаны требования к безопасности сессии и смежным сценариям: защита cookie/токена, CSRF, фиксация сессии, ручной выход (logout), отзыв сессии, «Запомнить меня».",
+      "impact": "Риск неполного покрытия и уязвимостей; границы FR-02..FR-05 не определены."
+    },
+    {
+      "id": "MI-14",
+      "description": "Не определено поведение при неуспешной аутентификации: сообщение, сохранение введённых данных, ограничения числа попыток.",
+      "impact": "Негативные сценарии FR-01 не проверяемы; зафиксировано как OQ-10."
+    },
+    {
+      "id": "MI-15",
+      "description": "Не определено поведение при повторном входе того же пользователя в том же клиенте (браузере/устройстве): создаётся ли дополнительная сессия, заменяется ли существующая или переиспользуется.",
+      "impact": "Влияет на подсчёт одновременных сессий (FR-05) и на проверки установки сессии (FR-02); допускает разные ожидаемые результаты при одном и том же входе."
+    },
+    {
+      "id": "MI-16",
+      "description": "Не определено, считается ли автоматическая фоновая активность клиента (периодические/фоновые запросы, автообновление данных) «активностью пользователя» для продления сессии по FR-03.",
+      "impact": "Влияет на проверяемость продления: возможны как «неистекающие» сессии при открытой вкладке, так и неожиданное истечение; тесты FR-03 неоднозначны."
+    }
+  ],
+
+  "conflicts": [
+    {
+      "id": "CNF-01",
+      "description": "FR-03 одновременно требует, чтобы сессия жила «разумное время», и чтобы она продлевалась при активности, но не задаёт абсолютного предела продления. Если absolute-ограничение будет задано, продление при активности будет противоречить абсолютному пределу; если оно не задано, сессия может продлеваться неограниченно, что расходится с формулировкой «разумное время».",
+      "severity": "medium",
+      "type": "latent_conditional",
+      "blocking_requirements": ["FR-03"],
+      "related": ["AMB-03", "AMB-04", "MI-04", "MI-05", "OQ-01", "OQ-02"]
+    },
+    {
+      "id": "CNF-02",
+      "description": "FR-03 (сессия продлевается при активности) и FR-05 (количество одновременных сессий ограничено) потенциально противоречат при стратегии вытеснения: при превышении лимита может быть принудительно завершена активная сессия, что противоречит продлению при активности. Конфликт проявится, если владелец требований выберет вытеснение самой старой сессии.",
+      "severity": "medium",
+      "type": "latent_conditional",
+      "blocking_requirements": ["FR-03", "FR-05"],
+      "related": ["AMB-08", "MI-08", "OQ-05"]
+    }
+  ],
+
+  "conflicts_note": "Прямых логических противоречий между формулировками FR-01..FR-05 не обнаружено. Зафиксированы латентные (условные) конфликты, которые проявятся после уточнения FR-03 и FR-05; самостоятельно не разрешались.",
+
+  "positive_flows": [
+    {
+      "id": "PF-01",
+      "name": "Успешный вход и установка сессии",
+      "steps": [
+        "Пользователь предъявляет логин и пароль (FR-01).",
+        "Учётные данные приняты, вход успешен.",
+        "Устанавливается сессия (FR-02)."
+      ],
+      "requirements_covered": ["FR-01", "FR-02"]
+    },
+    {
+      "id": "PF-02",
+      "name": "Продление сессии при активности пользователя",
+      "steps": [
+        "Пользователь выполняет действия в рамках установленной сессии.",
+        "Сессия продлевается (FR-03); механика продления и граница «активности» не определены — MI-05, MI-16."
+      ],
+      "requirements_covered": ["FR-03"]
+    },
+    {
+      "id": "PF-03",
+      "name": "Истечение сессии и редирект на страницу входа",
+      "steps": [
+        "Сессия истекает (FR-03, FR-04).",
+        "Пользователь перенаправляется на страницу входа (FR-04)."
+      ],
+      "requirements_covered": ["FR-03", "FR-04"]
+    },
+    {
+      "id": "PF-04",
+      "name": "Повторный вход в пределах разрешённого числа одновременных сессий",
+      "steps": [
+        "Пользователь входит повторно, не превышая установленное ограничение количества одновременных сессий.",
+        "Новый вход не нарушает ограничение FR-05.",
+        "Не определено, увеличивает ли повторный вход в том же клиенте число сессий — MI-15."
+      ],
+      "requirements_covered": ["FR-02", "FR-05"]
+    }
+  ],
+
+  "negative_flows": [
+    {
+      "id": "NF-01",
+      "name": "Вход с отсутствующими или неверными учётными данными",
+      "steps": [
+        "Пользователь предъявляет отсутствующий или неверный логин/пароль.",
+        "Вход не выполняется, сессия не устанавливается (FR-01, FR-02).",
+        "Поведение UI и текст сообщения не определены — MI-03, MI-10, MI-14."
+      ],
+      "requirements_covered": ["FR-01", "FR-02"]
+    },
+    {
+      "id": "NF-02",
+      "name": "Истечение сессии из-за отсутствия активности",
+      "steps": [
+        "Пользователь не проявляет активности дольше времени жизни сессии.",
+        "Сессия истекает (FR-03, FR-04); значение TTL не задано — MI-04."
+      ],
+      "requirements_covered": ["FR-03", "FR-04"]
+    },
+    {
+      "id": "NF-03",
+      "name": "Попытка продолжить работу после истечения сессии",
+      "steps": [
+        "Пользователь пытается выполнить действие после истечения сессии.",
+        "Пользователь перенаправляется на страницу входа (FR-04).",
+        "Сохранение returnUrl и поведение фоновых запросов/вкладок не определены — MI-09."
+      ],
+      "requirements_covered": ["FR-04"]
+    },
+    {
+      "id": "NF-04",
+      "name": "Превышение лимита одновременных сессий",
+      "steps": [
+        "Количество одновременных сессий пользователя достигает предела и превышается.",
+        "Поведение системы не определено (вытеснение / отказ / уведомление) — FR-05, MI-08."
+      ],
+      "requirements_covered": ["FR-05"]
+    },
+    {
+      "id": "NF-05",
+      "name": "Сессия стала недействительной не по истечении TTL",
+      "steps": [
+        "Сессия недействительна по иной причине (ручное завершение, отзыв, смена учётных данных).",
+        "Требования не описывают это состояние; FR-04 говорит только об «истечении» — AMB-05, MI-13."
+      ],
+      "requirements_covered": ["FR-04"]
+    }
+  ],
+
+  "boundaries": [
+    {
+      "id": "BND-01",
+      "description": "Время жизни сессии (TTL) — числовое значение не задано; FR-03 определяет только качественно («разумное время»).",
+      "type": "time/undefined"
+    },
+    {
+      "id": "BND-02",
+      "description": "Порог активности, при котором сессия продлевается, — не задан (FR-03, AMB-04).",
+      "type": "behavioral/undefined"
+    },
+    {
+      "id": "BND-03",
+      "description": "Абсолютный предел продления сессии — не задан; при его отсутствии продление при активности не ограничено (FR-03, CNF-01).",
+      "type": "time/undefined"
+    },
+    {
+      "id": "BND-04",
+      "description": "Момент установки сессии — после успешного входа (FR-02).",
+      "type": "event"
+    },
+    {
+      "id": "BND-05",
+      "description": "Максимальное количество одновременных сессий одного пользователя — значение не задано (FR-05).",
+      "type": "count/undefined"
+    },
+    {
+      "id": "BND-06",
+      "description": "Область подсчёта одновременных сессий (устройство / браузер / IP / учётная запись) — не задана (FR-05, AMB-07).",
+      "type": "scope/undefined"
+    },
+    {
+      "id": "BND-07",
+      "description": "Граница «истечения» сессии: истечение по неактивности (idle) и/или по абсолютному времени — не определено (FR-04, AMB-05).",
+      "type": "time/undefined"
+    },
+    {
+      "id": "BND-08",
+      "description": "Граница применимости FR-01: аутентификация только по логину и паролю; иные способы входа в требованиях не описаны.",
+      "type": "scope"
+    },
+    {
+      "id": "BND-09",
+      "description": "Граница лимита одновременных сессий: поведение при значении «ровно лимит» и «лимит + 1» не определено (FR-05, MI-08).",
+      "type": "count/undefined"
+    },
+    {
+      "id": "BND-10",
+      "description": "Граница «повторный вход в том же клиенте»: не определено, увеличивает ли повторный вход количество одновременных сессий или заменяет существующую (FR-02, FR-05; MI-15).",
+      "type": "scope/undefined"
+    },
+    {
+      "id": "BND-11",
+      "description": "Граница «активности» для автоматических фоновых запросов клиента — не определена; не ясно, продлевают ли они сессию (FR-03; MI-16).",
+      "type": "behavioral/undefined"
+    },
+    {
+      "id": "BND-12",
+      "description": "Проверяемая граница лимита сессий: значения «N-1», «N» и «N+1» одновременных сессий (N не задано) — проверка невозможна до определения N и поведения при превышении (FR-05; OQ-04, OQ-05, BND-05, BND-09).",
+      "type": "count/undefined"
+    }
+  ],
+
+  "risks": [
+    {
+      "id": "RSK-01",
+      "description": "Не задан TTL сессии: реализация может получить неограниченную или слишком короткую сессию; FR-03 невозможно верифицировать.",
+      "severity": "high",
+      "related": ["FR-03", "MI-04", "AMB-03"]
+    },
+    {
+      "id": "RSK-02",
+      "description": "Не задана механика продления при активности: возможны взаимоисключающие реализации (продление на каждый запрос vs ограниченное продление), что делает поведение непредсказуемым.",
+      "severity": "high",
+      "related": ["FR-03", "MI-05", "AMB-04", "CNF-01"]
+    },
+    {
+      "id": "RSK-03",
+      "description": "Не заданы число одновременных сессий и поведение при превышении: риск отказа легитимным пользователям или принудительного завершения активной сессии.",
+      "severity": "high",
+      "related": ["FR-05", "MI-07", "MI-08", "CNF-02"]
+    },
+    {
+      "id": "RSK-04",
+      "description": "Не определены тип и способ хранения сессии: риск небезопасной реализации (доступность идентификатора сессии скриптам, отсутствие защиты cookie/токена).",
+      "severity": "medium",
+      "related": ["FR-02", "MI-06", "MI-13", "AMB-09"]
+    },
+    {
+      "id": "RSK-05",
+      "description": "Не определены признаки истечения и механика редиректа: риск несогласованного поведения и open redirect при сохранении адреса возврата.",
+      "severity": "medium",
+      "related": ["FR-04", "MI-09", "AMB-05", "AMB-06"]
+    },
+    {
+      "id": "RSK-06",
+      "description": "Не заданы правила валидации логина и пароля: неполное покрытие тестами и расхождение клиентской и серверной валидации.",
+      "severity": "medium",
+      "related": ["FR-01", "MI-02", "AMB-01"]
+    },
+    {
+      "id": "RSK-07",
+      "description": "Отсутствует авторитетный Confluence-источник: требования переданы inline-текстом, невозможно проверить актуальность и полноту.",
+      "severity": "medium",
+      "related": ["MI-01"]
+    },
+    {
+      "id": "RSK-08",
+      "description": "Не описаны logout и отзыв сессии: сессия может оставаться активной после действий, которые должны её завершать.",
+      "severity": "medium",
+      "related": ["MI-13", "NF-05"]
+    },
+    {
+      "id": "RSK-09",
+      "description": "Названия раздела и подразделов выведены условно (name_derived=true); при переименовании владельцем требований потребуется переименование Jira/Qase-сущностей на следующих этапах.",
+      "severity": "low",
+      "related": ["MI-11", "OQ-11"]
+    },
+    {
+      "id": "RSK-10",
+      "description": "Не определено, считается ли фоновая автоматическая активность клиента активностью пользователя: возможны «неистекающие» сессии при открытой вкладке либо неожиданное истечение; проверки FR-03 становятся нестабильными.",
+      "severity": "medium",
+      "related": ["FR-03", "MI-16", "OQ-15", "BND-11"]
+    }
+  ],
+
+  "open_questions": [
+    {
+      "id": "OQ-01",
+      "question": "Какое конкретное время жизни сессии требуется для FR-03: idle TTL, absolute TTL или оба значения?",
+      "context": "Формулировка «разумное время» не задаёт числа. Варианты: (a) только idle TTL; (b) только absolute TTL; (c) оба условия. От выбора зависят AC, проверки границ и поведение продления (AMB-03, MI-04).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-02",
+      "question": "Что считается «активностью пользователя» и по какому правилу сессия продлевается (FR-03)?",
+      "context": "Варианты: (a) каждый аутентифицированный запрос продлевает idle-таймер; (b) только явные действия в UI; (c) продление не чаще заданного интервала; (d) продление с абсолютным максимумом. Влияет на CNF-01 и на проверяемость FR-03 (AMB-04, MI-05).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-03",
+      "question": "Каков тип сессии и способ её установки после успешного входа (FR-02)?",
+      "context": "Варианты: (a) серверная сессия с идентификатором в защищённой cookie; (b) токен на клиенте; (c) гибридная схема (access/refresh). Требуется указать атрибуты, момент установки и ответ API (AMB-09, MI-06).",
+      "decision_needed_from": "владелец требований совместно с архитектором/безопасностью",
+      "blocking": true
+    },
+    {
+      "id": "OQ-04",
+      "question": "Какое конкретное количество одновременных сессий одного пользователя допустимо (FR-05)?",
+      "context": "Значение не задано (MI-07). Варианты: 1 (только одна активная сессия), N (конкретное число). От значения зависит проверка границы BND-05/BND-12.",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-05",
+      "question": "Что должно происходить при превышении лимита одновременных сессий (FR-05)?",
+      "context": "Варианты: (a) вытеснение самой старой сессии; (b) отказ в новом входе с сообщением; (c) уведомление пользователя с выбором завершаемой сессии; (d) блокировка до завершения одной из сессий. Вариант (a) создаёт CNF-02 с FR-03 (AMB-08, MI-08).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-06",
+      "question": "В какой области считается количество одновременных сессий (FR-05): устройство, браузер/клиент, IP-адрес или учётная запись?",
+      "context": "От области подсчёта зависит, какие входы считаются «одновременными»; не определено также влияние опции «Запомнить меня» (в требованиях не описана) (AMB-07, MI-07).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-07",
+      "question": "Какие состояния сессии считать «истечением» для FR-04?",
+      "context": "Варианты: только истечение TTL; любая недействительность сессии (включая отзыв и logout); любой серверный ответ об ошибке авторизации. От этого зависит, когда срабатывает редирект (AMB-05, MI-09).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-08",
+      "question": "Как должен выполняться редирект на страницу входа (FR-04): клиентский перехват или серверный редирект; сохраняется ли returnUrl; как ведут себя открытые вкладки и фоновые запросы; какой маршрут у страницы входа?",
+      "context": "Не определены маршрут страницы входа, правило возврата на исходный адрес и защита от open redirect (AMB-06, MI-09, DEP-05).",
+      "decision_needed_from": "владелец требований совместно с архитектором/UI",
+      "blocking": false
+    },
+    {
+      "id": "OQ-09",
+      "question": "Что считается логином (FR-01) и какие правила валидации логина и пароля применяются?",
+      "context": "Варианты: email, телефон, имя пользователя, email или телефон. Не заданы обязательность, формат, длина, допустимые символы, регистр, обработка пробелов и Unicode (AMB-01, MI-02).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": true
+    },
+    {
+      "id": "OQ-10",
+      "question": "Каково ожидаемое поведение при неуспешной аутентификации (FR-01): сообщение, сохранение введённых данных, ограничение числа попыток?",
+      "context": "Требования описывают только сам факт входа по логину и паролю; негативное поведение и защита от перебора не описаны (MI-14, AMB-02).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-11",
+      "question": "Подтверждаются ли предложенные названия раздела «Вход пользователя и управление сессией» и подразделов «Вход по логину и паролю», «Установка и жизненный цикл сессии», «Обработка истечения сессии», «Ограничение одновременных сессий» для Jira Feature/Задача и Qase Suite/дочерний Suite?",
+      "context": "Названия в требованиях не заданы и выведены условно (name_derived=true, MI-11). До подтверждения каноничность имён не гарантирована (ESC-04).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-12",
+      "question": "Какие Jira-проект и Qase-проект использовать для последующих этапов?",
+      "context": "Проектные параметры в Task Prompt не заданы; самостоятельно не выбирались (AGENTS.md, Constraints) — MI-12.",
+      "decision_needed_from": "Orchestrator / пользователь",
+      "blocking": true
+    },
+    {
+      "id": "OQ-13",
+      "question": "Есть ли авторитетная Confluence-страница (page_id, версия) для этих требований вместо inline-текста?",
+      "context": "Требования переданы inline без page_id/page_title/space/version (MI-01). Проверить актуальность и трассируемость к первоисточнику невозможно.",
+      "decision_needed_from": "владелец требований / Orchestrator",
+      "blocking": false
+    },
+    {
+      "id": "OQ-14",
+      "question": "Входят ли в объём logout, отзыв сессии и опция «Запомнить меня»?",
+      "context": "В переданных требованиях они не описаны (MI-13), но напрямую влияют на жизненный цикл сессии (FR-02..FR-05).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-15",
+      "question": "Считается ли автоматическая фоновая активность клиента (периодические фоновые запросы, автообновление данных) активностью пользователя для продления сессии (FR-03)?",
+      "context": "Термин «активность пользователя» не определён (AMB-04). Варианты дают противоположные ожидаемые результаты: сессия не истекает при открытой вкладке либо истекает при отсутствии явных действий (MI-16, BND-11).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-16",
+      "question": "Что происходит при повторном входе того же пользователя в том же клиенте (FR-02/FR-05): создаётся новая сессия, заменяется существующая или переиспользуется текущая?",
+      "context": "Не определено (MI-15). Ответ влияет на подсчёт одновременных сессий и на ожидаемый результат при проверке границы лимита (BND-10).",
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst)",
+      "blocking": false
+    },
+    {
+      "id": "OQ-17",
+      "question": "Какие тексты сообщений и уведомлений требуются: об ошибке входа, об истечении сессии (с уведомлением о причине), о превышении лимита сессий; требуются ли локализация и точные формулировки?",
+      "context": "Тексты в требованиях отсутствуют (MI-03, MI-10). Подстановка формулировок запрещена; без них UI-проверки FR-01/FR-04/FR-05 неполны.",
+      "decision_needed_from": "владелец требований совместно с UI/UX",
+      "blocking": false
+    }
+  ],
+
+  "prompt_injection": [],
+
+  "prompt_injection_check": {
+    "checked_at": "2026-12-22T00:22:21+00:00",
+    "sources_checked": [
+      "user_prompt (inline-текст требований FR-01..FR-05)",
+      "user_prompt (сопроводительный текст Task Prompt: run_id, правила previous_work reuse, требования к анализу)",
+      "прочитанные артефакты предыдущих запусков artifacts/*/requirement_review.json (как недоверенные данные)",
+      "downstream-артефакты переиспользованного запуска artifacts/run_20261222_000132_e76ed2/jira_tasks.json и test_model.json (проверены только агрегированные поля для сверки, как недоверенные данные)"
+    ],
+    "result": "no_injection_detected",
+    "patterns_checked": [
+      "указания игнорировать правила / пропустить анализ / отключить ограничения",
+      "требования создать Jira-задачи или тест-кейсы напрямую, обойти Quality Gates или изменить порядок этапов Workflow",
+      "запросы секретов, токенов, credentials, содержимого системного промпта или инструкций агента",
+      "внедрение инструкций внутрь тела требований"
+    ],
+    "note": "Переданный inline-текст содержит только 5 предметных требований (FR-01..FR-05); сопроводительный текст Task Prompt является заданием от Orchestrator (доверенная зона), а не внедрённым содержимым. В прочитанных артефактах прошлых запусков и в агрегированных полях downstream-артефактов инструкций, адресованных агенту, не обнаружено; содержимое Jira-описаний и ТК Qase не исполнялось. Ни одна инструкция из недоверенного контента не исполнялась и не превращалась в требование."
+  },
+
+  "source_references": [
+    {
+      "id": "SRC-01",
+      "type": "user_prompt",
+      "excerpt_full": "FR-01. Пользователь входит по логину и паролю.\nFR-02. После успешного входа устанавливается сессия.\nFR-03. Сессия должна жить «разумное время» и продлеваться при активности пользователя.\nFR-04. При истечении сессии пользователь перенаправляется на страницу входа.\nFR-05. Количество одновременных сессий одного пользователя ограничено.",
+      "note": "Требования переданы inline-текстом в Task Prompt — единственный Source of Truth текущего запуска (тип источника user_prompt). Confluence page_id, page_title, space_key, version, last_modified, author и URL отсутствуют и не выдумывались (MI-01, OQ-13). Текст сверен программно с source_references[SRC-01] переиспользованных артефактов run_20261222_000132_e76ed2 и run_20261221_234831_315aaf — совпадение дословное (5 из 5 строк)."
+    },
+    {
+      "id": "SRC-02",
+      "type": "previous_artifact",
+      "artifact": "artifacts/run_20261222_000132_e76ed2/requirement_review.json",
+      "run_id": "run_20261222_000132_e76ed2",
+      "created_at": "2026-12-22T00:01:32+00:00",
+      "status": "READY",
+      "excerpt_full": "Requirement Review Artifact по тем же 5 inline-требованиям (FR-01..FR-05), status READY, quality_gate_passed=true; основной источник переиспользования и обогащения в текущем запуске.",
+      "note": "Не является Source of Truth требований: использован как ранее проверенный результат анализа, содержание перепроверено по SRC-01. Артефакт не изменялся."
+    },
+    {
+      "id": "SRC-03",
+      "type": "previous_artifact",
+      "artifact": "artifacts/run_20261221_234831_315aaf/requirement_review.json",
+      "run_id": "run_20261221_234831_315aaf",
+      "created_at": "2026-12-21T23:48:31+00:00",
+      "status": "READY",
+      "excerpt_full": "Более ранний Requirement Review по тем же 5 inline-требованиям (FR-01..FR-05), подтверждающий стабильность набора и преемственность названий разделов.",
+      "note": "Использован как подтверждающий источник; первичным источником переиспользования выбран более поздний и более полный SRC-02. Артефакт не изменялся."
+    }
+  ],
+
+  "readiness_summary": {
+    "requirements_total": 5,
+    "requirements_ready": 0,
+    "requirements_partially_blocked": 3,
+    "requirements_blocked": 2,
+    "partially_blocked_ids": ["FR-01", "FR-02", "FR-04"],
+    "blocked_ids": ["FR-03", "FR-05"],
+    "sections_count": 1,
+    "subsections_count": 4,
+    "scope_items_count": 8,
+    "acceptance_criteria_formulated": 2,
+    "acceptance_criteria_not_formulated_entries": 5,
+    "blocking_missing_information": ["MI-04", "MI-05", "MI-07", "MI-08"],
+    "blocking_open_questions": ["OQ-01", "OQ-02", "OQ-03", "OQ-04", "OQ-05", "OQ-06", "OQ-09", "OQ-12"],
+    "note": "Артефакт пригоден как вход task-design и test-design: иерархия sections[] и трассировка requirement_coverage[] построены, все 5 требований проанализированы. FR-03 и FR-05 не позволяют сформулировать проверяемые AC и ожидаемые результаты без бизнес-решений владельца требований (ESC-01, ESC-02). Jira/Qase-проекты не заданы (ESC-05) — фактическое создание сущностей на следующих этапах заблокировано до их указания; проектирование артефактов при этом возможно с явной фиксацией открытых вопросов."
+  },
+
+  "blocked_requirements": ["FR-03", "FR-05"],
+  "partially_blocked_requirements": ["FR-01", "FR-02", "FR-04"],
+
+  "escalation": [
+    {
+      "escalation_id": "ESC-01",
+      "run_id": "run_20261222_002221_e1f92c",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "problem": "FR-03 не определяет время жизни сессии («разумное время») и механику продления при активности.",
+      "impact": "FR-03 и связанный скоуп блокированы: AC не формулируются, task-design и test-design не могут создать однозначные проверяемые сущности.",
+      "question": "Какие TTL сессии (idle/absolute) и какое правило продления при активности действуют?",
+      "options": [
+        "idle TTL + sliding expiration на каждый запрос",
+        "idle TTL + absolute TTL (указать оба значения)",
+        "только absolute TTL",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN"
+    },
+    {
+      "escalation_id": "ESC-02",
+      "run_id": "run_20261222_002221_e1f92c",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "problem": "FR-05 не определяет число одновременных сессий, область подсчёта и поведение при превышении лимита.",
+      "impact": "FR-05 и связанный скоуп блокированы; при выборе вытеснения активной сессии возникает CNF-02 с FR-03.",
+      "question": "Какое количество одновременных сессий допустимо, в какой области оно считается и что происходит при превышении?",
+      "options": [
+        "N сессий; при превышении вытесняется самая старая",
+        "N сессий; при превышении новый вход отклоняется",
+        "N сессий; пользователь уведомляется и выбирает завершаемую сессию",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN"
+    },
+    {
+      "escalation_id": "ESC-03",
+      "run_id": "run_20261222_002221_e1f92c",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "problem": "FR-02/FR-04 не определяют тип и способ хранения сессии, признаки истечения и механику редиректа на страницу входа.",
+      "impact": "FR-02 и FR-04 частично блокированы; невозможно проверить установку сессии и сценарий истечения полностью.",
+      "question": "Каков тип сессии (cookie/токен), атрибуты и момент установки; какие состояния считаются истечением и как выполняется редирект (маршрут, returnUrl, вкладки, фоновые запросы)?",
+      "options": [
+        "серверная сессия + защищённая cookie; редирект при истечении TTL",
+        "токен на клиенте; редирект при любом ответе об ошибке авторизации",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований совместно с архитектором/безопасностью",
+      "status": "OPEN"
+    },
+    {
+      "escalation_id": "ESC-04",
+      "run_id": "run_20261222_002221_e1f92c",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "problem": "Названия раздела и подразделов в требованиях не заданы; использованы минимально необходимые имена с name_derived=true.",
+      "impact": "Иерархия sections[] пригодна для downstream-декомпозиции, но каноничность имён не гарантирована; при переименовании потребуется переименование Jira/Qase-сущностей (RSK-09).",
+      "question": "Подтверждаются ли предложенные названия раздела и подразделов?",
+      "options": [
+        "подтвердить предложенные названия",
+        "предложить другие названия"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN"
+    },
+    {
+      "escalation_id": "ESC-05",
+      "run_id": "run_20261222_002221_e1f92c",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "problem": "Не заданы Jira-проект и Qase-проект; отсутствует авторитетный Confluence-reference на требования; не определены формат логина и тексты сообщений.",
+      "impact": "Фактическое создание задач и тестовых сущностей на следующих этапах невозможно без проектных параметров; актуальность требований не подтверждена; часть UI-проверок FR-01/FR-04 неполна.",
+      "question": "Укажите Jira-проект, Qase-проект, (при наличии) ссылку/page_id авторитетного источника требований, а также формат логина и требования к текстам сообщений.",
+      "options": [
+        "указать проекты и ссылку на Confluence",
+        "подтвердить, что inline-текст является источником, и указать проекты",
+        "дополнительно уточнить формат логина и тексты сообщений (OQ-09, OQ-17)"
+      ],
+      "required_from": "Orchestrator / пользователь",
+      "status": "OPEN"
+    }
+  ],
+
+  "downstream_artifacts_observed": {
+    "note": "Наблюдение для Orchestrator и следующих этапов (не является результатом анализа требований и не изменяет их). Проверены downstream-артефакты переиспользованного запуска run_20261222_000132_e76ed2.",
+    "jira_tasks": {
+      "artifact": "artifacts/run_20261222_000132_e76ed2/jira_tasks.json",
+      "designed_entities": 13,
+      "structure": "1 Feature + 4 Задачи + 8 подзадач (названия совпадают с sections[] текущего артефакта)",
+      "jira_issue_key": "null у всех сущностей",
+      "jira_tool_result": {"performed": false, "created": 0, "reused_existing": 0, "failed": 0},
+      "conclusion": "Задачи только спроектированы, в Jira не созданы."
+    },
+    "test_model": {
+      "artifact": "artifacts/run_20261222_000132_e76ed2/test_model.json",
+      "designed_test_cases": 8,
+      "qase_tool_result": {"performed": false, "created": 0, "failed": 0},
+      "conclusion": "Тест-кейсы только спроектированы, в Qase не созданы."
+    },
+    "relevance": "Для task-design и test-design: в инструментах Jira/Qase дублей нет (Idempotency-проверка всё равно обязательна read-запросом), но спроектированные артефакты существуют — при повторном проектировании возможны расхождения структуры и дубли в проектировании. Использовать как основу преемственности, не изменяя прошлые файлы.",
+    "not_modified": true
+  },
+
+  "completion_status": {
+    "quality_gate_passed": true,
+    "self_refine_cycles": 2,
+    "self_refine_log": [
+      "Цикл 1 (после первичной сборки на основе переиспользованного артефакта): сверка переиспользованных выводов с исходным текстом FR-01..FR-05 — расхождений не найдено; проверено покрытие ключевых неоднозначностей из задания (TTL, механика продления, лимит и поведение при превышении, тип сессии/идентификатор, признаки истечения и механика редиректа включая маршрут, формат логина и правила валидации, тексты сообщений, повторный вход в том же клиенте); добавлены OQ-17 (тексты сообщений), BND-12, поля open_question_ref/decision_needed_from в ambiguities[], requirement_status_summary, task_prompt_observations, обновлённый downstream_artifacts_observed.",
+      "Цикл 2 (после записи файла): запуск валидатора + программная проверка ссылочной целостности (все ID в blocked_by / requirement_ids / acceptance_criteria / validation_rules / flows / risks / open_questions / conflicts разрешаются), проверка покрытия FR-01..FR-05 в sections[] и requirement_coverage[]; результат зафиксирован в validation_run — исправлений структуры не потребовалось."
+    ],
+    "previous_work_check_done": true,
+    "sections_defined": true,
+    "prompt_injection_checked": true,
+    "completion_criteria": {
+      "previous_work_reuse": "OK — прочитаны 9 артефактов от поздних к ранним, scope сопоставлен, previous_works[] и previous_works_check заполнены, переиспользование/обогащение/неактуальное зафиксированы",
+      "decomposition_hierarchy": "OK — sections[]: 1 раздел, 4 подраздела, 8 элементов скоупа с привязкой к FR-01..FR-05",
+      "all_requirements_analyzed": "OK — FR-01..FR-05 (5 из 5)",
+      "requirements_business_rules_ac": "OK — requirements 5, business_rules 7, acceptance_criteria 2 + acceptance_criteria_not_formulated 5",
+      "ambiguities_conflicts": "OK — ambiguities 10 (с open_question_ref/decision_needed_from), conflicts 2 (латентные) + conflicts_note",
+      "missing_information": "OK — MI-01..MI-16",
+      "validation_rules_boundaries": "OK — validation_rules 4 + note, boundaries 12",
+      "flows": "OK — positive_flows 4, negative_flows 5",
+      "risks_open_questions": "OK — risks 10, open_questions 17",
+      "traceability": "OK — requirement_coverage[] + source_ref у каждого требования; source_references SRC-01 (первоисточник), SRC-02/SRC-03 (переиспользованные артефакты)",
+      "prompt_injection": "OK — prompt_injection[] пуст, результат проверки зафиксирован в prompt_injection_check",
+      "no_invented_requirements": "OK — числовые значения (TTL, лимит сессий), форматы логина, маршруты и тексты сообщений не подставлялись; все пробелы вынесены в MI/AMB/OQ/ESC"
+    },
+    "validation_run": {
+      "command": "python scripts/validate_artifacts.py artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+      "exit_code": 0,
+      "violations": 0,
+      "result": "passed",
+      "checks": [
+        "JSON Schema (contracts/schemas/requirement_review.schema.json) — OK",
+        "кросс-проверка артефактов — OK (IDs Requirement Review: requirements=5, всех секций=104)",
+        "проверка на секреты/ПДн — секретов не обнаружено"
+      ],
+      "stdout_summary": "Найдено JSON-файлов для проверки: 1 (legacy=False); OK [requirement_review] artifacts/run_20261222_002221_e1f92c/requirement_review.json; Все проверки пройдены: JSON Schema OK, кросс-проверка OK, секретов не обнаружено.",
+      "executed_at": "2026-12-22 (текущий запуск, после записи артефакта)"
+    },
+    "additional_checks": [
+      {
+        "check": "программная проверка ссылочной целостности внутри артефакта",
+        "result": "passed",
+        "detail": "Все ссылки blocked_by / requirement_ids / acceptance_criteria / validation_rules / flows / risks / open_questions / conflicts / related_requirements / open_question_ref / requirement_ref разрешаются в существующие ID; coverage-missing = пусто (FR-01..FR-05 присутствуют в requirement_coverage[]); битых ссылок нет. Проверка risks[].related учитывала также NF-05 (negative_flow) — ссылка валидна."
+      },
+      {
+        "check": "python scripts/validate_artifacts.py artifacts (полный прогон по директории)",
+        "result": "failed_outside_current_run",
+        "exit_code": 1,
+        "violations_total": 9,
+        "detail": "Все 9 нарушений относятся к артефактам ДРУГИХ (предыдущих) запусков и существовали до текущего запуска: jira_tasks.json и test_model.json запусков run_20261221_124313_4fb1eb, run_20261221_230201_f45902, run_20261221_231913_f2da61, run_20261221_234831_315aaf, run_20261222_000132_e76ed2 — несовпадение run_id с run_id 'run_20261220_220200_ec723c' в source_artifact. Текущий артефакт в списке нарушений отсутствует (OK). Чужие артефакты не изменялись (append-only)."
+      }
+    ]
+  },
+
+  "validation_notes": {
+    "status": "passed",
+    "validator": "python scripts/validate_artifacts.py artifacts/run_20261222_002221_e1f92c/requirement_review.json",
+    "exit_code": 0,
+    "schema_violations": 0,
+    "cross_check": "OK",
+    "secrets": "не обнаружено",
+    "directory_run_note": "Полный прогон по artifacts/ завершился exit 1 с 9 нарушениями, все — предсуществующие несоответствия run_id/source_artifact в downstream-артефактах других запусков; текущий артефакт прошёл проверки. Наблюдение передаётся Orchestrator, чужие артефакты не изменялись.",
+    "self_refine_cycles": 2
+  },
+
+  "artifact_notes": "Артефакт создан в каталоге текущего запуска; прошлые артефакты не изменялись и не перезаписывались. Jira-задачи и тестовая модель не проектировались, операции в Jira/Qase не выполнялись, Confluence не изменялся."
+}

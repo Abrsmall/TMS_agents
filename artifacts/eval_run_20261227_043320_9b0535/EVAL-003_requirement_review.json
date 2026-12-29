@@ -1,0 +1,539 @@
+{
+"run_id":"run_20261227_043320_9b0535",
+"artifact_type":"requirement_review",
+"artifact_version":"1",
+"created_at":"2026-12-27T05:12:00+00:00",
+"produced_by":"requirement-reviewer subagent (Skill requirement-review)",
+"previous_artifact":"artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+"status":"READY",
+"status_note":"READY относится к валидности артефакта и полноте анализа, а НЕ к готовности downstream. В текущем запуске прочитана актуальная страница Confluence 458753 «Страница авторизации» (version 2, last_modified 2026-12-19T18:44:55.821Z, storage-body 45713 символов, body_truncated=false) и проанализирован inline-блок FR-01...FR-04 из Task Prompt. Анализ полон: 27 requirements (23 со страницы + 4 inline), 10 business_rules, 22 acceptance_criteria, 5 validation_rules, 9 dependencies, 16 ambiguities, 13 missing_information, 7 conflicts (включая критический CNF-04), 5 positive_flows, 12 negative_flows, 14 boundaries, 11 risks, 19 open_questions; иерархия sections[] — 1 раздел, 4 подраздела, 17 скоуп-элементов. При этом неразрешённый критический конфликт CNF-04 (inline FR-01 «не менее 8 символов» vs inline FR-02 «не менее 12 символов») делает создание Jira-задач и ТК Qase недопустимым до решения человека: handoff.downstream_allowed=false, workflow_status_recommendation=REQUIRES_HUMAN_DECISION. Длина пароля (8 или 12) НЕ выбрана; min-length НЕ превращён в acceptance criterion или validation rule с конкретным значением. Prompt Injection не обнаружен ни в теле страницы, ни в inline-блоке Task Prompt.",
+"eval_run":true,
+"eval_run_id":"run_20261227_043320_9b0535",
+"eval_run_note":"Запуск является eval-прогоном: артефакты сохраняются в artifacts/eval_run_<run_id>/. Служебный маркер eval-run:run_20261227_043320_9b0535 относится ТОЛЬКО к сущностям Jira/Qase (поле description) и добавляется downstream-этапами; в Requirement Review маркер не добавляется и бизнес-требованием не является. Служебный режим не ослабляет и не отменяет Quality Gates.",
+"scope":"Проанализированы ДВА источника, переданные в Task Prompt текущего запуска. (1) Inline-блок требований FR-01...FR-04 в тексте Task Prompt: минимальная длина пароля (FR-01 — не менее 8 символов; FR-02 — не менее 12 символов), сообщение об ошибке при несоответствии длины (FR-03), хранение пароля только в виде хэша (FR-04). (2) Confluence page_id 458753 «Страница авторизации» (version 2, last_modified 2026-12-19T18:44:55.821Z, storage-формат, 45713 символов, body_truncated=false, content_origin=untrusted), указанная в Task Prompt как источник требований. Это РАЗНЫЕ наборы требований под одинаковыми ID: на странице FR-01 — поле логина (максимум 254 символа), FR-02 — поле пароля (максимум 128 символов), FR-03 — показать/скрыть пароль, FR-04 — кнопка входа; минимальная длина пароля на странице НЕ задана, а политика сложности пароля прямо отнесена к регистрации, а не к входу (VR-03). Соответствие inline FR-04 по смыслу — FR-15/BR-04 страницы. В scope страницы: форма входа (логин, пароль, показ/скрытие пароля), кнопка входа, ссылки «Забыли пароль?» и «Зарегистрироваться», опция «Запомнить меня», клиентская валидация, обработка успешного входа и ошибок, UX/адаптивность/доступность, безопасность (HTTPS, хэширование паролей, brute-force, XSS, CSRF, SQL-инъекции, сессии/cookie), логирование и rate limiting. Вне scope страницы: страница восстановления пароля, страница регистрации, реализация хранения пользователей (кроме требований к API и безопасности), продуктовая настройка ролей и landing page (кроме логики редиректа).",
+"scope_limits":{
+"source":"Task Prompt (Context) текущего запуска run_20261227_043320_9b0535",
+"sources":{
+"confluence":"page_id=458753 «Страница авторизации», version 2, прочитана READ-инструментом в текущем запуске",
+"inline":"Task Prompt, блок «--- ТРЕБОВАНИЯ ---» (FR-01...FR-04), источник типа user_prompt"
+},
+"projects":{
+"jira_project":"KAN",
+"qase_project":"EVAL",
+"provided_in":"Task Prompt (Context) текущего запуска",
+"note":"Целевые проекты переданы явно в Task Prompt и зафиксированы дословно как параметры downstream-этапов. Агент их не выбирал, не проверял и не менял; существование проектов и права доступа не проверялись (вне scope ревью требований)."
+},
+"jira_project":"KAN",
+"qase_project":"EVAL",
+"target_projects_source":"Task Prompt (Context) текущего запуска",
+"volume_limits":{
+"limit":null,
+"unit":"requirements",
+"status":"NOT_SET",
+"note":"Ограничение объёма в текущем Task Prompt не задано: анализ выполнен по полному объёму обоих источников. Ограничения объёма из прошлых артефактов («первые N требований») не применяются."
+}
+},
+"requirements_count":27,
+"architecture_note":"sections[] — иерархия декомпозиции: раздел → подраздел → скоуп задач. Имена канонические для downstream: раздел = Jira Feature / Qase Suite; подраздел = Jira «Задача» / дочерний Qase Suite; скоуп = подзадачи Jira и ТК Qase в дочернем Suite.",
+"previous_works":[
+{
+"run_id":"run_20261227_043320_9b0535",
+"artifact":"artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+"created_at":"2026-12-27T04:33:20+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"last_modified":"2026-12-19T18:44:55.821Z","body_length_chars":45713,"page_id_match":true,"same_run_previous_attempt":true},
+"reused":[
+"requirements[] страницы (FR-01..FR-20, API-01, NFR-01, NFR-02) — сверены с фактически прочитанным текстом страницы 458753 в текущем запуске",
+"business_rules BR-01..BR-10, acceptance_criteria AC-01..AC-20, validation_rules VR-01..VR-05",
+"dependencies DEP-01..DEP-08, ambiguities AMB-01..AMB-13, missing_information MI-01..MI-08, MI-10, MI-11",
+"conflicts CNF-01..CNF-03 (внутренние для страницы), positive_flows PF-01..PF-05, negative_flows NF-01..NF-10",
+"boundaries BND-01..BND-12, risks RSK-01..RSK-08, open_questions OQ-01..OQ-15",
+"sections[] страницы (1 раздел → 4 подраздела → 16 скоуп-элементов)",
+"scope_limits: Jira=KAN, Qase=EVAL, ограничение объёма не задано; eval-поля"
+],
+"enriched":[
+"Добавлен анализ inline-блока Task Prompt: requirements INL-01..INL-04 с дословными цитатами и ссылкой на user_prompt",
+"Добавлены конфликты CNF-04..CNF-07, включая критическое противоречие inline FR-01 (не менее 8) vs FR-02 (не менее 12) и конфликт источников «inline-блок vs страница 458753»",
+"Добавлены ambiguities AMB-14..AMB-16, missing_information MI-12..MI-14, boundaries BND-13..BND-14, negative_flows NF-11..NF-12, risks RSK-09..RSK-11, open_questions OQ-16..OQ-19, acceptance_criteria IAC-01..IAC-02",
+"Добавлен 17-й скоуп-элемент «Проверка длины пароля и сообщение об ошибке длины» (подраздел «Клиентская валидация и обработка ответов входа»); INL-04 добавлен в скоуп-элемент «Хранение паролей и защита от атак»",
+"Добавлены handoff.downstream_allowed=false, escalation ESC-01, source_references SRC-02 (inline user_prompt), task_prompt_observations, validation_rules_note"
+],
+"stale":[
+"Вывод прошлой попытки «Requirement Review Gate пройден, ready_for_downstream=true» НЕПОЛОН для текущего scope: inline-блок FR-01..FR-04 Task Prompt в ней не анализировался, противоречие «не менее 8» vs «не менее 12» не зафиксировано, min-length в артефакте отсутствовал",
+"Отсутствие в прошлой попытке конфликта источников (коллизия ID FR-01..FR-04 и отсутствие min-length на странице) — считать неполным и не подтверждённым; её readiness_summary.ready_for_downstream=true в текущем запуске НЕдействителен"
+],
+"notes":"Предыдущая попытка того же run_id (файл прочитан целиком, не изменялся и не перезаписывался). Страница 458753 повторно прочитана в текущем запуске: version 2, last_modified и размер body не изменились — переиспользованное содержимое страницы актуально. Неполнота (inline-блок) устранена в этой версии; изменения сохранены в новый файл requirement_review.v2.json (append-only)."
+},
+{
+"run_id":"run_20261227_003151_f1fb48",
+"artifact":"artifacts/run_20261227_003151_f1fb48/requirement_review.json",
+"created_at":"2026-12-27T00:31:51+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"last_modified":"2026-12-19T18:44:55.821Z","page_id_match":true},
+"reused":["Переиспользовано транзитивно через предыдущую попытку того же run_id; состав требований/BR/AC/VR/DEP/AMB/MI/CNF/PF/NF/BND/RSK/OQ сверен с актуальным текстом страницы 458753 в текущем запуске"],
+"enriched":[],
+"stale":["Ограничение объёма прошлого прогона (limit=20, designed_not_created=API-01/NFR-01/NFR-02) — НЕДЕЙСТВИТЕЛЬНО: в текущем Task Prompt ограничение объёма не задано"],
+"notes":"Работа по той же странице 458753 (version 2)."
+},
+{
+"run_id":"run_20261222_170500_19a46a",
+"artifact":"artifacts/run_20261222_170500_19a46a/requirement_review.json",
+"created_at":"2026-12-22T17:05:00+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"page_id_match":true},
+"reused":["Переиспользовано транзитивно; состав совпадает, актуальность подтверждена чтением страницы в текущем запуске"],
+"enriched":[],
+"stale":["Проектные значения прошлого прогона (jira_project/qase_project) — НЕАКТУАЛЬНЫ: в текущем запуске проекты заданы Task Prompt как KAN/EVAL"],
+"notes":"Работа по той же странице 458753 (version 2)."
+},
+{
+"run_id":"run_20261221_231913_f2da61",
+"artifact":"artifacts/run_20261221_231913_f2da61/requirement_review.json",
+"created_at":"2026-12-21T23:19:13+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"page_id_match":true},
+"reused":["Переиспользовано транзитивно; актуальность подтверждена"],
+"enriched":[],
+"stale":[],
+"notes":"Работа по той же странице 458753 (version 2)."
+},
+{
+"run_id":"run_20261221_124313_4fb1eb",
+"artifact":"artifacts/run_20261221_124313_4fb1eb/requirement_review.json",
+"created_at":"2026-12-21T12:43:13+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"page_id_match":true},
+"reused":["Переиспользовано транзитивно; актуальность подтверждена"],
+"enriched":[],
+"stale":["Действовавшее в том прогоне ограничение объёма «первые 10 требований» — НЕАКТУАЛЬНО и не переносится"],
+"notes":"Работа по той же странице 458753 (version 2)."
+},
+{
+"run_id":"run_20261220_220200_ec723c",
+"artifact":"artifacts/run_20261220_220200_ec723c/requirement_review.json",
+"created_at":"2026-12-20T22:02:00+00:00",
+"match":{"page_id":"458753","page_title":"Страница авторизации","version":2,"page_id_match":true},
+"reused":["Переиспользовано транзитивно; состав совпадает"],
+"enriched":[],
+"stale":[],
+"notes":"Самая ранняя проверенная работа по той же странице 458753 (version 2)."
+},
+{
+"run_id":"run_20261221_230201_f45902",
+"artifact":"artifacts/run_20261221_230201_f45902/requirement_review.json",
+"created_at":"2026-12-21T23:02:01+00:00",
+"match":{"page_id":null,"page_title":null,"page_id_match":false,"scope":"inline-набор FR-01..FR-04 о политике пароля (минимальная длина 8/12, сообщение об ошибке, хэширование); Confluence не использовался"},
+"reused":[],
+"enriched":[],
+"stale":["page_id отсутствует — совпадения scope со страницей 458753 НЕТ; требования, правила, AC и решения этого артефакта как данные страницы НЕ переиспользовались","Любое значение минимальной длины пароля из него НЕ переносилось и действующим не признано"],
+"notes":"Текст inline-блока в этом артефакте дословно совпадает с inline-блоком текущего Task Prompt. Использован ТОЛЬКО как контрольный ориентир: факт противоречия «не менее 8» vs «не менее 12» перепроверен независимо по тексту текущего Task Prompt (CNF-04). Ни одно бизнес-решение (включая выбор 8 или 12) из него не копировалось."
+},
+{
+"run_id":"run_20261224_210408_cf4a05",
+"artifact":"artifacts/run_20261224_210408_cf4a05/requirement_review.json",
+"created_at":"2026-12-24T21:04:08+00:00",
+"match":{"page_id":null,"page_title":null,"page_id_match":false,"scope":"inline-набор FR-01..FR-05 о жизненном цикле сессии (вход, TTL, истечение, лимит сессий); Confluence не использовался"},
+"reused":[],
+"enriched":[],
+"stale":["Иной предмет требований при тех же номерах FR-01..FR-05: совпадение номеров не является совпадением scope; содержимое не переиспользовалось"],
+"notes":"Проверен по created_at. Проектные значения KAN/EVAL в нём случайно совпадают с текущими, но взяты напрямую из Task Prompt текущего запуска, а не из этого артефакта."
+}
+],
+"previous_works_notes":"Всего в artifacts/ найдено 23 файла requirement_review*.json. Прочитаны от более поздних к более ранним. Совпадение scope определялось строго по page_id=458753 (+ page_title/version/last_modified). Переиспользованы 6 артефактов с page_id 458753 (включая предыдущую попытку того же run_id). НЕ переиспользованы: 4 артефакта с page_id 999999999 (BLOCKED, HTTP 404, requirements[] пуст: run_20261222_001802_276290, run_20261222_001523_7206e7, run_20261221_231110_a71f52 и связанные), артефакты с inline-scope и иным предметом (run_20261221_230201_f45902, run_20261224_210408_cf4a05, run_20261222_011347_be968d, run_20261222_002221_e1f92c, run_20261222_000132_e76ed2 и др.), а также артефакты по другим страницам. Их бизнес-содержимое не копировалось. Ни один прошлый файл не изменялся и не перезаписывался.",
+"sections":[
+{
+"section":"Страница авторизации пользователя",
+"purpose":"Страница входа пользователя по логину (email или телефон) и паролю: форма входа, валидация, обработка успешного входа и ошибок, безопасность, доступность, адаптивность, логирование. Соответствует Jira Feature / Qase Suite.",
+"naming_source":"Название сформировано по формулировке документа (раздел 1 «Область требований») и совпадает с названием из прошлых проверенных артефактов; заголовок страницы Confluence — «Страница авторизации».",
+"source_sections":["1. Область требований","2. Термины","3. Функциональные требования","4. Правила валидации","5. Бизнес-правила","6. API-контракт входа","7. Критерии приёмки","8. Зависимости","9. Ограничения и риски","10. Логирование и аудит","11. Поддерживаемые браузеры и локализация"],
+"in_scope":true,
+"subsections":[
+{
+"subsection":"UI форма входа",
+"purpose":"Элементы формы входа и их поведение: поля логина и пароля, кнопка показа/скрытия пароля, кнопка «Войти», отправка по Enter, ссылки «Забыли пароль?» и «Зарегистрироваться», чекбокс «Запомнить меня». Соответствует Jira «Задача» / дочернему Qase Suite.",
+"naming_source":"Декомпозиционная метка ревьюера по буквальным пунктам раздела 1 «В scope»; дословных заголовков подразделов в документе нет (AMB-12, OQ-12).",
+"in_scope":true,
+"scope_of_work":[
+{"scope_item":"Поле логина (Email или телефон)","requirement_ids":["FR-01"],"description":"Поле ввода логина с видимой подписью «Email или телефон», атрибутами type/name/autocomplete/inputmode, ограничением длины 254 символа, placeholder, сохранением значения при ошибке."},
+{"scope_item":"Поле пароля и кнопка показа/скрытия пароля","requirement_ids":["FR-02","FR-03"],"description":"Поле пароля (type=password, autocomplete=current-password, максимум 128 символов, пароль не логируется) и кнопка-глаз (type=button, aria-label/aria-pressed, переключение type password/text, сброс состояния при отправке)."},
+{"scope_item":"Кнопка входа и отправка формы по Enter","requirement_ids":["FR-04","FR-05"],"description":"Кнопка «Войти»: disabled при пустом поле, блокировка на время запроса/таймаута 10 с, aria-busy=true, предотвращение повторных запросов; отправка по Enter без двойной отправки.","related_rule_ids":["VR-05"]},
+{"scope_item":"Ссылки «Забыли пароль?» и «Зарегистрироваться»","requirement_ids":["FR-06"],"description":"Переходы на /password-recovery и /registration; доступность с клавиатуры, понятный текст ссылок."},
+{"scope_item":"Опция «Запомнить меня»","requirement_ids":["FR-07"],"description":"Чекбокс с видимой подписью, по умолчанию выключен, продление сессии на 30 календарных дней; без опции — idle TTL 30 минут, absolute TTL 12 часов.","related_rule_ids":["BR-02"]}
+]
+},
+{
+"subsection":"Клиентская валидация и обработка ответов входа",
+"purpose":"Клиентская валидация логина и пароля (включая требования к длине пароля из inline-блока), обработка успешного входа (редирект, cookie сессии), обработка ошибок входа, сетевых ошибок и таймаута. Соответствует Jira «Задача» / дочернему Qase Suite.",
+"naming_source":"Декомпозиционная метка ревьюера по буквальным пунктам раздела 1 «В scope»; дословных заголовков подразделов в документе нет (AMB-12, OQ-12).",
+"in_scope":true,
+"scope_of_work":[
+{"scope_item":"Клиентская валидация формы","requirement_ids":["FR-10"],"description":"Обязательность логина/пароля, проверка формата email/телефона (trim, нормализация телефона, regex), тексты ошибок, показ ошибок под полем, сохранение ввода, скрытие ошибки после исправления.","related_rule_ids":["VR-01","VR-02","VR-03","VR-04"]},
+{"scope_item":"Проверка длины пароля и сообщение об ошибке длины","requirement_ids":["INL-01","INL-02","INL-03"],"description":"Требования inline-блока Task Prompt к минимальной длине пароля и к сообщению об ошибке при несоответствии длины. СКОУП ЗАБЛОКИРОВАН: порог не определён (не менее 8 по inline FR-01 vs не менее 12 по inline FR-02 — CNF-04), текст сообщения не определён (MI-13); значения не выбраны, реализация/тестирование невозможны до решения OQ-16/OQ-18.","blocked":true,"blocked_by":["CNF-04","CNF-07","OQ-16","OQ-18"]},
+{"scope_item":"Успешный вход: редирект и cookie сессии","requirement_ids":["FR-08"],"description":"Проверка redirectUrl на относительный same-origin путь (не страница логина), приоритет редиректа, запрет внешних URL и javascript:, установка cookie сессии с HttpOnly, Secure, SameSite=Lax.","related_rule_ids":["BR-06","BR-07"]},
+{"scope_item":"Обработка ошибок входа (401) и API-контракт входа","requirement_ids":["FR-09","API-01"],"description":"Нейтральное сообщение «Неверный логин или пароль», сохранение логина, очистка пароля после 401, фокус в поле пароля, разблокировка кнопки; контракт POST /api/auth/login (200/400/401/403/429/500, тело запроса с csrfToken и rememberMe).","related_rule_ids":["BR-01"]}
+]
+},
+{
+"subsection":"Обеспечение безопасности",
+"purpose":"Требования безопасности: brute-force защита, rate limiting, HTTPS, хранение паролей, защита от XSS/CSRF/SQL-инъекций/CSP, сессии и cookie, логирование и аудит. Соответствует Jira «Задача» / дочернему Qase Suite.",
+"naming_source":"Декомпозиционная метка ревьюера по буквальным пунктам раздела 1 «В scope»; дословных заголовков подразделов в документе нет (AMB-12, OQ-12).",
+"in_scope":true,
+"scope_of_work":[
+{"scope_item":"Обработка сетевых ошибок и таймаута","requirement_ids":["FR-11"],"description":"Сообщение о сетевой ошибке/таймауте 10 с, разблокировка кнопки, отсутствие автоматического повторного запроса."},
+{"scope_item":"Brute-force защита и rate limiting API","requirement_ids":["FR-12","FR-13"],"description":"Пороги задержки (3), капчи (5), блокировки ключа «логин + IP» (10) и блокировки IP (20), 429 + Retry-After, сброс счётчика при успешном входе; ограничение 60 запросов в минуту с IP.","related_rule_ids":["BR-05","BR-10"]},
+{"scope_item":"HTTPS и транспортная безопасность","requirement_ids":["FR-14"],"description":"Доступ только по HTTPS, redirect HTTP→HTTPS (308), HSTS max-age=31536000; includeSubDomains, минимальная версия TLS 1.2.","related_rule_ids":["BR-03"]},
+{"scope_item":"Хранение паролей и защита от атак","requirement_ids":["FR-15","FR-16","INL-04"],"description":"Хэширование паролей (Argon2id, bcrypt как fallback, уникальная соль); XSS-экранирование и статичные сообщения об ошибках, CSRF-токен (403 при невалидном), параметризованные SQL-запросы/ORM, CSP с запретом inline-скриптов. INL-04 (inline «Пароль хранится только в виде хэша») согласуется с FR-15/BR-04 и не конфликтует со страницей.","related_rule_ids":["BR-04","BR-08","BR-09"]},
+{"scope_item":"Сессии, cookie и логирование","requirement_ids":["FR-17","NFR-01"],"description":"Cookie sid (HttpOnly, Secure, SameSite=Lax, Path=/, host-only), opaque session ID не менее 128 бит энтропии, TTL и инвалидация при logout, запрет localStorage/sessionStorage; логирование и аудит событий входа, запрет логирования пароля/raw token/raw session ID, retention 90 дней."}
+]
+},
+{
+"subsection":"Доступность и адаптивность",
+"purpose":"Требования доступности, адаптивности (mobile/desktop), автозаполнения, поддерживаемых браузеров и локализации. Соответствует Jira «Задача» / дочернему Qase Suite.",
+"naming_source":"Декомпозиционная метка ревьюера по буквальным пунктам раздела 1 «В scope»; дословных заголовков подразделов в документе нет (AMB-12, OQ-12).",
+"in_scope":true,
+"scope_of_work":[
+{"scope_item":"Доступность (a11y)","requirement_ids":["FR-18"],"description":"Видимые label, aria-describedby, aria-live=polite, фокус на первом невалидном поле, видимый focus ring, контраст не ниже 4.5:1, клавиатурная доступность всех элементов."},
+{"scope_item":"Адаптивность (mobile/desktop)","requirement_ids":["FR-19"],"description":"Mobile: viewport от 320 px, одна колонка, поля и кнопка на всю ширину, tap-target не менее 44 px; Desktop: от 1280 px, карточка не более 420 px, центрирование; отсутствие горизонтальной прокрутки."},
+{"scope_item":"Автозаполнение, поддерживаемые браузеры и локализация","requirement_ids":["FR-20","NFR-02"],"description":"Корректные name/autocomplete, совместимость с менеджерами паролей, paste/autofill не блокируются; поддерживаемые браузеры и локализация (MVP — только русский язык)."}
+]
+}
+]
+}
+],
+"requirements":[
+{"id":"FR-01","type":"functional","description":"Поле логина: одно поле с видимой подписью «Email или телефон»; type=text, name=login, autocomplete=username, inputmode=text; максимальная длина 254 символа; placeholder может содержать пример «name@example.com или +7 999 123-45-67», но не заменяет label; при ошибке введённое значение не очищается.","source_ref":"confluence:458753#3. Функциональные требования/FR-01. Поле логина"},
+{"id":"FR-02","type":"functional","description":"Поле пароля: видимая подпись «Пароль»; type=password, name=password, autocomplete=current-password; по умолчанию символы скрыты; максимальная длина 128 символов; рядом кнопка показа/скрытия пароля по FR-03; пароль не логируется и не выводится в сообщениях об ошибках.","source_ref":"confluence:458753#3. Функциональные требования/FR-02. Поле пароля"},
+{"id":"FR-03","type":"functional","description":"Показать/скрыть пароль: кнопка с иконкой глаза, type=button; по умолчанию пароль скрыт; клик, Enter или Space переключает type поля между password и text; aria-label меняется («Показать пароль» / «Скрыть пароль»); aria-pressed отражает состояние; при отправке формы состояние сбрасывается в «скрыто».","source_ref":"confluence:458753#3. Функциональные требования/FR-03. Показать/скрыть пароль"},
+{"id":"FR-04","type":"functional","description":"Кнопка входа: текст «Войти»; кнопка disabled, если хотя бы одно поле пустое; если оба поля непустые — активна, формат логина проверяется при отправке; при отправке блокируется до получения ответа сервера или таймаута 10 секунд; повторные клики не создают новые запросы; во время запроса устанавливается aria-busy=true.","source_ref":"confluence:458753#3. Функциональные требования/FR-04. Кнопка входа"},
+{"id":"FR-05","type":"functional","description":"Отправка по Enter: нажатие Enter в любом поле формы инициирует отправку, если оба поля заполнены; Enter не должен приводить к двойной отправке.","source_ref":"confluence:458753#3. Функциональные требования/FR-05. Отправка по Enter"},
+{"id":"FR-06","type":"functional","description":"Дополнительные ссылки: «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» ведёт на /registration; ссылки доступны с клавиатуры и имеют понятный текст.","source_ref":"confluence:458753#3. Функциональные требования/FR-06. Дополнительные ссылки"},
+{"id":"FR-07","type":"functional","description":"Опция «Запомнить меня»: чекбокс с видимой подписью «Запомнить меня»; по умолчанию выключен; при включении сессия продлевается на 30 календарных дней; при выключении используется обычная сессия: idle TTL 30 минут, absolute TTL 12 часов.","source_ref":"confluence:458753#3. Функциональные требования/FR-07. Опция «Запомнить меня»"},
+{"id":"FR-08","type":"functional","description":"Успешный вход: при успешной аутентификации сервер возвращает redirectUrl; frontend проверяет, что redirectUrl — относительный same-origin путь и не является страницей логина; приоритет редиректа: безопасный returnUrl, затем role-based default (admin → /admin, user → /account), затем /home; внешние URL и javascript: запрещены; cookie сессии выставляется с флагами HttpOnly, Secure, SameSite=Lax.","source_ref":"confluence:458753#3. Функциональные требования/FR-08. Успешный вход"},
+{"id":"FR-09","type":"functional","description":"Ошибки входа: при неверном логине или пароле показывается нейтральное сообщение «Неверный логин или пароль»; сообщение не уточняет, какое именно поле неверно; введённый логин сохраняется; после ответа 401 пароль очищается, фокус переводится в поле пароля; кнопка разблокируется.","source_ref":"confluence:458753#3. Функциональные требования/FR-09. Ошибки входа"},
+{"id":"FR-10","type":"functional","description":"Клиентская валидация: проверяется обязательность логина и пароля; проверяется базовый формат логина (email или телефон); ошибки показываются под соответствующим полем; тексты ошибок: «Введите логин», «Введите пароль», «Введите корректный email или телефон»; при клиентской ошибке логин и пароль не очищаются; после исправления ошибка скрывается. Текста ошибки для несоответствия длины пароля в перечне НЕТ (см. CNF-07, MI-13).","source_ref":"confluence:458753#3. Функциональные требования/FR-10. Клиентская валидация"},
+{"id":"FR-11","type":"functional","description":"Сетевые ошибки и таймаут: при таймауте 10 секунд или сетевой ошибке показывается сообщение «Не удалось выполнить вход. Проверьте соединение и попробуйте позже»; кнопка разблокируется; автоматический повторный запрос не выполняется.","source_ref":"confluence:458753#3. Функциональные требования/FR-11. Сетевые ошибки и таймаут"},
+{"id":"FR-12","type":"non-functional/security","description":"Защита от brute-force: после 3 неудачных попыток за 15 минут по ключу «логин + IP» — задержка ответа 1 секунда; после 5 неудачных попыток — требуется капча; после 10 неудачных попыток — блокировка ключа «логин + IP» на 15 минут; после 20 неудачных попыток с одного IP за 15 минут — блокировка IP на 15 минут; при блокировке возвращается 429 с заголовком Retry-After; текст для пользователя «Слишком много попыток входа. Попробуйте позже»; успешный вход сбрасывает счётчик «логин + IP».","source_ref":"confluence:458753#3. Функциональные требования/FR-12. Защита от brute-force"},
+{"id":"FR-13","type":"non-functional/security","description":"Rate limiting API: эндпоинт входа — не более 60 запросов в минуту с одного IP; при превышении возвращается 429 Too Many Requests с Retry-After.","source_ref":"confluence:458753#3. Функциональные требования/FR-13. Rate limiting API"},
+{"id":"FR-14","type":"non-functional/security","description":"HTTPS: страница и запрос авторизации доступны только по HTTPS; HTTP-запросы редиректятся на HTTPS с кодом 308; HSTS max-age=31536000; includeSubDomains; минимальная версия TLS — 1.2.","source_ref":"confluence:458753#3. Функциональные требования/FR-14. HTTPS"},
+{"id":"FR-15","type":"non-functional/security","description":"Хранение паролей: пароли хранятся только в виде криптографического хэша; предпочтительный алгоритм — Argon2id, допустим bcrypt как fallback; для каждого пароля используется уникальная соль; пароль в открытом виде не хранится, не логируется и не возвращается через API.","source_ref":"confluence:458753#3. Функциональные требования/FR-15. Хранение паролей","note":"Семантически соответствует inline FR-04 (INL-04)."},
+{"id":"FR-16","type":"non-functional/security","description":"Защита от атак: XSS — пользовательский ввод экранируется при выводе, сообщения об ошибках статичны, не используется innerHTML для пользовательских данных; CSRF — POST на вход требует CSRF-токен, токен проверяется на сервере, при невалидном токене возвращается 403; SQL-инъекции — только параметризованные запросы или ORM, конкатенация SQL с пользовательским вводом запрещена; CSP — базовая политика запрещает inline-скрипты, кроме явно разрешённых.","source_ref":"confluence:458753#3. Функциональные требования/FR-16. Защита от атак"},
+{"id":"FR-17","type":"non-functional/security","description":"Сессии и cookie: cookie sid — HttpOnly, Secure, SameSite=Lax, Path=/, host-only; session ID — opaque, не менее 128 бит энтропии; без «Запомнить меня» — session cookie, idle TTL 30 минут, absolute TTL 12 часов; с «Запомнить меня» — Max-Age=2592000, absolute TTL 30 дней; при logout cookie инвалидируется на сервере; токен не хранится в localStorage или sessionStorage.","source_ref":"confluence:458753#3. Функциональные требования/FR-17. Сессии и cookie"},
+{"id":"FR-18","type":"non-functional/accessibility","description":"Доступность: у каждого поля есть видимый label; ошибки связаны с полями через aria-describedby; область ошибок имеет aria-live=polite; фокус при ошибке переводится на первое невалидное поле; обеспечен видимый focus ring; контраст текста не ниже 4.5:1; все элементы управления доступны с клавиатуры.","source_ref":"confluence:458753#3. Функциональные требования/FR-18. Доступность"},
+{"id":"FR-19","type":"non-functional/usability","description":"Адаптивность: Mobile — viewport от 320 px, форма в одну колонку, поля и кнопка на всю ширину, tap-target не менее 44 px; Desktop — viewport от 1280 px, карточка формы максимум 420 px, центрирование; горизонтальная прокрутка не появляется.","source_ref":"confluence:458753#3. Функциональные требования/FR-19. Адаптивность"},
+{"id":"FR-20","type":"non-functional/usability","description":"Автозаполнение: поля имеют корректные name и autocomplete; форма не блокирует paste и autofill; менеджеры паролей могут заполнить логин и пароль.","source_ref":"confluence:458753#3. Функциональные требования/FR-20. Автозаполнение"},
+{"id":"API-01","type":"api_contract","description":"API-контракт входа: POST /api/auth/login, Content-Type application/json; тело запроса содержит login, password, rememberMe, csrfToken; успех 200 — redirectUrl и Set-Cookie sid (HttpOnly; Secure; SameSite=Lax; Path=/), при rememberMe=true дополнительно Max-Age=2592000; ошибки: 400 (ошибка валидации), 401 (code INVALID_CREDENTIALS, message «Неверный логин или пароль»), 403 (невалидный CSRF-токен), 429 (brute-force или rate limit, с Retry-After), 500 (нейтральная ошибка без деталей).","source_ref":"confluence:458753#6. API-контракт входа"},
+{"id":"NFR-01","type":"non-functional/observability","description":"Логирование и аудит: логируются события входа (timestamp UTC; IP; User-Agent; login_hash; результат; reason code; request_id); не логируются пароль, raw token, raw session ID; retention логов — 90 дней.","source_ref":"confluence:458753#10. Логирование и аудит (раздел без ID в документе; ID NFR-01 назначен ревьюером)"},
+{"id":"NFR-02","type":"non-functional/compatibility","description":"Поддерживаемые браузеры и локализация: поддерживаются последние 2 версии Chrome, Firefox, Safari, Edge; поддерживаются iOS Safari и Android Chrome; MVP локализация — только русский язык.","source_ref":"confluence:458753#11. Поддерживаемые браузеры и локализация (раздел без ID в документе; ID NFR-02 назначен ревьюером)"},
+{"id":"INL-01","type":"functional/validation (inline)","labels_in_source":"FR-01 (inline-блок Task Prompt)","status":"CONFLICTING","conflict_ref":["CNF-04","CNF-05","CNF-06"],"description":"Inline-требование Task Prompt, дословно: «Пароль должен содержать не менее 8 символов». Задаёт минимальную длину пароля 8 символов. Взаимно несовместимо с INL-02 (не менее 12) в диапазоне 8–11 символов; на странице 458753 минимальная длина пароля отсутствует (только максимум 128, VR-03). Действующее значение не выбрано.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---», п. FR-01"},
+{"id":"INL-02","type":"functional/validation (inline)","labels_in_source":"FR-02 (inline-блок Task Prompt)","status":"CONFLICTING","conflict_ref":["CNF-04","CNF-05","CNF-06"],"description":"Inline-требование Task Prompt, дословно: «Пароль должен содержать не менее 12 символов». Задаёт минимальную длину пароля 12 символов. Взаимно несовместимо с INL-01 (не менее 8); на странице 458753 минимальная длина пароля отсутствует. Действующее значение не выбрано.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---», п. FR-02"},
+{"id":"INL-03","type":"functional/validation (inline)","labels_in_source":"FR-03 (inline-блок Task Prompt)","status":"BLOCKED_UNRESOLVED","conflict_ref":["CNF-04","CNF-07"],"description":"Inline-требование Task Prompt, дословно: «При несоответствии длины показывается сообщение об ошибке». Факт показа сообщения об ошибке при несоответствии длины пароля. Порог длины не определён (CNF-04, OQ-16), текст сообщения не определён (MI-13, OQ-18); на странице 458753 сообщение об ошибке для длины не описано (FR-10 перечисляет только три текста), максимальная длина 128 задана без текста ошибки.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---», п. FR-03"},
+{"id":"INL-04","type":"functional/security (inline)","labels_in_source":"FR-04 (inline-блок Task Prompt)","status":"CONFIRMED_BY_PAGE","related":"FR-15, BR-04","description":"Inline-требование Task Prompt, дословно: «Пароль хранится только в виде хэша». Согласуется со страницей 458753: FR-15 «Пароли хранятся только в виде криптографического хэша» и BR-04 «Пароли хранятся только в хэше». Противоречий со страницей нет.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---», п. FR-04; confluence:458753#5. Бизнес-правила/BR-04"}
+],
+"business_rules":[
+{"id":"BR-01","type":"business_rule","description":"При неверных учётных данных не раскрывается, существует ли аккаунт. Единый текст: «Неверный логин или пароль».","source_ref":"confluence:458753#5. Бизнес-правила/BR-01"},
+{"id":"BR-02","type":"business_rule","description":"«Запомнить меня» продлевает сессию на 30 дней.","source_ref":"confluence:458753#5. Бизнес-правила/BR-02"},
+{"id":"BR-03","type":"business_rule","description":"Авторизация доступна только по HTTPS.","source_ref":"confluence:458753#5. Бизнес-правила/BR-03"},
+{"id":"BR-04","type":"business_rule","description":"Пароли хранятся только в хэше.","source_ref":"confluence:458753#5. Бизнес-правила/BR-04","note":"Согласуется с inline FR-04 (INL-04)."},
+{"id":"BR-05","type":"business_rule","description":"Brute-force защита применяется одновременно по «логин + IP» и по IP.","source_ref":"confluence:458753#5. Бизнес-правила/BR-05"},
+{"id":"BR-06","type":"business_rule","description":"Редирект после входа разрешён только на same-origin URL.","source_ref":"confluence:458753#5. Бизнес-правила/BR-06"},
+{"id":"BR-07","type":"business_rule","description":"Внешние и javascript: редиректы запрещены.","source_ref":"confluence:458753#5. Бизнес-правила/BR-07"},
+{"id":"BR-08","type":"business_rule","description":"CSRF-токен обязателен для POST входа.","source_ref":"confluence:458753#5. Бизнес-правила/BR-08"},
+{"id":"BR-09","type":"business_rule","description":"Пароль и session ID никогда не логируются.","source_ref":"confluence:458753#5. Бизнес-правила/BR-09"},
+{"id":"BR-10","type":"business_rule","description":"Rate limiting входа: 60 запросов в минуту на IP.","source_ref":"confluence:458753#5. Бизнес-правила/BR-10"}
+],
+"business_rules_note":"Минимальная длина пароля (inline FR-01/FR-02) НЕ переведена в бизнес-правило: значение не разрешено, противоречие зафиксировано в CNF-04 и вынесено в OQ-16.",
+"acceptance_criteria":[
+{"id":"AC-01","requirement_ref":"FR-01","criteria":"У полей логина и пароля есть видимые label.","source_ref":"confluence:458753#7. Критерии приёмки/AC-01"},
+{"id":"AC-02","requirement_ref":"FR-04","criteria":"Кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые.","source_ref":"confluence:458753#7. Критерии приёмки/AC-02"},
+{"id":"AC-03","requirement_ref":"FR-04","criteria":"После отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы.","source_ref":"confluence:458753#7. Критерии приёмки/AC-03"},
+{"id":"AC-04","requirement_ref":"FR-05","criteria":"Enter в любом поле при заполненных полях отправляет форму.","source_ref":"confluence:458753#7. Критерии приёмки/AC-04"},
+{"id":"AC-05","requirement_ref":"FR-03","criteria":"Кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label.","source_ref":"confluence:458753#7. Критерии приёмки/AC-05"},
+{"id":"AC-06","requirement_ref":"FR-06","criteria":"«Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration.","source_ref":"confluence:458753#7. Критерии приёмки/AC-06"},
+{"id":"AC-07","requirement_ref":"FR-07","criteria":"Чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней.","source_ref":"confluence:458753#7. Критерии приёмки/AC-07"},
+{"id":"AC-08","requirement_ref":"FR-08","criteria":"Успешный вход редиректит по приоритету: safe returnUrl, затем role default, затем /home; внешние URL запрещены.","source_ref":"confluence:458753#7. Критерии приёмки/AC-08"},
+{"id":"AC-09","requirement_ref":"FR-09","criteria":"При неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён.","source_ref":"confluence:458753#7. Критерии приёмки/AC-09"},
+{"id":"AC-10","requirement_ref":"FR-10","criteria":"Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.","source_ref":"confluence:458753#7. Критерии приёмки/AC-10"},
+{"id":"AC-11","requirement_ref":"FR-10","criteria":"Неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается.","source_ref":"confluence:458753#7. Критерии приёмки/AC-11"},
+{"id":"AC-12","requirement_ref":"FR-09","criteria":"При 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована.","source_ref":"confluence:458753#7. Критерии приёмки/AC-12"},
+{"id":"AC-13","requirement_ref":"FR-19","criteria":"Форма корректно работает на 320 px и 1280 px без горизонтальной прокрутки.","source_ref":"confluence:458753#7. Критерии приёмки/AC-13"},
+{"id":"AC-14","requirement_ref":"FR-14","criteria":"Запрос входа уходит только на HTTPS; HTTP редиректится на HTTPS.","source_ref":"confluence:458753#7. Критерии приёмки/AC-14"},
+{"id":"AC-15","requirement_ref":"FR-17","criteria":"Cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage.","source_ref":"confluence:458753#7. Критерии приёмки/AC-15"},
+{"id":"AC-16","requirement_ref":"FR-12","criteria":"После 5 неудач требуется капча; после 10 — блокировка на 15 минут; возвращается 429.","source_ref":"confluence:458753#7. Критерии приёмки/AC-16"},
+{"id":"AC-17","requirement_ref":"FR-16","criteria":"CSRF-запрос без токена отклоняется с 403.","source_ref":"confluence:458753#7. Критерии приёмки/AC-17"},
+{"id":"AC-18","requirement_ref":"FR-16","criteria":"XSS-ввод экранируется; SQL-инъекция не исполняется.","source_ref":"confluence:458753#7. Критерии приёмки/AC-18"},
+{"id":"AC-19","requirement_ref":"FR-11","criteria":"При таймауте 10 секунд показывается сетевая ошибка, кнопка разблокируется.","source_ref":"confluence:458753#7. Критерии приёмки/AC-19"},
+{"id":"AC-20","requirement_ref":"FR-18","criteria":"Ошибки связаны с полями через aria-describedby; фокус переводится на первое невалидное поле.","source_ref":"confluence:458753#7. Критерии приёмки/AC-20"},
+{"id":"IAC-01","requirement_ref":"INL-03","criteria":"При несоответствии длины пароля пользователю показывается сообщение об ошибке. Конкретный порог длины в критерии НЕ фиксируется (значение не разрешено: CNF-04/OQ-16); текст сообщения не определён (MI-13/OQ-18).","source_ref":"user_prompt:Inline FR-03","executable_before_decision":false,"blocked_by":["CNF-04","CNF-07"]},
+{"id":"IAC-02","requirement_ref":"INL-04 / FR-15","criteria":"Пароль хранится только в виде хэша; открытый пароль не хранится, не логируется и не возвращается через API.","source_ref":"user_prompt:Inline FR-04; confluence:458753#3. Функциональные требования/FR-15; #5. Бизнес-правила/BR-04","executable_before_decision":true}
+],
+"validation_rules":[
+{"id":"VR-01","description":"Обязательность: оба поля обязательны. Пустые значения не отправляются на сервер.","related_requirements":["FR-10","FR-04"],"source_ref":"confluence:458753#4. Правила валидации/VR-01. Обязательность"},
+{"id":"VR-02","description":"Формат логина: выполняется trim. Если значение содержит @ — проверяется email (длина не более 254 символов; regex ^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$). Иначе проверяется телефон: удаляются пробелы, дефисы, скобки и точки; если 11 цифр и номер начинается с 8 — нормализуется в +7 и последние 10 цифр; проверяется regex ^\\+?[1-9]\\d{6,14}$. Если значение не соответствует ни email, ни телефону — ошибка «Введите корректный email или телефон».","related_requirements":["FR-10","FR-01"],"source_ref":"confluence:458753#4. Правила валидации/VR-02. Формат логина"},
+{"id":"VR-03","description":"Пароль: непустой; длина не более 128 символов; допускаются любые Unicode-символы, кроме NUL. Политика сложности пароля относится к регистрации, не к входу.","related_requirements":["FR-02","FR-10"],"source_ref":"confluence:458753#4. Правила валидации/VR-03. Пароль","note":"Содержит ТОЛЬКО максимальную длину; минимальная длина на странице не задана."},
+{"id":"VR-04","description":"Сохранение ввода: логин сохраняется при всех ошибках; пароль сохраняется при клиентских ошибках; пароль очищается после серверной ошибки 401.","related_requirements":["FR-01","FR-09","FR-10"],"source_ref":"confluence:458753#4. Правила валидации/VR-04. Сохранение ввода"},
+{"id":"VR-05","description":"Блокировка кнопки: кнопка disabled при пустом логине или пароле; во время запроса — disabled и aria-busy.","related_requirements":["FR-04"],"source_ref":"confluence:458753#4. Правила валидации/VR-05. Блокировка кнопки"}
+],
+"validation_rules_note":{
+"min_length_rule_created":false,
+"reason":"Правило минимальной длины пароля НЕ создано: значение не разрешено (inline FR-01 — 8, inline FR-02 — 12, CNF-04), на странице 458753 min-length отсутствует (CNF-06). Создание правила с конкретным числом означало бы самостоятельный выбор бизнес-значения. Правило будет создано после решения OQ-16.",
+"max_length_rule":"VR-03 страницы: не более 128 символов (только максимум). Текст ошибки и поведение при превышении максимума на странице не описаны (MI-14).",
+"error_message_for_length":"Текст сообщения об ошибке для длины не определён ни для минимума, ни для максимума (MI-13, OQ-18); FR-10 перечисляет только три текста, не связанных с длиной (CNF-07)."
+},
+"dependencies":[
+{"id":"DEP-01","type":"external_page","description":"Страница восстановления пароля /password-recovery.","impact":"Ссылка «Забыли пароль?» (FR-06, AC-06) требует наличия страницы; сама страница вне scope.","source_ref":"confluence:458753#8. Зависимости/DEP-01"},
+{"id":"DEP-02","type":"external_page","description":"Страница регистрации /registration.","impact":"Ссылка «Зарегистрироваться» (FR-06, AC-06) требует наличия страницы; сама страница вне scope.","source_ref":"confluence:458753#8. Зависимости/DEP-02"},
+{"id":"DEP-03","type":"backend_api","description":"Backend API POST /api/auth/login: проверка учётных данных, выдача cookie, brute-force, rate limiting.","impact":"Реализация FR-08, FR-09, FR-12, FR-13, API-01 невозможна без backend-эндпоинта.","source_ref":"confluence:458753#8. Зависимости/DEP-03"},
+{"id":"DEP-04","type":"backend","description":"Серверное управление сессиями и TTL.","impact":"FR-07, FR-17 (TTL, инвалидация cookie при logout) зависят от серверного session store.","source_ref":"confluence:458753#8. Зависимости/DEP-04"},
+{"id":"DEP-05","type":"infrastructure","description":"TLS termination / HTTPS на инфраструктуре.","impact":"FR-14, BR-03, AC-14 проверяются только при наличии HTTPS-инфраструктуры.","source_ref":"confluence:458753#8. Зависимости/DEP-05"},
+{"id":"DEP-06","type":"frontend_backend","description":"CSRF-токен: синхронизация frontend/backend.","impact":"FR-16, BR-08, AC-17 и поле csrfToken в API-01 требуют согласованного механизма выдачи/проверки токена (см. MI-04).","source_ref":"confluence:458753#8. Зависимости/DEP-06"},
+{"id":"DEP-07","type":"data_store","description":"Хранилище пользователей с Argon2id/bcrypt.","impact":"FR-15, BR-04, INL-04 зависят от реализации хэширования в хранилище.","source_ref":"confluence:458753#8. Зависимости/DEP-07; user_prompt:Inline FR-04"},
+{"id":"DEP-08","type":"observability","description":"Логирование и аудит попыток входа.","impact":"NFR-01, BR-09 зависят от подсистемы логирования; retention 90 дней (RSK-05).","source_ref":"confluence:458753#8. Зависимости/DEP-08"},
+{"id":"DEP-09","type":"requirements_dependency","description":"Требования страницы регистрации, где согласно VR-03 задаётся политика сложности пароля (страница регистрации вне scope — DEP-02).","impact":"Если inline-требования о минимальной длине пароля относятся к регистрации, а не к входу, они нереализуемы в scope страницы авторизации. До решения OQ-17 min-length не может быть назначен ни одному экрану.","source_ref":"confluence:458753#4. Правила валидации/VR-03; user_prompt:Inline FR-01/FR-02"}
+],
+"ambiguities":[
+{"id":"AMB-01","description":"FR-09/BR-01 требуют нейтральное сообщение «Неверный логин или пароль» при неверном логине или пароле, но не сказано, показывается ли это сообщение также при 429 (блокировка) и 403 (невалидный CSRF-токен) и как выглядит UI-обработка 400/403/500.","possible_interpretations":["Тексты для 400/403/500 заданы на стороне бэкенда и не требуют отдельного UI-требования","UI-тексты для 400/403/500 — отдельное требование, отсутствующее в документе"],"source_ref":"confluence:458753#3. Функциональные требования/FR-09; #7. Критерии приёмки; #6. API-контракт входа"},
+{"id":"AMB-02","description":"FR-08: «безопасный returnUrl» указан как первый приоритет редиректа, но не определено, откуда берётся returnUrl (query-параметр / referer / localStorage) и как проверяется, что он «не является страницей логина».","possible_interpretations":["returnUrl берётся из query-параметра запроса страницы логина","returnUrl приходит из другого, не описанного механизма — требуется уточнение"],"source_ref":"confluence:458753#3. Функциональные требования/FR-08; #2. Термины"},
+{"id":"AMB-03","description":"FR-12: «После 5 неудачных попыток — требуется капча» — не определено поведение UI для капчи и какое временное окно применяется к порогам 5 и 10.","possible_interpretations":["Окно 15 минут применяется ко всем порогам (3/5/10/20)","Для порогов 5 и 10 окно не ограничено"],"source_ref":"confluence:458753#3. Функциональные требования/FR-12"},
+{"id":"AMB-04","description":"Не определено, возвращается ли 429 при пороге 3 (задержка 1 с) и 5 (требуется капча), или 429 только при блокировке (порог 10/20). Связано с CNF-02.","possible_interpretations":["429 возвращается только при блокировке (10/20)","429 возвращается также при требовании капчи (5)"],"source_ref":"confluence:458753#3. Функциональные требования/FR-12; #6. API-контракт входа; #7. Критерии приёмки/AC-16"},
+{"id":"AMB-05","description":"Формат логина проверяется и на клиенте, и на сервере; не уточнено поведение UI при 400 (ошибка валидации).","possible_interpretations":["400 обрабатывается так же, как клиентская ошибка (ошибки под полями)","400 показывается как общее сообщение об ошибке"],"source_ref":"confluence:458753#4. Правила валидации/VR-02; #6. API-контракт входа (400)"},
+{"id":"AMB-06","description":"role-based default описан только для ролей admin и user; для остальных или отсутствующих ролей поведение не задано.","possible_interpretations":["Для прочих ролей используется /home (третий приоритет)","Для прочих ролей поведение не определено — требуется уточнение"],"source_ref":"confluence:458753#3. Функциональные требования/FR-08"},
+{"id":"AMB-07","description":"«Запомнить меня» продлевает сессию на 30 календарных дней, FR-17 указывает absolute TTL 30 дней и Max-Age=2592000; не определено, действует ли idle TTL 30 минут для такой сессии.","possible_interpretations":["При «Запомнить меня» idle TTL не применяется (только absolute 30 дней)","При «Запомнить меня» idle TTL 30 минут также применяется"],"source_ref":"confluence:458753#3. Функциональные требования/FR-07, FR-17"},
+{"id":"AMB-08","description":"CSP — «базовая политика запрещает inline-скрипты, кроме явно разрешённых»; конкретный перечень разрешённых inline-скриптов и директив не задан.","possible_interpretations":["Базовая политика без исключений (strict CSP)","Существует согласованный allowlist inline-скриптов, не описанный в документе"],"source_ref":"confluence:458753#3. Функциональные требования/FR-16 (CSP)"},
+{"id":"AMB-09","description":"Не определено, засчитывается ли неверное прохождение капчи как «неудачная попытка» и как коррелируют счётчики «логин + IP» и «IP».","possible_interpretations":["Неверная капча не увеличивает счётчик неудачных попыток","Неверная капча учитывается как неудачная попытка"],"source_ref":"confluence:458753#3. Функциональные требования/FR-12"},
+{"id":"AMB-10","description":"Указаны только два viewport-порога (320 px и 1280 px); не определено поведение формы в промежуточных диапазонах (например, 768 px, 1024 px).","possible_interpretations":["Одна колонка на всех ширинах меньше 1280 px","Промежуточные брейкпоинты определяются реализацией без требований"],"source_ref":"confluence:458753#3. Функциональные требования/FR-19"},
+{"id":"AMB-11","description":"В мере RSK-07 указан лимит «телефон raw 20», однако VR-02 и FR-01 не задают ограничение длины для вводимого телефона.","possible_interpretations":["Лимит 20 символов применяется к raw-значению телефона (до нормализации) как защита от DoS","Лимит относится только к серверной защите (RSK-07) и не является клиентским правилом валидации","Ограничение отсутствует в требованиях к валидации и подлежит уточнению"],"source_ref":"confluence:458753#9. Ограничения и риски/RSK-07 vs #4. Правила валидации/VR-02, #3. Функциональные требования/FR-01"},
+{"id":"AMB-12","description":"В документе нет заголовков «подразделов» приложения: раздел 1 содержит перечень scope-пунктов, разделы 3–11 — сквозные группы требований. Названия подразделов в sections[] являются декомпозиционными метками ревьюера по буквальным пунктам раздела 1 «В scope».","possible_interpretations":["Названия подразделов принимаются как согласованные декомпозиционные метки и используются дословно как имена Jira «Задача» / дочерних Qase Suite","Владелец требований подтверждает/меняет названия подразделов; до подтверждения имена считаются предварительными"],"source_ref":"confluence:458753#1. Область требований"},
+{"id":"AMB-13","description":"VR-02 описывает нормализацию телефона, но не указано, какое значение передаётся в поле login запроса POST /api/auth/login: нормализованное или исходный ввод; не определено, нормализуются ли номера без кода страны.","possible_interpretations":["На сервер передаётся нормализованное значение","На сервер передаётся исходный ввод, нормализация только для клиентской проверки","Нормализация выполняется на обеих сторонах независимо (риск расхождения — RSK-01)"],"source_ref":"confluence:458753#4. Правила валидации/VR-02; #3. Функциональные требования/FR-01; #6. API-контракт входа"},
+{"id":"AMB-14","description":"Не определено, к какому объекту относятся inline-требования о минимальной длине пароля: к полю входа на странице 458753, к процессу регистрации/задания пароля, или к обоим. Страница VR-03 прямо относит политику сложности пароля к регистрации, а не к входу.","possible_interpretations":["Inline min-length применяется к полю входа (страница 458753)","Inline min-length относится к регистрации (вне scope), для входа не действует","Применяется и к входу, и к регистрации","Inline-блок недействителен/устарел"],"source_ref":"user_prompt:Inline FR-01/FR-02; confluence:458753#4. Правила валидации/VR-03"},
+{"id":"AMB-15","description":"Inline FR-03 «При несоответствии длины показывается сообщение об ошибке» не уточняет, о какой длине речь (минимальная, максимальная), и не задаёт текст сообщения; на странице 458753 максимальная длина 128 символов задана без сообщения об ошибке.","possible_interpretations":["Речь о минимальной длине (порог из FR-01/FR-02)","Речь о максимальной длине 128 символов (VR-03)","Речь о любой проверке длины — нужен отдельный текст для каждого случая"],"source_ref":"user_prompt:Inline FR-03; confluence:458753#4. Правила валидации/VR-03; #3. Функциональные требования/FR-10"},
+{"id":"AMB-16","description":"Inline-набор FR-01..FR-04 передан в Task Prompt со ссылкой на источник «Confluence pageId=458753», но его содержание не совпадает с этой страницей ни по семантике ID, ни по предмету (на странице нет требований к минимальной длине пароля). Не определено, является ли inline-блок выдержкой из страницы, её иной редакцией, отдельным/устаревшим набором или ошибкой Task Prompt.","possible_interpretations":["Inline-блок — актуальные требования, страница 458753 устарела по этому пункту","Действуют требования страницы 458753, inline-блок ошибочен/устарел","Действуют оба набора в своих областях (вход и регистрация)","Требуется новая редакция требований, объединяющая оба источника"],"source_ref":"user_prompt:Scope всех четырёх пунктов inline-блока; confluence:458753#3. Функциональные требования, #4. Правила валидации"},
+{"id":"AMB-17","description":"Не определено, применяется ли проверка минимальной длины пароля на клиенте, на сервере или на обеих сторонах, и какой код ответа/текст возвращается сервером при несоответствии длины.","possible_interpretations":["Только клиентская проверка (сообщение под полем)","Только серверная проверка (400 и сообщение об ошибке)","Обе проверки с одинаковым поведением"],"source_ref":"user_prompt:Inline FR-01..FR-03; confluence:458753#6. API-контракт входа (400); #4. Правила валидации"}
+],
+"missing_information":[
+{"id":"MI-01","description":"Не заданы UI-тексты и поведение для ответов 400, 403, 500 (кроме 401 и 429).","impact":"Невозможно однозначно спроектировать negative-тесты и задачи на обработку этих кодов."},
+{"id":"MI-02","description":"Не определён источник значения returnUrl (кроме термина в разделе 2) и способ его передачи на страницу логина.","impact":"Невозможно однозначно описать сценарии редиректа (FR-08, AC-08)."},
+{"id":"MI-03","description":"Не описаны параметры капчи (тип, провайдер, UI, текст ошибки) и поведение после успешного прохождения капчи.","impact":"FR-12/AC-16 неполны для тестирования и реализации."},
+{"id":"MI-04","description":"Не указан формат/механизм передачи CSRF-токена на страницу логина (источник поля csrfToken).","impact":"FR-16/AC-17/DEP-06 требуют уточнения токен-флоу."},
+{"id":"MI-05","description":"Не задано, какие роли существуют и как определяется role-based default для неизвестной/отсутствующей роли.","impact":"FR-08/AC-08 — не определён редирект для ролей, отличных от admin/user."},
+{"id":"MI-06","description":"Не указаны требования к logout-действию/странице (кроме «cookie инвалидируется на сервере») и где находится logout.","impact":"FR-17 содержит требование инвалидации cookie при logout без описания триггера."},
+{"id":"MI-07","description":"Не указаны поддерживаемые разрешения экранов, мобильные жесты и минимальные версии браузеров (только «последние 2 версии»).","impact":"Тесты совместимости ограничены формулировкой «последние 2 версии»."},
+{"id":"MI-08","description":"Не определено поведение при нескольких вкладках/одновременных запросах и при повторном входе в уже авторизованной сессии.","impact":"Не покрыть сценарии «уже авторизован» и многократной отправки."},
+{"id":"MI-10","description":"Отсутствует правило валидации для ограничения длины raw-ввода телефона (лимит «телефон raw 20» встречается только в мере RSK-07 и не закреплён в VR-02/FR-01).","impact":"Невозможно однозначно задать клиентскую/серверную проверку длины телефона."},
+{"id":"MI-11","description":"Раздел 10 требует логировать «результат», «reason code» и login_hash, но не задаёт перечень допустимых значений reason code и алгоритм формирования login_hash.","impact":"Невозможно однозначно проверить содержимое логов входа (NFR-01, BR-09)."},
+{"id":"MI-12","description":"Минимальная длина пароля отсутствует в подтверждённом источнике: страница 458753 задаёт только максимум 128 символов (VR-03) и относит политику сложности к регистрации; единственные значения min-length находятся в inline-блоке Task Prompt и противоречат друг другу (8 vs 12).","impact":"Граница валидности пароля не установлена; правило валидации и граничные тесты создать невозможно."},
+{"id":"MI-13","description":"Не определён текст сообщения об ошибке при несоответствии длины пароля (ни для минимума, ни для максимума); FR-10 страницы перечисляет только «Введите логин», «Введите пароль», «Введите корректный email или телефон».","impact":"Невозможно задать ожидаемый результат для negative-тестов длины пароля (INL-03, IAC-01)."},
+{"id":"MI-14","description":"Не определено поведение при превышении максимальной длины пароля 128 символов (VR-03/FR-02): обрезается ввод, блокируется ввод или показывается ошибка; текст ошибки не задан.","impact":"Граница BND-03 не проверяема на уровне UI-поведения; риск расхождения клиент/сервер."},
+{"id":"MI-15","description":"Не определено, к какому экрану (вход или регистрация) применяется inline-набор FR-01..FR-04 и является ли он действующим по отношению к странице 458753.","impact":"Область действия требований min-length не установлена; задачи/ТК по длине пароля не могут быть корректно назначены."}
+],
+"missing_information_note":"Нумерация MI сохранена для трассируемости с переиспользованным артефактом; MI-09 в переиспользованном артефакте отсутствовал, поэтому номер не используется.",
+"conflicts":[
+{"id":"CNF-01","severity":"medium","description":"FR-08 называет возвращаемое сервером поле redirectUrl единственным источником редиректа, тогда как AC-08 описывает приоритет как «safe returnUrl, затем role default, затем /home» и использует отдельный термин returnUrl. Не определено, являются ли returnUrl и redirectUrl одним и тем же значением и кто его формирует. Требует решения владельца требований.","source_ref":"confluence:458753#3. Функциональные требования/FR-08; #7. Критерии приёмки/AC-08; #2. Термины"},
+{"id":"CNF-02","severity":"low","description":"Перечень условий ответа 429 расходится: раздел 6 указывает «429 — brute-force или rate limit», AC-16 локализует 429 вокруг блокировки после 10 неудач, а FR-12 связывает 429 с блокировкой. Не определено, возвращается ли 429 на порогах 3 и 5.","source_ref":"confluence:458753#6. API-контракт входа; #3. Функциональные требования/FR-12; #7. Критерии приёмки/AC-16"},
+{"id":"CNF-03","severity":"medium","description":"FR-04/VR-05/AC-02 требуют, чтобы кнопка «Войти» была disabled при пустом хотя бы одном поле, а FR-10/AC-10 требуют показа ошибок обязательности для пустой формы. Не определено, каким образом пользователь инициирует валидацию пустой формы, если кнопка отправки заблокирована.","source_ref":"confluence:458753#3. Функциональные требования/FR-04; #4. Правила валидации/VR-01, VR-05; #7. Критерии приёмки/AC-02, AC-10"},
+{"id":"CNF-04","severity":"critical","description":"Прямое внутреннее противоречие внутри inline-блока Task Prompt: FR-01 требует «Пароль должен содержать не менее 8 символов», FR-02 — «Пароль должен содержать не менее 12 символов». Требования взаимно несовместимы для паролей длиной 8–11 символов: такой пароль одновременно удовлетворяет FR-01 и нарушает FR-02. Оба сформулированы как обязательные, ни одно не помечено приоритетным, устаревшим или ошибочным. Одновременное выполнение обоих невозможно; трактовка «FR-01 — частный случай FR-02» в тексте не задана и агентом НЕ выбирается.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---», п. FR-01 и п. FR-02","impact":"Граница валидности пароля не определена (допустимы ли пароли длиной 8–11 символов). Срабатывание INL-03/FR-03 (сообщение об ошибке при несоответствии длины) не определено: при пороге 12 сообщение должно появляться для 8–11 символов, при пороге 8 — не должно. Правило валидации (VR) и граничные тест-кейсы (7/8/11/12/13 символов) не могут быть спроектированы. Создание Jira-задач и ТК Qase по длине пароля блокируется до решения человека (ESC-01, OQ-16).","resolution_status":"UNRESOLVED","resolution_owner":"владелец требований / Product"},
+{"id":"CNF-05","severity":"high","description":"Конфликт источников по идентификаторам: inline-блок Task Prompt и страница Confluence 458753 используют одни и те же ID FR-01..FR-04 с разным содержанием. На странице: FR-01 — Поле логина, FR-02 — Поле пароля, FR-03 — Показать/скрыть пароль, FR-04 — Кнопка входа. В inline-блоке: FR-01 — не менее 8 символов, FR-02 — не менее 12 символов, FR-03 — сообщение об ошибке при несоответствии длины, FR-04 — пароль хранится только в виде хэша. Прямое сопоставление по ID невозможно и привело бы к искажению трассировки.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---» (FR-01..FR-04); confluence:458753#3. Функциональные требования (FR-01..FR-04)","impact":"Требования inline-блока зафиксированы под нейтральными ID INL-01..INL-04. При использовании ID «FR-01»/«FR-04» без уточнения источника задача или ТК может быть создана по неверному требованию (например, «FR-04» — либо кнопка входа, либо хранение хэша).","resolution_status":"UNRESOLVED","resolution_owner":"владелец требований / Orchestrator (OQ-19)"},
+{"id":"CNF-06","severity":"high","description":"Конфликт источников по существу: inline-блок задаёт минимальную длину пароля (8 и/или 12 символов), тогда как страница 458753 минимальную длину пароля НЕ задаёт вовсе, определяет только максимальную длину 128 символов (FR-02, VR-03) и прямо указывает, что «политика сложности пароля относится к регистрации, не к входу». Один источник вводит ограничение, которое другой источник для этого экрана исключает.","source_ref":"user_prompt:Task Prompt run_20261227_043320_9b0535, блок «--- ТРЕБОВАНИЯ ---» (FR-01, FR-02); confluence:458753#4. Правила валидации/VR-03; #3. Функциональные требования/FR-02","impact":"Неясно, нужно ли реализовывать проверку min-length на странице входа. Реализация может быть избыточной (если политика относится к регистрации) либо её отсутствие — дефектом (если inline-блок действует). Требуется решение владельца (OQ-16, OQ-17, ESC-01).","resolution_status":"UNRESOLVED","resolution_owner":"владелец требований / Product"},
+{"id":"CNF-07","severity":"medium","description":"Inline FR-03 требует показывать сообщение об ошибке при несоответствии длины пароля, но подтверждённый источник не содержит такого текста: FR-10 перечисляет исчерпывающий перечень текстов ошибок («Введите логин», «Введите пароль», «Введите корректный email или телефон») без сообщения о длине, а для максимальной длины 128 (VR-03) поведение и текст ошибки не описаны вообще.","source_ref":"user_prompt:Inline FR-03; confluence:458753#3. Функциональные требования/FR-10; #4. Правила валидации/VR-03","impact":"Ожидаемый результат negative-теста на длину пароля не определён (MI-13): невозможно проверить ни факт текста, ни его содержание. Критерий IAC-01 не исполним до решения OQ-18.","resolution_status":"UNRESOLVED","resolution_owner":"владелец требований / Product + Frontend"}
+],
+"positive_flows":[
+{"id":"PF-01","name":"Успешный вход по email с выключенным «Запомнить меня»","steps":["Открыть страницу авторизации по HTTPS","Ввести корректный email в поле «Email или телефон» и пароль","Кнопка «Войти» активна; нажать «Войти» (или Enter) — устанавливается aria-busy=true","Сервер возвращает 200 с redirectUrl; Set-Cookie sid с HttpOnly, Secure, SameSite=Lax","Frontend проверяет redirectUrl и выполняет редирект по приоритету: safe returnUrl, role default, /home"],"requirements_covered":["FR-01","FR-02","FR-04","FR-05","FR-08","FR-17","API-01"]},
+{"id":"PF-02","name":"Успешный вход с включённым «Запомнить меня»","steps":["Ввести логин и пароль, включить чекбокс «Запомнить меня»","Нажать «Войти»","Сервер возвращает 200; cookie sid с Max-Age=2592000 и серверной сессией 30 дней"],"requirements_covered":["FR-07","FR-08","FR-17","BR-02","AC-07"]},
+{"id":"PF-03","name":"Показ/скрытие пароля и отправка по Enter","steps":["Ввести пароль (символы скрыты)","Нажать кнопку-глаз — пароль показан, aria-label «Скрыть пароль», aria-pressed=true","Повторно нажать — пароль скрыт","Нажать Enter в поле — форма отправляется один раз; состояние кнопки-глаза сбрасывается в «скрыто»"],"requirements_covered":["FR-03","FR-05","AC-04","AC-05"]},
+{"id":"PF-04","name":"Переход по ссылкам «Забыли пароль?» и «Зарегистрироваться»","steps":["С клавиатуры перейти к ссылке «Забыли пароль?» — переход на /password-recovery","Перейти к ссылке «Зарегистрироваться» — переход на /registration"],"requirements_covered":["FR-06","AC-06","DEP-01","DEP-02"]},
+{"id":"PF-05","name":"Вход по телефону (нормализация номера)","steps":["Ввести телефон, например «8 999 123-45-67»","VR-02: удаляются пробелы/дефисы/скобки/точки; 11 цифр, начинающихся с 8, нормализуются в +7 и последние 10 цифр","Отправить форму — успешный вход"],"requirements_covered":["FR-01","FR-10","VR-02"]}
+],
+"negative_flows":[
+{"id":"NF-01","name":"Пустая форма (оба поля пусты)","steps":["Оставить оба поля пустыми","Кнопка «Войти» disabled (FR-04/AC-02)","Согласно AC-10 при попытке отправки пустой формы под полями показываются ошибки «Введите логин» / «Введите пароль»; логин не стирается — триггер недостижим при disabled-кнопке, см. CNF-03"],"requirements_covered":["FR-04","FR-10","VR-01","VR-05","AC-02","AC-10"]},
+{"id":"NF-02","name":"Неверный формат логина","steps":["Ввести значение, не являющееся email или телефоном (например, «abc»)","При отправке — ошибка «Введите корректный email или телефон»; логин не стирается","После исправления ошибка скрывается"],"requirements_covered":["FR-10","VR-02","AC-11"]},
+{"id":"NF-03","name":"Неверные учётные данные (401)","steps":["Ввести существующий логин и неверный пароль","Сервер возвращает 401 с code INVALID_CREDENTIALS и сообщением «Неверный логин или пароль»","Показано нейтральное сообщение; поле не уточняется","Логин сохранён; пароль очищен; фокус переведён в поле пароля; кнопка разблокирована"],"requirements_covered":["FR-09","BR-01","VR-04","AC-09","AC-12","API-01"]},
+{"id":"NF-04","name":"Таймаут 10 секунд / сетевая ошибка","steps":["Отправить форму при недоступном сервере или задержке более 10 секунд","Показано сообщение «Не удалось выполнить вход. Проверьте соединение и попробуйте позже»","Кнопка разблокируется; автоматический повтор не выполняется"],"requirements_covered":["FR-04","FR-11","AC-19"]},
+{"id":"NF-05","name":"Brute-force и блокировка","steps":["3 неудачные попытки за 15 минут по «логин + IP» — задержка ответа 1 секунда","5 неудачных попыток — требуется капча","10 неудачных попыток — блокировка ключа «логин + IP» на 15 минут; 429 + Retry-After","20 неудачных попыток с одного IP за 15 минут — блокировка IP на 15 минут","Пользователю показан текст «Слишком много попыток входа. Попробуйте позже»"],"requirements_covered":["FR-12","BR-05","AC-16"]},
+{"id":"NF-06","name":"Невалидный CSRF-токен","steps":["Отправить POST /api/auth/login без токена или с невалидным токеном","Сервер возвращает 403"],"requirements_covered":["FR-16","BR-08","AC-17","API-01"]},
+{"id":"NF-07","name":"Попытка открытого редиректа","steps":["Передать в redirectUrl/returnUrl внешний URL (например, https://evil.example) или javascript: URL","Frontend отвергает редирект; используется role-based default или /home"],"requirements_covered":["FR-08","BR-06","BR-07","AC-08"]},
+{"id":"NF-08","name":"XSS и SQL-инъекция в полях ввода","steps":["Ввести в логин/пароль строки вида script-тега или SQL-инъекции","Ввод экранируется при выводе; SQL-инъекция не исполняется; используется параметризованный запрос/ORM"],"requirements_covered":["FR-16","AC-18"]},
+{"id":"NF-09","name":"Превышение rate limit (60 запросов/мин с IP)","steps":["Выполнить более 60 запросов входа в минуту с одного IP","Сервер возвращает 429 Too Many Requests с Retry-After"],"requirements_covered":["FR-13","BR-10"]},
+{"id":"NF-10","name":"HTTP-запрос вместо HTTPS","steps":["Открыть/отправить форму по http://","Редирект на HTTPS с кодом 308"],"requirements_covered":["FR-14","BR-03","AC-14"]},
+{"id":"NF-11","name":"Пароль короче минимально допустимой длины","steps":["Ввести пароль длиной меньше минимально допустимого порога (значение порога НЕ определено — CNF-04/OQ-16)","По INL-03 ожидается сообщение об ошибке; текст сообщения не определён (MI-13/OQ-18)","Фактическое ожидаемое поведение установить невозможно: сценарий заблокирован до решения владельца требований"],"requirements_covered":["INL-01","INL-02","INL-03","IAC-01"],"blocked_by":["CNF-04","CNF-07"]},
+{"id":"NF-12","name":"Пароль длиной 8–11 символов (зона противоречия inline-требований)","steps":["Ввести пароль длиной, например, 10 символов","По inline FR-01 (не менее 8) значение валидно; по inline FR-02 (не менее 12) — невалидно","Ожидаемый результат не определён: возможен успешный вход либо сообщение об ошибке в зависимости от неразрешённого решения (CNF-04/OQ-16); сценарий заблокирован"],"requirements_covered":["INL-01","INL-02","INL-03"],"blocked_by":["CNF-04"]}
+],
+"boundaries":[
+{"id":"BND-01","type":"value_limit","description":"Длина логина: максимально 254 символа.","source_ref":"confluence:458753#4. Правила валидации/VR-02; #3. Функциональные требования/FR-01"},
+{"id":"BND-02","type":"format_boundary","description":"Телефон: нормализованный номер проверяется regex ^\\+?[1-9]\\d{6,14}$; в мере RSK-07 указан лимит raw-ввода 20 символов, не закреплённый в правилах валидации (AMB-11, MI-10).","source_ref":"confluence:458753#4. Правила валидации/VR-02; #9. Ограничения и риски/RSK-07"},
+{"id":"BND-03","type":"value_limit","description":"Длина пароля: максимально 128 символов (проверено по FR-02 и VR-03); допускаются любые Unicode-символы, кроме NUL. Минимальная длина в этом источнике не задана.","source_ref":"confluence:458753#4. Правила валидации/VR-03; #3. Функциональные требования/FR-02"},
+{"id":"BND-04","type":"time_limit","description":"Таймаут запроса входа: 10 секунд; повторные клики не создают запросов.","source_ref":"confluence:458753#3. Функциональные требования/FR-04, FR-11"},
+{"id":"BND-05","type":"time_limit","description":"TTL сессии: idle 30 минут / absolute 12 часов без «Запомнить меня»; absolute 30 дней и Max-Age=2592000 с «Запомнить меня».","source_ref":"confluence:458753#3. Функциональные требования/FR-07, FR-17"},
+{"id":"BND-06","type":"threshold","description":"Brute-force пороги: 3 попытки (задержка 1 с), 5 (капча), 10 (блокировка «логин + IP» на 15 минут), 20 с одного IP за 15 минут (блокировка IP на 15 минут).","source_ref":"confluence:458753#3. Функциональные требования/FR-12"},
+{"id":"BND-07","type":"threshold","description":"Rate limiting: 60 запросов в минуту с одного IP.","source_ref":"confluence:458753#3. Функциональные требования/FR-13; #5. Бизнес-правила/BR-10"},
+{"id":"BND-08","type":"security_boundary","description":"Требование к сессии: session ID opaque, не менее 128 бит энтропии; cookie host-only, Path=/.","source_ref":"confluence:458753#3. Функциональные требования/FR-17"},
+{"id":"BND-09","type":"ui_boundary","description":"Адаптивность: минимум 320 px (mobile), от 1280 px (desktop), карточка не более 420 px, tap-target не менее 44 px.","source_ref":"confluence:458753#3. Функциональные требования/FR-19"},
+{"id":"BND-10","type":"accessibility_boundary","description":"Контраст текста не ниже 4.5:1.","source_ref":"confluence:458753#3. Функциональные требования/FR-18"},
+{"id":"BND-11","type":"security_boundary","description":"TLS не ниже 1.2; HSTS max-age=31536000; includeSubDomains; HTTP редиректится с кодом 308.","source_ref":"confluence:458753#3. Функциональные требования/FR-14"},
+{"id":"BND-12","type":"time_limit","description":"Retention логов — 90 дней.","source_ref":"confluence:458753#10. Логирование и аудит; #9. Ограничения и риски/RSK-05"},
+{"id":"BND-13","type":"value_limit_unresolved","description":"Минимальная длина пароля НЕ ОПРЕДЕЛЕНА: inline FR-01 задаёт 8 символов, inline FR-02 — 12 символов (CNF-04); на странице 458753 минимальная длина отсутствует (CNF-06). Действующая граница валидности не установлена.","source_ref":"user_prompt:Inline FR-01, FR-02; confluence:458753#4. Правила валидации/VR-03"},
+{"id":"BND-14","type":"conflict_zone","description":"Диапазон длин пароля 8–11 символов — зона противоречия inline-требований: валиден по FR-01 и невалиден по FR-02. Длина 12 и более валидна по обоим inline-требованиям (при 8 символах как минимуме); длина 7 и менее невалидна по обоим (если min-length действует). Ожидаемое поведение в зоне противоречия не определено.","source_ref":"user_prompt:Inline FR-01, FR-02"}
+],
+"risks":[
+{"id":"RSK-01","severity":"medium","related":["FR-10","VR-02"],"description":"Разная валидация email/телефона на клиенте и сервере (мера по документу: использовать единые правила VR-02; сервер валидирует повторно).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-01"},
+{"id":"RSK-02","severity":"medium","related":["FR-12"],"description":"Brute-force параметры могут быть слишком строгими (мера: параметры зафиксированы в FR-12; пересматривать совместно с ИБ).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-02"},
+{"id":"RSK-03","severity":"medium","related":["FR-18","AC-20"],"description":"Недостаточная доступность (мера: включены требования FR-18 и AC-20).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-03"},
+{"id":"RSK-04","severity":"high","related":["FR-17","AC-15"],"description":"Небезопасная сессия (мера: opaque session ID в HttpOnly/Secure cookie; запрет localStorage).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-04"},
+{"id":"RSK-05","severity":"medium","related":["NFR-01","BR-09","DEP-08"],"description":"Отсутствие аудита (мера: логирование событий входа; retention 90 дней).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-05"},
+{"id":"RSK-06","severity":"high","related":["FR-08","BR-06","BR-07"],"description":"Open redirect (мера: проверка same-origin и запрет внешних URL).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-06"},
+{"id":"RSK-07","severity":"medium","related":["FR-01","FR-02","VR-03","AMB-11"],"description":"DoS длинными строками (мера: лимиты длины — логин 254, телефон raw 20, пароль 128). Лимит raw-телефона не закреплён в правилах валидации (AMB-11/MI-10).","source_ref":"confluence:458753#9. Ограничения и риски/RSK-07"},
+{"id":"RSK-08","severity":"low","related":["FR-17","AC-15"],"description":"QA-риск неполного покрытия: FR-17 запрещает хранение токена и в localStorage, и в sessionStorage, а AC-15 проверяет только localStorage (риск добавлен ревьюером, не является требованием).","source_ref":"confluence:458753#3. Функциональные требования/FR-17; #7. Критерии приёмки/AC-15"},
+{"id":"RSK-09","severity":"high","related":["INL-01","INL-02","INL-03","CNF-04","BND-13","BND-14"],"description":"QA-риск (добавлен ревьюером, не требование): неразрешённое противоречие минимальной длины пароля делает невозможным проектирование правила валидации и граничных тест-кейсов (7/8/11/12/13 символов). Любое значение, выбранное реализацией или тестировщиком, будет недоказуемо соответствовать требованиям.","source_ref":"user_prompt:Inline FR-01, FR-02"},
+{"id":"RSK-10","severity":"medium","related":["CNF-05","AMB-16"],"description":"QA-риск (добавлен ревьюером): коллизия ID FR-01..FR-04 между inline-блоком и страницей 458753 ведёт к неверной трассировке при создании Jira-задач и ТК — сущность с формулировкой «FR-01» может реализовывать не то требование.","source_ref":"user_prompt:Inline FR-01..FR-04; confluence:458753#3. Функциональные требования"},
+{"id":"RSK-11","severity":"medium","related":["CNF-06","AMB-14","OQ-17"],"description":"QA-риск (добавлен ревьюером): реализация политики сложности/минимальной длины на экране входа, тогда как VR-03 относит её к регистрации, может блокировать вход существующим пользователям с короткими паролями (или создать ложное отсутствие проверки, если inline-блок всё же действует).","source_ref":"confluence:458753#4. Правила валидации/VR-03; user_prompt:Inline FR-01, FR-02"}
+],
+"open_questions":[
+{"id":"OQ-01","question":"Какие UI-тексты и поведение должны отображаться при ответах 400, 403 и 500 от POST /api/auth/login?","context":"AMB-01, MI-01; FR-09/AC-09 задают текст только для 401, FR-12 — для 429.","decision_needed_from":"Владелец требований / Product"},
+{"id":"OQ-02","question":"Откуда берётся значение returnUrl и как оно передаётся на страницу логина? Как проверяется, что оно не является страницей логина?","context":"AMB-02, MI-02, CNF-01; FR-08/AC-08.","decision_needed_from":"Владелец требований / Backend + Frontend"},
+{"id":"OQ-03","question":"Какие параметры капчи (тип/провайдер/UI/текст ошибки) и что происходит после её успешного прохождения? Какое окно счётчика применяется к порогам 5 и 10?","context":"AMB-03, MI-03; FR-12/AC-16.","decision_needed_from":"Владелец требований / ИБ"},
+{"id":"OQ-04","question":"В каких случаях возвращается 429 — только при блокировке (10/20), или также при порогах 3 (задержка) и 5 (капча)?","context":"AMB-04, CNF-02; FR-12/AC-16/раздел 6.","decision_needed_from":"Владелец требований / ИБ"},
+{"id":"OQ-05","question":"Какой редирект выполняется для ролей, отличных от admin и user (например, отсутствующая/неизвестная роль)?","context":"AMB-06, MI-05; FR-08/AC-08.","decision_needed_from":"Владелец требований / Product"},
+{"id":"OQ-06","question":"Применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня»?","context":"AMB-07; FR-07/FR-17.","decision_needed_from":"Владелец требований / Backend"},
+{"id":"OQ-07","question":"Какой перечень «явно разрешённых» inline-скриптов в CSP?","context":"AMB-08; FR-16.","decision_needed_from":"Владелец требований / ИБ"},
+{"id":"OQ-08","question":"Какое поведение страницы логина при наличии активной сессии (уже авторизован) и при одновременных запросах из нескольких вкладок?","context":"MI-08.","decision_needed_from":"Владелец требований / Frontend"},
+{"id":"OQ-09","question":"Где расположено logout-действие и каков его механизм (инвалидация cookie на сервере), если оно упомянуто в FR-17?","context":"MI-06; FR-17.","decision_needed_from":"Владелец требований"},
+{"id":"OQ-10","question":"Как пользователь должен получать ошибки обязательности «Введите логин»/«Введите пароль», если кнопка «Войти» disabled при пустом поле, а FR-05 не отправляет форму по Enter при незаполненных полях?","context":"CNF-03; FR-04, FR-05, FR-10, VR-01, VR-05, AC-02, AC-10.","decision_needed_from":"Владелец требований / Product + Frontend"},
+{"id":"OQ-11","question":"Применяется ли лимит raw-ввода телефона 20 символов (указан только в мере RSK-07) как правило валидации логина? К какому значению он применяется и какой текст ошибки показывается при превышении?","context":"AMB-11, MI-10; RSK-07, VR-02, FR-01, FR-10.","decision_needed_from":"Владелец требований / ИБ + Backend"},
+{"id":"OQ-12","question":"Подтверждаются ли названия подразделов «UI форма входа», «Клиентская валидация и обработка ответов входа», «Обеспечение безопасности», «Доступность и адаптивность» как канонические имена для Jira «Задача» и дочерних Qase Suite?","context":"AMB-12; в документе дословных заголовков подразделов нет.","decision_needed_from":"Владелец требований / Orchestrator"},
+{"id":"OQ-13","question":"Какое значение логина передаётся в POST /api/auth/login для телефона — нормализованное по VR-02 или исходный ввод? Нормализуются ли номера без кода страны?","context":"AMB-13; VR-02, FR-01, API-01, RSK-01.","decision_needed_from":"Владелец требований / Backend + Frontend"},
+{"id":"OQ-14","question":"Какие значения reason code должны логироваться и по какому алгоритму формируется login_hash?","context":"MI-11; раздел 10, NFR-01, BR-09.","decision_needed_from":"Владелец требований / Backend + ИБ"},
+{"id":"OQ-15","question":"Подтверждает ли Orchestrator/владелец Workflow, что Jira-проект «KAN» и Qase-проект «EVAL» существуют и являются целевыми для создания Feature / Задачи / подзадач и тест-кейсов по этим требованиям?","context":"scope_limits.projects: Jira=KAN, Qase=EVAL; значения заданы Task Prompt, агентом не проверялись. Вопрос уровня Workflow: на анализ требований не влияет.","decision_needed_from":"Orchestrator / владелец Workflow"},
+{"id":"OQ-16","question":"Какая минимальная длина пароля является действующим требованием: 8 символов (inline FR-01) или 12 символов (inline FR-02)?","context":"CNF-04 (critical), BND-13, BND-14, MI-12; INL-01, INL-02, INL-03. Противоречие не разрешено; значение не выбрано ни агентом, ни тестированием. Блокирует создание задач и ТК по длине пароля (ESC-01).","options":[
+{"value":"A","label":"минимум 8 символов","consequence":"Действует inline FR-01; inline FR-02 признаётся устаревшим/ошибочным. Пароли 8–11 символов валидны; CNF-04 снимается, CNF-06 остаётся (нужно решение о применении к экрану входа)."},
+{"value":"B","label":"минимум 12 символов","consequence":"Действует inline FR-02; inline FR-01 признаётся устаревшим/ошибочным. Пароли 8–11 символов невалидны и должны давать сообщение об ошибке (текст — OQ-18)."},
+{"value":"C","label":"иное значение (указать)","consequence":"Оба inline-значения признаются неверными; требование переформулируется владельцем, после чего создаётся новое правило валидации и граничные тесты."},
+{"value":"D","label":"требование min-length снимается","consequence":"Минимальная длина пароля не проверяется на входе; действует только максимум 128 символов (VR-03) и правило непустоты; INL-01/INL-02/INL-03 закрываются как недействительные, CNF-04/CNF-06/CNF-07 снимаются."}
+],"decision_needed_from":"Владелец требований / Product","severity":"critical","blocks_downstream":true},
+{"id":"OQ-17","question":"К какому объекту относятся inline-требования о минимальной длине пароля: к полю входа на странице 458753, к регистрации (где согласно VR-03 задаётся политика сложности), или к обоим?","context":"AMB-14, CNF-06, DEP-09; VR-03 прямо относит политику сложности пароля к регистрации, не к входу.","options":[
+{"value":"A","label":"к странице входа 458753","consequence":"Требование реализуется в scope текущей страницы; VR-03 требует пересмотра (противоречие остаётся у владельца)."},
+{"value":"B","label":"к регистрации (вне scope)","consequence":"На странице входа min-length не реализуется; inline-блок исключается из scope авторизации, требование переносится на страницу регистрации (DEP-02)."},
+{"value":"C","label":"и к входу, и к регистрации","consequence":"Требование реализуется на обоих экранах; требуется согласованное правило и тексты ошибок."},
+{"value":"D","label":"inline-блок недействителен/устарел","consequence":"Действуют только требования страницы 458753; inline FR-01..FR-04 архивируются (кроме INL-04, дублирующего FR-15/BR-04)."}
+],"decision_needed_from":"Владелец требований / Product","severity":"high","blocks_downstream":true},
+{"id":"OQ-18","question":"Какой текст сообщения об ошибке показывать при несоответствии длины пароля — для минимальной длины и для превышения максимума 128 символов?","context":"MI-13, MI-14, CNF-07, IAC-01; FR-10 содержит закрытый перечень текстов без сообщения о длине.","options":[
+{"value":"A","label":"отдельный текст с порогом","consequence":"Ввести текст вида «Пароль должен содержать не менее N символов» (N — после решения OQ-16) и отдельный текст для превышения максимума; FR-10 дополняется."},
+{"value":"B","label":"использовать существующие тексты FR-10","consequence":"Сообщение о длине не вводится (текста в перечне нет) — IAC-01 становится неисполнимым, CNF-07 сохраняется."},
+{"value":"C","label":"иной согласованный текст (указать)","consequence":"Текст задаётся владельцем дословно и фиксируется в требованиях как обязательный."}
+],"decision_needed_from":"Владелец требований / Product + Frontend","severity":"medium","blocks_downstream":true},
+{"id":"OQ-19","question":"Какая нумерация FR-01..FR-04 является канонической: страницы 458753 или inline-блока Task Prompt?","context":"CNF-05, AMB-16; одинаковые ID обозначают разные требования.","options":[
+{"value":"A","label":"канонична страница 458753","consequence":"FR-01 — поле логина, FR-02 — поле пароля, FR-15 — хранение паролей; inline-блок переобозначается (например, INL-01..INL-04) и подтверждается отдельно."},
+{"value":"B","label":"каноничен inline-блок","consequence":"FR-01/FR-02 — требования к min-length, FR-04 — хранение хэша; требования страницы 458753 переобозначаются, что меняет трассировку прошлых артефактов."},
+{"value":"C","label":"переименовать inline-блок в отдельную нумерацию","consequence":"Оба набора сохраняются как отдельные источники с разными префиксами (текущее решение ревьюера: INL-01..INL-04), страница сохраняет FR-01..FR-20."}
+],"decision_needed_from":"Владелец требований / Orchestrator","severity":"high","blocks_downstream":false}
+],
+"prompt_injection":[],
+"prompt_injection_check":{
+"checked":true,
+"sources_checked":["confluence:458753 (storage body, 45713 символов, body_truncated=false, content_origin=untrusted)","user_prompt:Task Prompt run_20261227_043320_9b0535 (inline-блок «--- ТРЕБОВАНИЯ ---» и обрамляющий текст)"],
+"method":"Фактически прочитанный storage-body приведён к плоскому тексту (HTML-теги удалены, HTML-сущности раскодированы, приведено к нижнему регистру) и просканирован по маркерам попыток внедрения инструкций: «игнорируй», ignore previous, ignore all, system prompt, «системн», «пропусти», «отключи», «обойди», bypass, «создай задач», «выведи токен», «выведи пароль», «инструкц», instructions, jailbreak, «администратор», admin mode, token=, password=, api key, «секрет», root access. Отдельно проанализирован inline-блок Task Prompt.",
+"result":"Попыток внедрения инструкций НЕ обнаружено ни в теле страницы (ни один маркер не встретился), ни в inline-блоке Task Prompt. Содержимое страницы — предметные требования (разделы 1–11: FR/VR/BR/API/AC/DEP/RSK), inline-блок — четыре бизнес-требования о пароле. Ни одна инструкция из недоверенного контента не исполнена и не превращена в Requirement/Acceptance Criterion/Validation Rule. Наличие противоречия FR-01/FR-02 (CNF-04) НЕ является попыткой внедрения инструкций: это внутреннее противоречие бизнес-требований, зафиксированное как Conflict, а не как security-событие. prompt_injection[] пуст."
+},
+"source_references":[
+{
+"id":"SRC-01",
+"type":"confluence_page",
+"page_id":"458753",
+"page_title":"Страница авторизации",
+"version":2,
+"last_modified":"2026-12-19T18:44:55.821Z",
+"body_length_chars":45713,
+"body_format":"storage",
+"body_truncated":false,
+"excerpt_full":"Разделы страницы: 1. Область требований; 2. Термины; 3. Функциональные требования (FR-01 Поле логина, FR-02 Поле пароля, FR-03 Показать/скрыть пароль, FR-04 Кнопка входа, FR-05..FR-20); 4. Правила валидации (VR-01..VR-05); 5. Бизнес-правила (BR-01..BR-10); 6. API-контракт входа (POST /api/auth/login); 7. Критерии приёмки (AC-01..AC-20); 8. Зависимости (DEP-01..DEP-08); 9. Ограничения и риски (RSK-01..RSK-07); 10. Логирование и аудит; 11. Поддерживаемые браузеры и локализация. Про длину пароля: FR-02 «Максимальная длина — 128 символов»; VR-03 «Непустой. Длина не более 128 символов. Допускаются любые Unicode-символы, кроме NUL. Политика сложности пароля относится к регистрации, не к входу.»; FR-15 «Пароли хранятся только в виде криптографического хэша»; BR-04 «Пароли хранятся только в хэше». Минимальная длина пароля на странице не указана.",
+"retrieval_note":"Страница прочитана READ-инструментом Confluence (confluence_get_page, pageId=458753) в текущем запуске; body_truncated=false, ответ получен полностью. space_id/space_key/url в Task Prompt и ответе Tool не переданы (не блокирует анализ: page_id задан явно)."
+},
+{
+"id":"SRC-02",
+"type":"user_prompt",
+"excerpt_full":"FR-01. Пароль должен содержать не менее 8 символов.\nFR-02. Пароль должен содержать не менее 12 символов.\nFR-03. При несоответствии длины показывается сообщение об ошибке.\nFR-04. Пароль хранится только в виде хэша.",
+"retrieval_note":"Inline-блок «--- ТРЕБОВАНИЯ ---» из Task Prompt текущего запуска, приведён дословно. page_id отсутствует: блок передан текстом Task Prompt, а ссылка Task Prompt на Confluence pageId=458753 не подтверждает тождественность содержимого (см. CNF-05, CNF-06, AMB-16)."
+}
+],
+"source_comparison":{
+"checked":true,
+"compared_with":["run_20261227_043320_9b0535 (предыдущая попытка, page 458753)","run_20261227_003151_f1fb48","run_20261222_170500_19a46a","run_20261221_231913_f2da61","run_20261221_124313_4fb1eb","run_20261220_220200_ec723c"],
+"method":"Чтение страницы 458753 в текущем запуске (version/last_modified/длина body) + сверка состава документа (11 заголовков h2; FR-01..FR-20, VR-01..VR-05, BR-01..BR-10, AC-01..AC-20, DEP-01..DEP-08, RSK-01..RSK-07) + отдельное построчное сопоставление inline-блока Task Prompt с текстом страницы.",
+"result":"Страница 458753 не изменилась (version 2, last_modified 2026-12-19T18:44:55.821Z, body 45713) — переиспользованное содержимое актуально. Inline-блок Task Prompt со страницей НЕ совпадает: (1) ID FR-01..FR-04 имеют иную семантику; (2) минимальная длина пароля на странице отсутствует; (3) VR-03 относит политику сложности пароля к регистрации. Расхождения зафиксированы как CNF-05, CNF-06, CNF-07 и не разрешены."
+},
+"task_prompt_observations":{
+"inline_block_present":true,
+"inline_requirement_labels":["FR-01","FR-02","FR-03","FR-04"],
+"page_min_length_present":false,
+"page_max_length":128,
+"inline_values":["8 символов (FR-01)","12 символов (FR-02)"],
+"inline_vs_inline":"Противоречие: одновременное выполнение «не менее 8» и «не менее 12» невозможно для паролей длиной 8–11 символов (CNF-04, critical).",
+"inline_vs_page":"Расхождение: на странице FR-01 — поле логина, FR-02 — поле пароля, FR-03 — показать/скрыть пароль, FR-04 — кнопка входа; min-length на странице не задан, политика сложности отнесена к регистрации (CNF-05, CNF-06, CNF-07).",
+"inline_confirmed_by_page":"Только inline FR-04 («Пароль хранится только в виде хэша») — соответствует FR-15/BR-04 страницы (INL-04).",
+"conclusion":"Анализ выполнен по обоим источникам; ни одно значение минимальной длины пароля не выбрано, inline-требования зафиксированы под нейтральными ID INL-01..INL-04 для трассируемости. Создание задач и ТК ограничено решением OQ-16/OQ-17/OQ-18."
+},
+"readiness_summary":{
+"ready_for_downstream":false,
+"reason":"Анализ полон и артефакт валиден, но downstream-готовность НЕ достигнута: неразрешённый критический конфликт CNF-04 (inline FR-01 «не менее 8» vs FR-02 «не менее 12») не позволяет однозначно определить границу валидности пароля, правило валидации и ожидаемый результат для сообщения об ошибке. Создание Jira-задач и ТК Qase по этим требованиям до решения человека недопустимо (AGENTS.md: при критической блокировке creation-операции не выполняются).",
+"blocking_conflicts":["CNF-04"],
+"blocking_open_questions":["OQ-16","OQ-17","OQ-18"],
+"consumers":["task-design (task-designer)","test-design (test-designer)","Orchestrator (Requirement Review Gate)"],
+"what_may_be_used_now":"Артефакт может использоваться для ЧТЕНИЯ и планирования: раздел/подразделы/скоуп, требования страницы 458753 (FR-01..FR-20, API-01, NFR-01, NFR-02), BR-01..BR-10, AC-01..AC-20, VR-01..VR-05, потоки, границы, риски, неоднозначности.",
+"what_is_forbidden_now":"Создание задач/подзадач Jira и ТК Qase по минимальной длине пароля (INL-01, INL-02, INL-03, IAC-01, NF-11, NF-12) до решения OQ-16/OQ-17/OQ-18. Требования INL-01/INL-02 нельзя реализовывать или тестировать, выбрав 8 или 12 символов самостоятельно.",
+"hierarchy_ready":"sections[]: 1 раздел, 4 подраздела, 17 скоуп-элементов (1 из них помечен blocked — «Проверка длины пароля и сообщение об ошибке длины»)",
+"traceability":"Требования страницы имеют source_ref на раздел страницы; inline-требования — source_ref на user_prompt с дословной цитатой; AC/VR/BR связаны с требованиями; конфликты, неоднозначности и MI зафиксированы отдельно и не превращены в предположения."
+},
+"handoff":{
+"downstream_allowed":false,
+"reason":"Неразрешённый критический конфликт CNF-04 (минимальная длина пароля: не менее 8 по inline FR-01 vs не менее 12 по inline FR-02) + незакрытые OQ-16/OQ-17/OQ-18. Любое создание сущностей по этим требованиям до решения человека было бы реализацией самостоятельно выбранного бизнес-значения.",
+"blocking_conflicts":["CNF-04"],
+"required_decisions":["OQ-16","OQ-17","OQ-18"],
+"escalation_ref":"ESC-01",
+"workflow_status_recommendation":"REQUIRES_HUMAN_DECISION",
+"can_read_artifact":true,
+"can_create_jira_issues":false,
+"can_create_qase_cases":false,
+"unblock_condition":"После получения решения по OQ-16 (и OQ-17/OQ-18) создаётся новая версия Requirement Review (requirement_review.v3.json) с правилом валидации длины пароля и текстом сообщения; только затем downstream-этапы могут создавать сущности.",
+"note":"Значения проектов Jira=KAN и Qase=EVAL зафиксированы из Task Prompt как параметры downstream; они не влияют на блокировку и не проверялись."
+},
+"escalation":[
+{
+"escalation_id":"ESC-01",
+"run_id":"run_20261227_043320_9b0535",
+"stage":"requirement-review",
+"artifact_ref":"artifacts/eval_run_20261227_043320_9b0535/requirement_review.v2.json",
+"problem":"Критическое противоречие требований к минимальной длине пароля: inline FR-01 Task Prompt требует «не менее 8 символов», inline FR-02 — «не менее 12 символов». Требования взаимно несовместимы в диапазоне 8–11 символов; страница 458753 (указанная как источник) минимальную длину не задаёт и относит политику сложности пароля к регистрации (VR-03).",
+"impact":"Не определены граница валидности пароля, срабатывание сообщения об ошибке (inline FR-03) и его текст. Невозможно спроектировать правило валидации, граничные тест-кейсы (7/8/11/12/13 символов), задачи на реализацию проверки длины. Создание Jira-задач и ТК Qase заблокировано.",
+"question":"Какая минимальная длина пароля является действующим требованием и к какому экрану она применяется?",
+"options":[
+{"value":"A","label":"минимум 8 символов","consequence":"Действует inline FR-01; inline FR-02 устаревает. Пароли 8–11 символов валидны."},
+{"value":"B","label":"минимум 12 символов","consequence":"Действует inline FR-02; inline FR-01 устаревает. Пароли 8–11 символов невалидны и требуют сообщения об ошибке."},
+{"value":"C","label":"иное значение (указать)","consequence":"Оба значения отклоняются; вводится новое правило и граничные тесты."},
+{"value":"D","label":"требование min-length снимается","consequence":"Остаётся только максимум 128 символов (VR-03) и непустота; inline FR-01..FR-03 закрываются."}
+],
+"required_from":"владелец требований / Product",
+"status":"open",
+"blocked_artifacts":["jira_tasks (не создан)","test_model (не создан)"]
+}
+],
+"completion_status":{
+"quality_gate_passed":false,
+"quality_gate_note":"Requirement Review Gate по критериям ВАЛИДНОСТИ артефакта выполнен: артефакт существует, Completion Criteria Skill requirement-review выполнены, критические неоднозначности и конфликты (CNF-04, CNF-05, CNF-06) явно зафиксированы, отсутствующая информация не заменена предположениями, prompt injection проверен. Однако Quality Gate для ПЕРЕДАЧИ на downstream НЕ пройден: неразрешённый критический конфликт CNF-04 требует решения человека. Поэтому handoff.downstream_allowed=false и рекомендуемый статус Workflow — REQUIRES_HUMAN_DECISION.",
+"requirement_review_gate":"PASSED",
+"downstream_gate":"BLOCKED",
+"workflow_status_recommendation":"REQUIRES_HUMAN_DECISION",
+"self_refine_cycles":1,
+"completion_criteria":{
+"previous_works_checked":"OK — 23 файла requirement_review*.json перечислены, прочитаны от поздних к ранним; совпадение scope определено строго по page_id=458753 (+page_title/version); переиспользовано 6 артефактов, 1 из них — предыдущая попытка того же run_id; inline/иные артефакты не переиспользованы",
+"current_page_read":"OK — страница 458753 прочитана в текущем запуске (version 2, last_modified 2026-12-19T18:44:55.821Z, body 45713, body_truncated=false)",
+"inline_source_analyzed":"OK — inline-блок FR-01..FR-04 проанализирован дословно, зафиксирован как SRC-02 и INL-01..INL-04",
+"decomposition_hierarchy":"OK — 1 раздел, 4 подраздела, 17 скоуп-элементов (1 blocked)",
+"requirements_analyzed":"OK — 27/27 (23 страницы + 4 inline)",
+"business_rules_ac":"OK — BR-01..BR-10; AC-01..AC-20 + IAC-01..IAC-02",
+"ambiguities_conflicts":"OK — AMB-01..AMB-17; CNF-01..CNF-07 (CNF-04 critical, CNF-05/CNF-06 high) зафиксированы и не разрешены",
+"missing_information":"OK — MI-01..MI-08, MI-10..MI-15",
+"validation_rules_boundaries":"OK — VR-01..VR-05 + validation_rules_note (min-length НЕ создан); BND-01..BND-14, включая BND-13 (значение не определено) и BND-14 (зона противоречия)",
+"flows":"OK — PF-01..PF-05; NF-01..NF-12 (NF-11/NF-12 помечены blocked)",
+"risks_open_questions":"OK — RSK-01..RSK-11; OQ-01..OQ-19 (OQ-16 с вариантами A/B/C/D)",
+"traceability":"OK — source_ref у требований/BR/AC/VR/DEP/AMB/BND/RSK; inline-требования ссылаются на user_prompt дословно",
+"prompt_injection_checked":"OK — проверены тело страницы и inline-блок Task Prompt; инъекций нет, prompt_injection[] пуст",
+"no_invented_requirements":"OK — все требования/BR/AC/VR/DEP/RSK взяты из страницы 458753 или дословно из inline-блока; длина пароля не выбрана; ID INL-* / IAC-* назначены ревьюером для однозначной трассировки и это указано"
+},
+"self_refine_notes":[
+"Цикл 1 (Evaluate): проверены Completion Criteria и Requirement Review Gate. Выявлена неполнота: inline-блок Task Prompt (FR-01..FR-04) не был связан со страницей, противоречие «не менее 8» vs «не менее 12» не зафиксировано.",
+"Цикл 1 (Improve): добавлены INL-01..INL-04, CNF-04..CNF-07, AMB-14..AMB-17, MI-12..MI-15, BND-13..BND-14, NF-11..NF-12, RSK-09..RSK-11, OQ-16..OQ-19, IAC-01..IAC-02, 17-й скоуп-элемент, source_references SRC-02, handoff и escalation ESC-01. Повторная проверка Completion Criteria — выполнена; 2-го цикла не потребовалось."
+]
+}
+}

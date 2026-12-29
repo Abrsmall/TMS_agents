@@ -1,0 +1,16 @@
+{
+  "run_id": "run_20261226_120000_suite1",
+  "eval_run_id": "manual_suite_reaper_check",
+  "executed_at": "2026-12-26T11:22:01Z",
+  "confirm": true,
+  "mode": "apply",
+  "actions": {
+    "qase_suite:5": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-26T11:22:06Z"
+    }
+  },
+  "files": []
+}

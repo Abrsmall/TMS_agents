@@ -1,0 +1,1661 @@
+{
+  "run_id": "run_20261224_210408_cf4a05",
+  "artifact_type": "jira_tasks",
+  "artifact_version": "1",
+  "created_at": "2026-12-24T21:13:09+00:00",
+  "produced_by": "task-designer subagent (Skill task-design)",
+  "status": "READY",
+  "status_note": "Артефакт спроектирован полностью (1 Feature + 4 Задачи + 8 подзадач = 13 сущностей) и прошёл Task Design Gate. В раунде создания по явной авторизации Orchestrator в проекте KAN создано 8 из 8 разрешённых сущностей (FEAT-01 → KAN-63, TASK-01 → KAN-66, SUB-01 → KAN-68, TASK-02 → KAN-64, SUB-02 → KAN-69, TASK-03 → KAN-65, SUB-05 → KAN-70, SUB-06 → KAN-67); все в статусе «К выполнению» (= To Do), метка eval-run:run_20261224_210408_cf4a05 подтверждена read-back. Не созданы по Security Rules AGENTS.md: SUB-03, SUB-04 (FR-03, ESC-TD-01), SUB-07, SUB-08 (FR-05, ESC-TD-02) и TASK-04 (осталась бы пустой сущностью) — см. designed_not_created и creation_plan. Требования FR-03 и FR-05 остаются BLOCKED в Requirement Review; бизнес-решения не принимались, числовые TTL и лимиты не подставлялись.",
+  "source_artifact": "artifacts/run_20261224_210408_cf4a05/requirement_review.json",
+  "source_review_artifact": "artifacts/run_20261224_210408_cf4a05/requirement_review.json",
+  "source_review_status": "READY",
+  "source_review_gate": {
+    "requirement_review_gate_passed": true,
+    "status": "READY",
+    "requirements_status_summary": {
+      "READY": [],
+      "PARTIALLY_BLOCKED": [
+        "FR-01",
+        "FR-02",
+        "FR-04"
+      ],
+      "BLOCKED": [
+        "FR-03",
+        "FR-05"
+      ]
+    },
+    "note": "Requirement Review run_20261224_210408_cf4a05 принят как Source of Truth этапа проектирования (status READY, quality_gate_passed=true). Confluence в этом раунде не читался, прошлые прогоны как источник требований не использовались."
+  },
+  "jira_project": "KAN",
+  "jira_project_source": "Передан в Context/Task Prompt run_20261224_210408_cf4a05 (не выбирался агентом; значение по умолчанию не подставлялось). Проект с названием «TMS» в прошлых прогонах; статус «К выполнению» соответствует To Do.",
+  "expected_initial_status": "To Do",
+  "expected_initial_status_note": "Новые задачи должны получить начальный статус To Do («К выполнению»). Переход в In Progress («В работе») выполняется только при взятии задачи в работу исполнителем; агент статусы не меняет.",
+  "scope_limits": {
+    "volume_limits": null,
+    "note": "Ограничение объёма в Task Prompt не задано (полный объём). Спроектированы все 5 требований FR-01..FR-05: 1 Feature + 4 Задачи + 8 подзадач = 13 сущностей."
+  },
+  "naming_note": {
+    "approach": "Использованы дословно section / subsection / scope_item из sections[] проверенного Requirement Review.",
+    "name_derived": true,
+    "note": "Все названия разделов, подразделов и элементов скоупа помечены в Requirement Review как выведенные (name_derived=true, MI-11, OQ-11, ESC-04). Названия НЕ переименовывались; они сохранены как условные до подтверждения владельцем требований. При переименовании потребуется переименование Jira-сущностей (RSK-09)."
+  },
+  "label_conventions_note": {
+    "status": "not_provided_in_context",
+    "labels_used": [
+      "authentication",
+      "session-management",
+      "session-lifecycle",
+      "session-expiry",
+      "session-limit",
+      "eval-run:run_20261224_210408_cf4a05"
+    ],
+    "note": "Проектные конвенции меток в Context не переданы. Использован единый минимальный набор меток по домену требований: одна метка на одну смысловую нагрузку, без синонимов и дублей по смыслу. Служебная метка eval-прогона eval-run:run_20261224_210408_cf4a05 обязательна в labels[] каждой задачи (SRV-01 Requirement Review; AGENTS.md «Маркер eval-прогона») и не является бизнес-требованием."
+  },
+  "priority_note": {
+    "scale_source": "derived_from_requirement_review_severity",
+    "note": "Шкала приоритетов проекта/Context не передана. Приоритеты выведены из severity рисков Requirement Review (RSK-01..RSK-10) и зависимостей требований (DEP-01..DEP-07, PF-01..PF-04); собственных бизнес-приоритетов не вводилось. Обоснование указано в priority_justification каждой задачи."
+  },
+  "hierarchy": {
+    "features": [
+      {
+        "local_id": "FEAT-01",
+        "section": "Вход пользователя и управление сессией",
+        "name_derived": true,
+        "requirement_ids": [
+          "FR-01",
+          "FR-02",
+          "FR-03",
+          "FR-04",
+          "FR-05"
+        ],
+        "tasks": [
+          {
+            "local_id": "TASK-01",
+            "subsection": "Вход по логину и паролю",
+            "name_derived": true,
+            "requirement_ids": [
+              "FR-01"
+            ],
+            "subtasks": [
+              "SUB-01"
+            ]
+          },
+          {
+            "local_id": "TASK-02",
+            "subsection": "Установка и жизненный цикл сессии",
+            "name_derived": true,
+            "requirement_ids": [
+              "FR-02",
+              "FR-03"
+            ],
+            "subtasks": [
+              "SUB-02",
+              "SUB-03",
+              "SUB-04"
+            ]
+          },
+          {
+            "local_id": "TASK-03",
+            "subsection": "Обработка истечения сессии",
+            "name_derived": true,
+            "requirement_ids": [
+              "FR-04"
+            ],
+            "subtasks": [
+              "SUB-05",
+              "SUB-06"
+            ]
+          },
+          {
+            "local_id": "TASK-04",
+            "subsection": "Ограничение одновременных сессий",
+            "name_derived": true,
+            "requirement_ids": [
+              "FR-05"
+            ],
+            "subtasks": [
+              "SUB-07",
+              "SUB-08"
+            ],
+            "creation_note": "Обе подзадачи (SUB-07, SUB-08) имеют status=BLOCKED. Если их создание откладывается, TASK-04 создавать нельзя (пустая Задача без содержимого запрещена). См. creation_plan."
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "issue_type": "Feature",
+      "local_id": "FEAT-01",
+      "summary": "Вход пользователя и управление сессией",
+      "description": "Раздел приложения «Вход пользователя и управление сессией» (Requirement Review run_20261224_210408_cf4a05, sections[0]). Название в требованиях не задано: имя выведено из предмета требований и помечено name_derived=true (MI-11, OQ-11, ESC-04) — требует подтверждения владельцем требований; до подтверждения каноничность названия не гарантирована (RSK-09).\n\nНазначение раздела: аутентификация по логину и паролю и управление жизненным циклом сессии — вход по логину и паролю (FR-01), установка сессии после успешного входа (FR-02), ограниченное время жизни сессии и её продление при активности (FR-03), обнаружение истечения сессии с перенаправлением на страницу входа (FR-04), ограничение количества одновременных сессий одного пользователя (FR-05).\n\nСостав раздела: 4 подраздела (Задачи) и 8 элементов скоупа (подзадачи):\n- TASK-01 «Вход по логину и паролю» → SUB-01 (FR-01);\n- TASK-02 «Установка и жизненный цикл сессии» → SUB-02 (FR-02), SUB-03 и SUB-04 (FR-03);\n- TASK-03 «Обработка истечения сессии» → SUB-05 и SUB-06 (FR-04);\n- TASK-04 «Ограничение одновременных сессий» → SUB-07 и SUB-08 (FR-05).\n\nСостояние требований по Requirement Review: FR-03 и FR-05 — BLOCKED; FR-01, FR-02, FR-04 — PARTIALLY_BLOCKED; полностью READY требований нет. Подтверждённые критерии приёмки в артефакте анализа: AC-01 (FR-02) и AC-02 (FR-04); собственных AC уровня Feature нет — приёмка раздела складывается из критериев и правил валидации подзадач.\n\nБизнес-решения не принимались, числовые и поведенческие значения НЕ подставлялись: время жизни сессии (idle/absolute TTL), число одновременных сессий и область их подсчёта, поведение при превышении лимита, тип сессии и атрибуты идентификатора на клиенте, формат логина и правила валидации, маршрут страницы входа, сохранение returnUrl, формат ответа для AJAX/API, тексты сообщений. Латентные конфликты CNF-01 и CNF-02 не разрешались.\n\nРиски: RSK-01, RSK-02, RSK-03 (high); RSK-04, RSK-05, RSK-06, RSK-07, RSK-08, RSK-10 (medium); RSK-09 (low).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-01 (is_parent_of), TASK-02 (is_parent_of), TASK-03 (is_parent_of), TASK-04 (is_parent_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ],
+      "source_business_rules": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Собственных AC уровня Feature в Requirement Review нет. Подтверждённые критерии находятся в подзадачах: AC-01 (SUB-02), AC-02 (SUB-06). Для FR-01, FR-03, FR-05 подтверждённые AC отсутствуют (acceptance_criteria_not_formulated).",
+      "dependencies": [
+        "DEP-01: подсистема проверки учётных данных и хранилище учётных записей (FR-01) — контракт не определён",
+        "DEP-02: механизм создания и серверного хранения сессии (FR-02..FR-05) — не определён",
+        "DEP-03: передача/хранение идентификатора сессии на клиенте (FR-02, FR-04) — не определено",
+        "DEP-04: механизм отслеживания активности и продления сессии (FR-03) — не определён",
+        "DEP-05: страница входа как цель редиректа (FR-04) — маршрут не задан",
+        "DEP-06: механизм обнаружения недействительной сессии (FR-04) — не определён",
+        "DEP-07: реестр активных сессий пользователя (FR-05) — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "Раздел объединяет три high-риска Requirement Review (RSK-01 — не задан TTL, RSK-02 — не задана механика продления, RSK-03 — не заданы число одновременных сессий и поведение при превышении) и является основой всех аутентифицированных сценариев (PF-01: вход → установка сессии).",
+      "labels": [
+        "authentication",
+        "session-management",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-11 / MI-11 / ESC-04: названия раздела и подразделов выведены условно (name_derived=true) — требуется подтверждение владельцем требований.",
+        "CNF-01 и CNF-02 (латентные конфликты, severity medium) не разрешались; вопросы вынесены в SUB-03, SUB-04, SUB-07, SUB-08.",
+        "OQ-13 / MI-01 / ESC-05: авторитетный источник требований (page_id, версия) не передан — трассировка ограничена inline-текстом Task Prompt."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — по OQ-01, OQ-02, OQ-03, OQ-04, OQ-05, OQ-09, OQ-11",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED (FR-01, FR-02, FR-04); BLOCKED (FR-03, FR-05)",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-63",
+      "jira_issue_id": "10062",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": null,
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-01",
+      "summary": "Вход по логину и паролю",
+      "description": "Подраздел «Вход по логину и паролю» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[0]). Название в требованиях не задано, выведено из формулировки FR-01 и помечено name_derived=true (MI-11, OQ-11, ESC-04).\n\nСодержание: аутентификация пользователя путём предъявления пары «логин + пароль» (FR-01, BR-01). Подраздел содержит один элемент скоупа → одну подзадачу SUB-01 «Аутентификация пользователя по логину и паролю».\n\nПодтверждённое основание: VR-01 — для входа должны быть предъявлены оба элемента учётных данных (логин и пароль); BR-01 — вход выполняется путём предъявления логина и пароля, иные способы входа в требованиях не описаны. Проверяемых Acceptance Criteria для FR-01 в Requirement Review нет (acceptance_criteria_not_formulated: FR-01).\n\nЧто НЕ определено и не подставлялось: что считается логином и правила его валидации (MI-02, AMB-01, OQ-09); требования к UI и тексты ошибок (MI-03, MI-10, OQ-17); поведение при неуспешной аутентификации (MI-14, OQ-10); источник аутентификации — локальное хранилище учётных записей или внешний IdP/SSO (MI-02); логика ограничения числа попыток входа (в требованиях не описана).\n\nСостояние требования: FR-01 — PARTIALLY_BLOCKED (downstream_blocked_elements: элемент скоупа «Аутентификация пользователя по логину и паролю»).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: FEAT-01 (is_child_of), SUB-01 (is_parent_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-01"
+      ],
+      "source_business_rules": [
+        "BR-01"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC для FR-01 в Requirement Review нет (acceptance_criteria_not_formulated). Правило VR-01 является правилом валидации, а не критерием приёмки; в AC не переносилось.",
+      "dependencies": [
+        "DEP-01: подсистема проверки учётных данных и хранилище учётных записей — интерфейс/контракт не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "FR-01 — точка входа всех аутентифицированных сценариев (PF-01: вход → установка сессии); без работающего входа остальные требования раздела невозможно проверить end-to-end. Риск RSK-06 (medium) усиливается отсутствием правил валидации.",
+      "labels": [
+        "authentication",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-09 / MI-02 / AMB-01 / ESC-05: что считается логином (email / телефон / имя пользователя / смешанный вариант) и какие правила валидации логина и пароля применяются — не определено.",
+        "OQ-10 / MI-14: поведение при неуспешной аутентификации (сообщение, сохранение введённых данных, ограничение числа попыток) — не определено.",
+        "OQ-17 / MI-03 / MI-10: тексты сообщений и требования к UI входа — не заданы."
+      ],
+      "blockers": [
+        "FR-01 — PARTIALLY_BLOCKED: без определения формата логина и правил валидации проверяемые AC сформулировать невозможно (MI-02, AMB-01, OQ-09)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — по OQ-09, OQ-10, OQ-17",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-66",
+      "jira_issue_id": "10065",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": null,
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-01",
+      "summary": "Аутентификация пользователя по логину и паролю",
+      "description": "Элемент скоупа «Аутентификация пользователя по логину и паролю» подраздела TASK-01 «Вход по логину и паролю» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[0].scope_of_work[0], FR-01). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: FR-01 — пользователь входит по логину и паролю; BR-01; VR-01 — для входа должны быть предъявлены оба элемента учётных данных (логин и пароль). Требование подтверждено по источнику (verified_against_source=true).\n\nОбъём работы: реализовать проверку предъявленных учётных данных и успешный/неуспешный исход входа в границах, определённых требованиями (только пара «логин + пароль», иные способы входа не входят — BND-08).\n\nЧто НЕ определено и НЕ подставлялось: понятие логина и правила валидации логина/пароля (MI-02, AMB-01, OQ-09); источник аутентификации и политика пароля (MI-02); UI и тексты ошибок (MI-03, MI-10, OQ-17); поведение при неуспехе, включая ограничение числа попыток (MI-14, OQ-10); что считается «успешным входом» в части ответа системы (в требованиях не описано).\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-01 подтверждённые AC не сформулированы (acceptance_criteria_not_formulated: FR-01); VR-01 — правило валидации, а не критерий приёмки.\n\nСостояние: PARTIALLY_BLOCKED (downstream_blocked_elements: элемент скоупа «Аутентификация пользователя по логину и паролю»). Риск RSK-06 (medium).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-01 (is_child_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-01"
+      ],
+      "source_business_rules": [
+        "BR-01"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-01). Причина: не определены формат логина, правила валидации и ожидаемое поведение при неуспехе (MI-02, MI-03, MI-14, AMB-01, AMB-02; OQ-09, OQ-10, OQ-17). Формулирование AC потребовало бы подстановки отсутствующих правил.",
+      "derived_validation_rules": [
+        "VR-01: для входа должны быть предъявлены оба элемента учётных данных — логин и пароль (правило валидации, выведенное из FR-01; не является AC)."
+      ],
+      "dependencies": [
+        "DEP-01: подсистема проверки учётных данных и хранилище учётных записей — контракт не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "Подзадача реализует вход, без которого невозможны FR-02..FR-05 и весь положительный поток PF-01; отсутствие правил валидации создаёт риск RSK-06 (medium) и расхождение клиентской/серверной валидации.",
+      "labels": [
+        "authentication",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-09 / AMB-01 / MI-02: что считается логином и какие правила валидации логина и пароля применяются.",
+        "OQ-10 / MI-14 / AMB-02: ожидаемое поведение при неуспешной аутентификации (сообщение, сохранение введённых данных, ограничение числа попыток).",
+        "OQ-17 / MI-03 / MI-10: требования к UI входа и тексты сообщений об ошибке.",
+        "MI-02: источник аутентификации (локальное хранилище учётных записей / внешний IdP / иное) — не определён."
+      ],
+      "blockers": [
+        "FR-01 PARTIALLY_BLOCKED: проверяемые AC невозможны до ответов на OQ-09, OQ-10, OQ-17 (MI-02, MI-03, MI-14, AMB-01, AMB-02)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — по OQ-09, OQ-10, OQ-17",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-68",
+      "jira_issue_id": "10067",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": "KAN-66",
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-02",
+      "summary": "Установка и жизненный цикл сессии",
+      "description": "Подраздел «Установка и жизненный цикл сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[1]). Название в требованиях не задано, выведено из формулировок FR-02 и FR-03 и помечено name_derived=true (MI-11, OQ-11, ESC-04).\n\nСодержание: установка сессии после успешного входа (FR-02), ограниченное время жизни сессии (FR-03) и продление сессии при активности пользователя (FR-03). Подраздел содержит три элемента скоупа → три подзадачи: SUB-02 «Установка сессии после успешного входа», SUB-03 «Время жизни сессии (TTL)», SUB-04 «Продление сессии при активности пользователя».\n\nПодтверждённое основание: BR-02 — сессия устанавливается только после успешного входа; AC-01 — после успешного входа сессия установлена; VR-03 — сессия не устанавливается при неуспешной аутентификации; BR-03 — сессия имеет ограниченное («разумное») время жизни; BR-04 — сессия продлевается при активности; VR-02 — сессия считается недействительной после истечения её времени жизни.\n\nЧто НЕ определено и НЕ подставлялось: тип сессии, способ хранения/передачи идентификатора и атрибуты (MI-06, AMB-09, AMB-10, OQ-03); поведение при повторном входе в том же клиенте (MI-15, OQ-16); числовое время жизни сессии — idle/absolute TTL (MI-04, AMB-03, OQ-01); механика и частота продления, граница «активности», включая фоновые запросы (MI-05, MI-16, AMB-04, OQ-02, OQ-15); наличие абсолютного предела продления (BND-03, CNF-01).\n\nСостояние требований: FR-02 — PARTIALLY_BLOCKED; FR-03 — BLOCKED (downstream_blocked_elements: FR-03). Латентный конфликт CNF-01 (продление против «разумного времени») не разрешался; CNF-02 затрагивает TASK-04. Риски: RSK-01, RSK-02 (high); RSK-04, RSK-10 (medium).\n\nСостав подзадач по состоянию: SUB-02 — AC-01 подтверждён (частично); SUB-03 и SUB-04 — BLOCKED, проверяемые AC отсутствуют (acceptance_criteria_not_formulated: FR-03).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: FEAT-01 (is_child_of), SUB-02 (is_parent_of), SUB-03 (is_parent_of), SUB-04 (is_parent_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-04",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "source_business_rules": [
+        "BR-02",
+        "BR-03",
+        "BR-04"
+      ],
+      "acceptance_criteria": [
+        "AC-01: После успешного входа сессия установлена (для пользователя существует активная сессия) — относится к подзадаче SUB-02 (FR-02)."
+      ],
+      "acceptance_criteria_note": "На уровне подраздела подтверждён только AC-01 (FR-02). Для FR-03 подтверждённые AC отсутствуют (acceptance_criteria_not_formulated: FR-03) — TTL и механика продления не заданы.",
+      "dependencies": [
+        "DEP-02: механизм создания и серверного хранения сессии — не определён",
+        "DEP-03: передача/хранение идентификатора сессии на клиенте — не определено",
+        "DEP-04: механизм отслеживания активности и продления сессии — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "Подраздел содержит два high-риска Requirement Review — RSK-01 (TTL не задан) и RSK-02 (механика продления не задана); установка сессии (FR-02) является условием проверки FR-03, FR-04 и FR-05.",
+      "labels": [
+        "session-management",
+        "session-lifecycle",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-01 / MI-04 / AMB-03 / ESC-01: какое время жизни сессии требуется — idle TTL, absolute TTL или оба.",
+        "OQ-02 / MI-05 / AMB-04 / ESC-01: что считается активностью и по какому правилу продлевается сессия.",
+        "OQ-15 / MI-16 / RSK-10: считается ли автоматическая фоновая активность клиента активностью пользователя.",
+        "OQ-03 / MI-06 / AMB-09: тип сессии, способ установки, атрибуты и момент установки.",
+        "OQ-16 / MI-15: поведение при повторном входе того же пользователя в том же клиенте.",
+        "CNF-01: продление при активности против «разумного времени жизни» — не разрешён."
+      ],
+      "blockers": [
+        "FR-03 BLOCKED: без TTL и правила продления подзадачи SUB-03 и SUB-04 не могут быть проверены (MI-04, MI-05, AMB-03, AMB-04).",
+        "FR-02 PARTIALLY_BLOCKED: детали установки сессии не определены (MI-06, AMB-09)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) совместно с архитектором/безопасностью — по OQ-01, OQ-02, OQ-03, OQ-15, OQ-16",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED (FR-02); BLOCKED (FR-03)",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-64",
+      "jira_issue_id": "10063",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": null,
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-02",
+      "summary": "Установка сессии после успешного входа",
+      "description": "Элемент скоупа «Установка сессии после успешного входа» подраздела TASK-02 «Установка и жизненный цикл сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[1].scope_of_work[0], FR-02). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: FR-02 — после успешного входа устанавливается сессия; BR-02; AC-01 — после успешного входа сессия установлена (для пользователя существует активная сессия); VR-03 — сессия не устанавливается при неуспешной аутентификации.\n\nОбъём работы: обеспечить установку сессии при успешном входе и отсутствие установки при неуспешной аутентификации. Момент установки определён требованием — после успешного входа (BND-04).\n\nЧто НЕ определено и НЕ подставлялось: тип сессии, способ хранения и передачи идентификатора (cookie/токен), атрибуты безопасности, момент установки в части ответа системы и формат ответа API (MI-06, AMB-09, AMB-10, OQ-03); поведение при повторном входе в том же клиенте — создаётся новая сессия, заменяется или переиспользуется (MI-15, OQ-16); требования к защите идентификатора сессии (MI-13).\n\nAcceptance Criteria: AC-01 — единственный подтверждённый критерий; он фиксирует только факт установки сессии и не покрывает тип, атрибуты и момент установки (acceptance_criteria_not_formulated: FR-02 — частично).\n\nСостояние: PARTIALLY_BLOCKED. Риск RSK-04 (medium).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-02 (is_child_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-02"
+      ],
+      "source_business_rules": [
+        "BR-02"
+      ],
+      "acceptance_criteria": [
+        "AC-01: После успешного входа сессия установлена (для пользователя существует активная сессия)."
+      ],
+      "acceptance_criteria_note": "AC-01 подтверждён Requirement Review (explicit_in_source=false — выведен из текста FR-02). Детали (тип сессии, атрибуты, момент установки, формат ответа API) не определены — MI-06, AMB-09.",
+      "derived_validation_rules": [
+        "VR-03: сессия не устанавливается при неуспешной аутентификации (правило валидации, выведенное из FR-02; не является AC)."
+      ],
+      "dependencies": [
+        "DEP-02: механизм создания и серверного хранения сессии — не определён",
+        "DEP-03: передача/хранение идентификатора сессии на клиенте — не определено"
+      ],
+      "priority": "High",
+      "priority_justification": "Установка сессии — предпосылка проверки FR-03, FR-04 и FR-05 и единственный элемент скоупа FR-02 с подтверждённым AC; при этом неопределённость типа сессии создаёт риск RSK-04 (medium).",
+      "labels": [
+        "session-management",
+        "session-lifecycle",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-03 / MI-06 / AMB-09 / AMB-10 / ESC-03: тип сессии и способ её установки (серверная сессия с идентификатором в защищённой cookie / токен на клиенте / гибридная схема), атрибуты, момент установки и ответ API.",
+        "OQ-16 / MI-15: поведение при повторном входе того же пользователя в том же клиенте.",
+        "MI-13: требования к защите идентификатора сессии, CSRF и фиксации сессии в требованиях не описаны."
+      ],
+      "blockers": [
+        "FR-02 PARTIALLY_BLOCKED: детали установки сессии не определены (MI-06, AMB-09, AMB-10, OQ-03), поэтому AC-01 остаётся единственным проверяемым критерием."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований совместно с архитектором/безопасностью — по OQ-03, OQ-16",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-69",
+      "jira_issue_id": "10068",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": "KAN-64",
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-03",
+      "summary": "Время жизни сессии (TTL)",
+      "description": "Элемент скоупа «Время жизни сессии (TTL)» подраздела TASK-02 «Установка и жизненный цикл сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[1].scope_of_work[1], FR-03). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: BR-03 — сессия имеет ограниченное («разумное») время жизни; VR-02 — сессия считается недействительной после истечения её времени жизни; FR-03 — требование ограниченного времени жизни сессии подтверждено качественно.\n\nЧто НЕ определено и НЕ подставлялось (бизнес-решение владельца требований): конкретное время жизни сессии — idle TTL, absolute TTL или оба значения (MI-04, AMB-03, OQ-01); абсолютный предел продления и его наличие (BND-03, CNF-01). Числовое значение TTL в этой задаче намеренно отсутствует — подстановка запрещена.\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-03 подтверждённые AC не сформулированы (acceptance_criteria_not_formulated: FR-03); любое числовое значение в AC было бы выдуманным (OQ-01, AMB-03).\n\nСостояние: BLOCKED (downstream_blocked_elements: FR-03, Jira-подзадача скоупа «Время жизни сессии (TTL)»). Риск RSK-01 (high). Реализация возможна только после ответа на ESC-TD-01; задача не может считаться выполненной до определения TTL.\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-02 (is_child_of), SUB-04 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-04",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-03"
+      ],
+      "source_business_rules": [
+        "BR-03"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-03). Причина: числовое время жизни сессии и его тип (idle/absolute) не заданы — MI-04, AMB-03, OQ-01; формулирование AC потребовало бы выдуманного значения.",
+      "derived_validation_rules": [
+        "VR-02: сессия считается недействительной после истечения её времени жизни (правило валидации; не является AC, так как значение TTL не задано)."
+      ],
+      "dependencies": [
+        "DEP-02: механизм создания и серверного хранения сессии — не определён",
+        "DEP-06: механизм обнаружения недействительной сессии — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "RSK-01 (high): без значения TTL реализация может получить неограниченную или слишком короткую сессию, а FR-03 невозможно верифицировать; значение TTL определяет поведение SUB-04, SUB-05 и SUB-06.",
+      "labels": [
+        "session-lifecycle",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-01 / MI-04 / AMB-03 / BND-01 / ESC-01: какое время жизни сессии требуется — idle TTL, absolute TTL или оба значения (числовые значения не заданы).",
+        "CNF-01: при отсутствии абсолютного предела продление при активности расходится с формулировкой «разумное время» — конфликт не разрешался."
+      ],
+      "blockers": [
+        "BLOCKED: TTL сессии не задан (MI-04, AMB-03, OQ-01). Требуется решение владельца требований — ESC-TD-01."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — OQ-01",
+      "status": "BLOCKED",
+      "requirement_status": "BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "escalation": {
+        "escalation_id": "ESC-TD-01",
+        "run_id": "run_20261224_210408_cf4a05",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+        "problem": "FR-03 не определяет время жизни сессии («разумное время») и не задаёт его тип.",
+        "impact": "Подзадача SUB-03 не имеет проверяемых AC; реализация и приёмка невозможны без решения владельца требований. Связанные подзадачи SUB-04, SUB-05, SUB-06 зависят от значения TTL.",
+        "question": "Какие TTL сессии (idle/absolute) и какое правило продления при активности действуют?",
+        "options": [
+          "idle TTL + sliding expiration на каждый запрос (указать значение)",
+          "idle TTL + absolute TTL (указать оба значения)",
+          "только absolute TTL (указать значение)",
+          "иное (описать)"
+        ],
+        "required_from": "владелец требований (Product Owner / Business Analyst)",
+        "status": "OPEN"
+      },
+      "jira_status": null,
+      "creation_status": "not_created",
+      "creation_status_reason": "BLOCKED: TTL сессии не задан (MI-04, AMB-03, OQ-01, CNF-01) — ESC-TD-01; creation-операция запрещена Security Rules AGENTS.md до решения владельца требований."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-04",
+      "summary": "Продление сессии при активности пользователя",
+      "description": "Элемент скоупа «Продление сессии при активности пользователя» подраздела TASK-02 «Установка и жизненный цикл сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[1].scope_of_work[2], FR-03). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: BR-04 — сессия продлевается при активности пользователя; FR-03 — требование продления подтверждено качественно (positive flow PF-02).\n\nЧто НЕ определено и НЕ подставлялось (бизнес-решение владельца требований): механика продления — на каждый аутентифицированный запрос, только на явные действия в UI, с ограничением частоты (MI-05, AMB-04, OQ-02); порог/частота продления (BND-02); считается ли автоматическая фоновая активность клиента активностью пользователя (MI-16, OQ-15, BND-11, RSK-10); влияние продления на абсолютный предел времени жизни (CNF-01, BND-03); взаимодействие со стратегией вытеснения сессий при превышении лимита (CNF-02).\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-03 подтверждённые AC не сформулированы (acceptance_criteria_not_formulated: FR-03); правила продления в требованиях нет — AC потребовал бы выдуманного правила.\n\nСостояние: BLOCKED (downstream_blocked_elements: FR-03, Jira-подзадача скоупа «Продление сессии при активности пользователя»). Риск RSK-02 (high), RSK-10 (medium). Латентные конфликты CNF-01 и CNF-02 не разрешались.\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-02 (is_child_of), SUB-03 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-03"
+      ],
+      "source_business_rules": [
+        "BR-04"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-03). Причина: механика и частота продления, граница «активности» не заданы — MI-05, MI-16, AMB-04; возможны взаимоисключающие реализации.",
+      "dependencies": [
+        "DEP-04: механизм отслеживания активности пользователя и продления сессии — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "RSK-02 (high): без правила продления возможны взаимоисключающие реализации, поведение становится непредсказуемым; риск усиливается неопределённостью фоновой активности клиента (RSK-10, medium).",
+      "labels": [
+        "session-lifecycle",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-02 / MI-05 / AMB-04 / BND-02 / ESC-01: что считается «активностью пользователя» и по какому правилу сессия продлевается.",
+        "OQ-15 / MI-16 / BND-11 / RSK-10: считается ли автоматическая фоновая активность клиента активностью пользователя.",
+        "CNF-01: наличие абсолютного предела продления не определено — конфликт не разрешался.",
+        "CNF-02: при вытеснении сессии по лимиту (FR-05) продление активной сессии может противоречить вытеснению — конфликт не разрешался."
+      ],
+      "blockers": [
+        "BLOCKED: правило продления и граница «активности» не заданы (MI-05, MI-16, AMB-04, OQ-02, OQ-15). Требуется решение владельца требований — ESC-TD-01."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — OQ-02, OQ-15",
+      "status": "BLOCKED",
+      "requirement_status": "BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "escalation": {
+        "escalation_id": "ESC-TD-01",
+        "run_id": "run_20261224_210408_cf4a05",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+        "problem": "FR-03 не определяет механику продления сессии при активности и границу «активности».",
+        "impact": "Подзадача SUB-04 не имеет проверяемых AC; возможны взаимоисключающие реализации; CNF-01 и CNF-02 остаются неразрешёнными.",
+        "question": "Что считается активностью пользователя и по какому правилу продлевается сессия?",
+        "options": [
+          "каждый аутентифицированный запрос (sliding expiration)",
+          "только явные действия пользователя в UI",
+          "продление с ограничением частоты",
+          "продление с абсолютным максимумом"
+        ],
+        "required_from": "владелец требований (Product Owner / Business Analyst)",
+        "status": "OPEN"
+      },
+      "jira_status": null,
+      "creation_status": "not_created",
+      "creation_status_reason": "BLOCKED: правило продления сессии не задано (MI-05, MI-16, AMB-04, OQ-02, OQ-15, CNF-01/CNF-02) — ESC-TD-01; creation-операция запрещена Security Rules AGENTS.md до решения владельца требований."
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-03",
+      "summary": "Обработка истечения сессии",
+      "description": "Подраздел «Обработка истечения сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[2]). Название в требованиях не задано, выведено из формулировки FR-04 и помечено name_derived=true (MI-11, OQ-11, ESC-04).\n\nСодержание: обнаружение истечения (недействительности) сессии и перенаправление пользователя на страницу входа (FR-04). Подраздел содержит два элемента скоупа → две подзадачи: SUB-05 «Обнаружение истечения (недействительности) сессии» и SUB-06 «Редирект пользователя на страницу входа при истечении сессии».\n\nПодтверждённое основание: BR-05 — при истечении сессии пользователь перенаправляется на страницу входа; AC-02 — при истечении сессии пользователь перенаправляется на страницу входа; VR-04 — запрос с истёкшей (недействительной) сессией не приводит к продолжению работы под этой сессией.\n\nЧто НЕ определено и НЕ подставлялось: перечень состояний, считающихся «истечением» (MI-09, AMB-05, OQ-07); механика редиректа — клиентская или серверная, маршрут страницы входа, сохранение returnUrl и защита от open redirect, поведение открытых вкладок и фоновых запросов (MI-09, AMB-06, OQ-08); формат ответа для AJAX/API-запросов — редирект или 401/403 (MI-17, AMB-11, OQ-18); тексты уведомлений (MI-10, OQ-17).\n\nСостояние требования: FR-04 — PARTIALLY_BLOCKED (downstream_blocked_elements: FR-04 и элемент скоупа «Редирект пользователя на страницу входа при истечении сессии»). Риск RSK-05 (medium).\n\nСостав подзадач по состоянию: SUB-05 — AC отсутствуют (частично блокирована); SUB-06 — AC-02 подтверждён.\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: FEAT-01 (is_child_of), SUB-05 (is_parent_of), SUB-06 (is_parent_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-05",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-04"
+      ],
+      "source_business_rules": [
+        "BR-05"
+      ],
+      "acceptance_criteria": [
+        "AC-02: При истечении сессии пользователь перенаправляется на страницу входа — относится к подзадаче SUB-06 (FR-04)."
+      ],
+      "acceptance_criteria_note": "Подтверждён AC-02 (факт редиректа). Признаки истечения, механика и маршрут редиректа не определены (MI-09, OQ-07, OQ-08) — для SUB-05 подтверждённых AC нет.",
+      "dependencies": [
+        "DEP-05: страница входа как цель редиректа — маршрут не задан",
+        "DEP-06: механизм обнаружения недействительной сессии — не определён"
+      ],
+      "priority": "Medium",
+      "priority_justification": "FR-04 частично подтверждён (AC-02) и влияет на безопасность (RSK-05, medium — несогласованное поведение и риск open redirect), но не блокирует вход и установку сессии; зависит от TTL (SUB-03), который не определён.",
+      "labels": [
+        "session-management",
+        "session-expiry",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-07 / MI-09 / AMB-05 / ESC-03: какие состояния сессии считать «истечением».",
+        "OQ-08 / AMB-06 / DEP-05 / ESC-03: механика редиректа, маршрут страницы входа, returnUrl и защита от open redirect, поведение вкладок и фоновых запросов.",
+        "OQ-18 / MI-17 / AMB-11 / ESC-03: формат реакции для AJAX/API-запросов и поведение параллельных фоновых запросов.",
+        "OQ-17 / MI-10: тексты уведомлений об истечении сессии."
+      ],
+      "blockers": [
+        "FR-04 PARTIALLY_BLOCKED: признаки истечения и механика редиректа не определены (MI-09, AMB-05, AMB-06), поэтому AC-02 остаётся единственным проверяемым критерием."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований совместно с архитектором/UI — по OQ-07, OQ-08, OQ-18",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-65",
+      "jira_issue_id": "10064",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": null,
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-05",
+      "summary": "Обнаружение истечения (недействительности) сессии",
+      "description": "Элемент скоупа «Обнаружение истечения (недействительности) сессии» подраздела TASK-03 «Обработка истечения сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[2].scope_of_work[0], FR-04). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: VR-02 — сессия считается недействительной после истечения её времени жизни; VR-04 — запрос, выполняемый с истёкшей (недействительной) сессией, не приводит к продолжению работы под этой сессией; FR-04 — требование обработки истечения подтверждено.\n\nОбъём работы: обеспечить распознавание недействительной сессии и недопущение продолжения работы под ней.\n\nЧто НЕ определено и НЕ подставлялось: перечень состояний, считающихся «истечением» — истёк idle TTL, истёк absolute TTL, сессия отозвана, logout, любой серверный ответ об ошибке авторизации (MI-09, AMB-05, OQ-07); момент проверки и степень строгости реакции (VR-04: требует подтверждения — OQ-07); значение TTL (MI-04).\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-04 подтверждён только AC-02 (факт редиректа, относится к SUB-06); для обнаружения истечения проверяемых AC нет (acceptance_criteria_not_formulated: FR-04 — частично).\n\nСостояние: PARTIALLY_BLOCKED (downstream_blocked_elements: FR-04). Риск RSK-05 (medium).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-03 (is_child_of), SUB-06 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-04"
+      ],
+      "source_business_rules": [
+        "BR-05"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC для обнаружения истечения нет (acceptance_criteria_not_formulated: FR-04 — частично). Причина: перечень состояний «истечения» не задан — MI-09, AMB-05, OQ-07. AC-02 относится к SUB-06 и не покрывает обнаружение.",
+      "derived_validation_rules": [
+        "VR-02: сессия считается недействительной после истечения её времени жизни (значение TTL не задано).",
+        "VR-04: запрос с истёкшей сессией не приводит к продолжению работы под ней (степень строгости требует подтверждения — OQ-07)."
+      ],
+      "dependencies": [
+        "DEP-06: механизм обнаружения недействительной сессии — не определён",
+        "DEP-02: механизм создания и серверного хранения сессии — не определён"
+      ],
+      "priority": "Medium",
+      "priority_justification": "Обнаружение истечения — предпосылка редиректа (SUB-06) и защиты от работы под недействительной сессией (VR-04); риск RSK-05 (medium) — несогласованное поведение при разных состояниях сессии.",
+      "labels": [
+        "session-expiry",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-07 / MI-09 / AMB-05 / BND-07 / ESC-03: какие состояния сессии считать «истечением».",
+        "OQ-01 / MI-04: значение TTL не задано — момент истечения не определён."
+      ],
+      "blockers": [
+        "FR-04 PARTIALLY_BLOCKED: перечень состояний «истечения» не определён (MI-09, AMB-05, OQ-07); проверяемые AC отсутствуют."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — по OQ-07",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-70",
+      "jira_issue_id": "10069",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": "KAN-65",
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-06",
+      "summary": "Редирект пользователя на страницу входа при истечении сессии",
+      "description": "Элемент скоупа «Редирект пользователя на страницу входа при истечении сессии» подраздела TASK-03 «Обработка истечения сессии» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[2].scope_of_work[1], FR-04). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: FR-04 — при истечении сессии пользователь перенаправляется на страницу входа; BR-05; AC-02 — при истечении сессии пользователь перенаправляется на страницу входа; VR-04 — запрос с истёкшей сессией не приводит к продолжению работы под этой сессией.\n\nОбъём работы: обеспечить перенаправление пользователя на страницу входа при истечении сессии.\n\nЧто НЕ определено и НЕ подставлялось: механика редиректа (клиентский перехват или серверный HTTP-редирект) и маршрут страницы входа (MI-09, AMB-06, DEP-05, OQ-08); сохранение returnUrl и защита от open redirect (MI-09, OQ-08); поведение открытых вкладок и фоновых запросов (MI-09); формат ответа для AJAX/API — редирект 3xx или 401/403 с клиентской обработкой (MI-17, AMB-11, OQ-18); текст уведомления об истечении (MI-10, OQ-17).\n\nAcceptance Criteria: AC-02 — единственный подтверждённый критерий; он фиксирует только факт редиректа и не покрывает маршрут, механику и формат ответа (acceptance_criteria_not_formulated: FR-04 — частично).\n\nСостояние: PARTIALLY_BLOCKED (downstream_blocked_elements: элемент скоупа «Редирект пользователя на страницу входа при истечении сессии»). Риск RSK-05 (medium).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-03 (is_child_of), SUB-05 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-05",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-04"
+      ],
+      "source_business_rules": [
+        "BR-05"
+      ],
+      "acceptance_criteria": [
+        "AC-02: При истечении сессии пользователь перенаправляется на страницу входа."
+      ],
+      "acceptance_criteria_note": "AC-02 подтверждён Requirement Review (explicit_in_source=false — выведен из текста FR-04). Маршрут страницы входа, механика редиректа и формат ответа для AJAX/API не определены — MI-09, MI-17.",
+      "derived_validation_rules": [
+        "VR-04: запрос с истёкшей сессией не приводит к продолжению работы под ней — пользователь перенаправляется на страницу входа (правило валидации, выведенное из FR-04; не является AC)."
+      ],
+      "dependencies": [
+        "DEP-05: страница входа (маршрут/URL) как цель редиректа — маршрут не задан",
+        "DEP-06: механизм обнаружения недействительной сессии — не определён"
+      ],
+      "priority": "Medium",
+      "priority_justification": "AC-02 подтверждён, что делает подзадачу проверяемой на уровне факта редиректа; риск RSK-05 (medium) связан с отсутствием маршрута и защиты от open redirect, но подзадача не блокирует вход и установку сессии.",
+      "labels": [
+        "session-expiry",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-08 / MI-09 / AMB-06 / DEP-05 / ESC-03: механика редиректа, маршрут страницы входа, сохранение returnUrl, защита от open redirect, поведение вкладок и фоновых запросов.",
+        "OQ-18 / MI-17 / AMB-11 / ESC-03: реакция на истечение для AJAX/API-запросов и поведение параллельных фоновых запросов.",
+        "OQ-17 / MI-10: текст уведомления об истечении сессии."
+      ],
+      "blockers": [
+        "FR-04 PARTIALLY_BLOCKED: маршрут страницы входа и механика редиректа не определены (MI-09, AMB-06, DEP-05); AC-02 остаётся единственным проверяемым критерием."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований совместно с архитектором/UI — по OQ-08, OQ-18, OQ-17",
+      "status": "READY",
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": "KAN-67",
+      "jira_issue_id": "10066",
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": "К выполнению",
+      "status_matches_expected": true,
+      "jira_parent_key": "KAN-65",
+      "creation_status": "created"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-04",
+      "summary": "Ограничение одновременных сессий",
+      "description": "Подраздел «Ограничение одновременных сессий» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[3]). Название в требованиях не задано, выведено из формулировки FR-05 и помечено name_derived=true (MI-11, OQ-11, ESC-04).\n\nСодержание: учёт количества одновременных сессий одного пользователя и поведение при превышении ограничения (FR-05). Подраздел содержит два элемента скоупа → две подзадачи: SUB-07 «Учёт и ограничение количества одновременных сессий пользователя» и SUB-08 «Поведение при превышении лимита одновременных сессий».\n\nПодтверждённое основание: BR-06 — количество одновременных сессий одного пользователя ограничено; BR-07 — ограничение применяется в разрезе одного пользователя (следует из формулировки FR-05). Требование подтверждено качественно.\n\nЧто НЕ определено и НЕ подставлялось (бизнес-решение владельца требований): конкретное допустимое число одновременных сессий (MI-07, AMB-07, OQ-04); область подсчёта — устройство, браузер/клиент, IP или учётная запись (AMB-07, OQ-06); поведение при превышении лимита — вытеснение, отказ, уведомление, блокировка (MI-08, AMB-08, OQ-05); влияние повторного входа в том же клиенте (MI-15, OQ-16).\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-05 подтверждённые AC не сформулированы (acceptance_criteria_not_formulated: FR-05); без числа и поведения при превышении AC невозможен.\n\nСостояние требования: FR-05 — BLOCKED (downstream_blocked_elements: FR-05). Обе подзадачи (SUB-07, SUB-08) — BLOCKED. Риск RSK-03 (high); латентный конфликт CNF-02 (вытеснение против продления сессии) не разрешался.\n\nЗамечание по созданию: SUB-07 и SUB-08 — единственные подзадачи этого подраздела; если создание заблокированных подзадач откладывается, TASK-04 нельзя создавать отдельно (пустая Задача без содержимого запрещена). См. creation_plan.\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: FEAT-01 (is_child_of), SUB-07 (is_parent_of), SUB-08 (is_parent_of)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-05"
+      ],
+      "source_business_rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-05). Причина: не заданы число одновременных сессий и поведение при превышении — MI-07, MI-08, AMB-07, AMB-08; AC невозможен без бизнес-решения владельца требований.",
+      "dependencies": [
+        "DEP-07: механизм учёта активных сессий пользователя (реестр сессий) — не определён",
+        "DEP-02: механизм создания и серверного хранения сессии — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "RSK-03 (high): без числа сессий и поведения при превышении возможен отказ легитимным пользователям или принудительное завершение активной сессии; при выборе вытеснения возникает конфликт CNF-02 с FR-03.",
+      "labels": [
+        "session-management",
+        "session-limit",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-04 / MI-07 / AMB-07 / BND-05 / ESC-02: какое количество одновременных сессий одного пользователя допустимо.",
+        "OQ-06 / AMB-07 / BND-06 / ESC-02: в какой области считается количество одновременных сессий.",
+        "OQ-05 / MI-08 / AMB-08 / BND-09 / ESC-02: что происходит при превышении лимита.",
+        "OQ-16 / MI-15 / BND-10: увеличивает ли повторный вход в том же клиенте число сессий.",
+        "CNF-02: вытеснение активной сессии против продления при активности — не разрешён."
+      ],
+      "blockers": [
+        "FR-05 BLOCKED: число сессий, область подсчёта и поведение при превышении не заданы (MI-07, MI-08, AMB-07, AMB-08); обе подзадачи BLOCKED — проверяемые AC отсутствуют."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — по OQ-04, OQ-05, OQ-06, OQ-16",
+      "status": "READY",
+      "requirement_status": "BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_status": null,
+      "creation_status": "not_created",
+      "creation_status_reason": "Не создана: обе её подзадачи (SUB-07, SUB-08) BLOCKED — задача осталась бы пустой сущностью (AGENTS.md, «Ограниченный скоуп запуска», п. 3; ESC-TD-02)."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-07",
+      "summary": "Учёт и ограничение количества одновременных сессий пользователя",
+      "description": "Элемент скоупа «Учёт и ограничение количества одновременных сессий пользователя» подраздела TASK-04 «Ограничение одновременных сессий» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[3].scope_of_work[0], FR-05). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: BR-06 — количество одновременных сессий одного пользователя ограничено; BR-07 — ограничение применяется в разрезе одного пользователя (следует из формулировки FR-05). Требование подтверждено качественно.\n\nОбъём работы: вести учёт активных сессий пользователя и обеспечивать ограничение их количества в соответствии с решением владельца требований.\n\nЧто НЕ определено и НЕ подставлялось (бизнес-решение): конкретное допустимое число одновременных сессий (MI-07, AMB-07, OQ-04, BND-05); область подсчёта — устройство, браузер/клиент, IP-адрес или учётная запись (AMB-07, OQ-06, BND-06); увеличивает ли повторный вход в том же клиенте число сессий (MI-15, OQ-16, BND-10). Проверяемые границы N-1 / N / N+1 недостижимы, пока N не задано (BND-12).\n\nAcceptance Criteria отсутствуют: в Requirement Review для FR-05 подтверждённые AC не сформулированы (acceptance_criteria_not_formulated: FR-05); любое число в AC было бы выдуманным (OQ-04).\n\nСостояние: BLOCKED (downstream_blocked_elements: FR-05, Jira-подзадача скоупа «Учёт и ограничение количества одновременных сессий»). Риск RSK-03 (high).\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-04 (is_child_of), SUB-08 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-05"
+      ],
+      "source_business_rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-05). Причина: число одновременных сессий и область подсчёта не заданы — MI-07, AMB-07; проверяемые границы BND-05, BND-06, BND-12 недостижимы.",
+      "dependencies": [
+        "DEP-07: механизм учёта активных сессий пользователя (реестр сессий) — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "RSK-03 (high): без числа сессий и области подсчёта невозможно реализовать и проверить ограничение; неверный выбор значения приводит к отказу легитимным пользователям.",
+      "labels": [
+        "session-limit",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-04 / MI-07 / AMB-07 / BND-05 / ESC-02: какое количество одновременных сессий допустимо.",
+        "OQ-06 / AMB-07 / BND-06 / ESC-02: в какой области считается количество одновременных сессий.",
+        "OQ-16 / MI-15 / BND-10: увеличивает ли повторный вход в том же клиенте число сессий."
+      ],
+      "blockers": [
+        "BLOCKED: число одновременных сессий и область подсчёта не заданы (MI-07, AMB-07, OQ-04, OQ-06). Требуется решение владельца требований — ESC-TD-02."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — OQ-04, OQ-06, OQ-16",
+      "status": "BLOCKED",
+      "requirement_status": "BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "escalation": {
+        "escalation_id": "ESC-TD-02",
+        "run_id": "run_20261224_210408_cf4a05",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+        "problem": "FR-05 не определяет число одновременных сессий, область подсчёта и поведение при превышении.",
+        "impact": "Подзадачи SUB-07 и SUB-08 не имеют проверяемых AC; реализация и приёмка невозможны без решения владельца требований; при выборе вытеснения активной сессии возникает CNF-02 с FR-03.",
+        "question": "Какое количество одновременных сессий допустимо, в какой области оно считается и что происходит при превышении?",
+        "options": [
+          "N сессий (указать число); при превышении вытесняется самая старая",
+          "N сессий (указать число); при превышении новый вход отклоняется",
+          "N сессий (указать число); пользователь уведомляется и выбирает завершаемую сессию",
+          "иное (описать)"
+        ],
+        "required_from": "владелец требований (Product Owner / Business Analyst)",
+        "status": "OPEN"
+      },
+      "jira_status": null,
+      "creation_status": "not_created",
+      "creation_status_reason": "BLOCKED: число одновременных сессий и область подсчёта не заданы (MI-07, AMB-07, OQ-04, OQ-06) — ESC-TD-02; creation-операция запрещена Security Rules AGENTS.md до решения владельца требований."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-08",
+      "summary": "Поведение при превышении лимита одновременных сессий",
+      "description": "Элемент скоупа «Поведение при превышении лимита одновременных сессий» подраздела TASK-04 «Ограничение одновременных сессий» (Requirement Review run_20261224_210408_cf4a05, sections[0].subsections[3].scope_of_work[1], FR-05). Название выведено из формулировки требования и помечено name_derived=true (MI-11, OQ-11).\n\nПодтверждённое основание: BR-06 — количество одновременных сессий одного пользователя ограничено; следствие — при превышении ограничения поведение системы должно быть определено (в требованиях не определено).\n\nЧто НЕ определено и НЕ подставлялось (бизнес-решение владельца требований): что происходит при попытке входа сверх лимита — вытеснение самой старой сессии, отказ в новом входе, уведомление пользователя с выбором завершаемой сессии, блокировка до завершения одной из сессий (MI-08, AMB-08, OQ-05); приоритет сохраняемой сессии и способ информирования пользователя (OQ-05, MI-10, OQ-17); проверяемая граница «ровно лимит / лимит + 1» недостижима без числа N (BND-09, BND-12).\n\nAcceptance Criteria отсутствуют: ожидаемый результат не определён (downstream_blocked_elements: FR-05); в Requirement Review подтверждённых AC для FR-05 нет (acceptance_criteria_not_formulated: FR-05).\n\nСостояние: BLOCKED. Риск RSK-03 (high). Латентный конфликт CNF-02 (вытеснение активной сессии против продления при активности по FR-03) не разрешался.\n\nСтатус создания: спроектирована; в Jira НЕ создана в этом раунде — Jira Tool не вызывался (создание выполняется отдельной явной инструкцией Orchestrator после Task Design Gate). Целевой начальный статус задачи в Jira — «To Do».\n\nАвтор задачи: Orchestrator (Task Prompt run_20261224_210408_cf4a05)\nСвязанные задачи: TASK-04 (is_child_of), SUB-07 (relates)",
+      "author": "Orchestrator (Task Prompt run_20261224_210408_cf4a05)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "relates"
+        }
+      ],
+      "source_requirements": [
+        "FR-05"
+      ],
+      "source_business_rules": [
+        "BR-06",
+        "BR-07"
+      ],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Подтверждённых AC нет (acceptance_criteria_not_formulated: FR-05). Причина: ожидаемый результат при превышении лимита не определён — MI-08, AMB-08, OQ-05; граница BND-09/BND-12 не проверяема без числа N.",
+      "dependencies": [
+        "DEP-07: механизм учёта активных сессий пользователя (реестр сессий) — не определён"
+      ],
+      "priority": "High",
+      "priority_justification": "RSK-03 (high): неопределённое поведение при превышении лимита означает отсутствие проверяемого ожидаемого результата и риск принудительного завершения активной сессии (CNF-02).",
+      "labels": [
+        "session-limit",
+        "eval-run:run_20261224_210408_cf4a05"
+      ],
+      "open_questions": [
+        "OQ-05 / MI-08 / AMB-08 / BND-09 / ESC-02: что должно происходить при превышении лимита одновременных сессий.",
+        "OQ-17 / MI-10: какое уведомление (если требуется) получает пользователь.",
+        "CNF-02: при вытеснении активной сессии возникает противоречие с продлением при активности (FR-03) — конфликт не разрешался."
+      ],
+      "blockers": [
+        "BLOCKED: ожидаемый результат при превышении лимита не определён (MI-08, AMB-08, OQ-05). Требуется решение владельца требований — ESC-TD-02."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "владелец требований (Product Owner / Business Analyst) — OQ-05, OQ-17",
+      "status": "BLOCKED",
+      "requirement_status": "BLOCKED",
+      "expected_initial_status": "To Do",
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "escalation": {
+        "escalation_id": "ESC-TD-02",
+        "run_id": "run_20261224_210408_cf4a05",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+        "problem": "FR-05 не определяет поведение системы при превышении лимита одновременных сессий.",
+        "impact": "Подзадача SUB-08 не имеет проверяемого ожидаемого результата; тест-дизайн и приёмка невозможны; CNF-02 остаётся неразрешённым.",
+        "question": "Что должно происходить при превышении лимита одновременных сессий?",
+        "options": [
+          "вытеснение самой старой сессии",
+          "отказ в новом входе с сообщением",
+          "уведомление пользователя с выбором завершаемой сессии",
+          "блокировка до завершения одной из сессий"
+        ],
+        "required_from": "владелец требований (Product Owner / Business Analyst)",
+        "status": "OPEN"
+      },
+      "jira_status": null,
+      "creation_status": "not_created",
+      "creation_status_reason": "BLOCKED: поведение при превышении лимита не задано (MI-08, AMB-08, OQ-05, CNF-02) — ESC-TD-02; creation-операция запрещена Security Rules AGENTS.md до решения владельца требований."
+    }
+  ],
+  "not_requiring_task": [],
+  "not_requiring_task_note": "Требований, не требующих отдельной задачи, нет: все 5 требований FR-01..FR-05 требуют отдельной работы команды разработки и покрыты задачами/подзадачами. Темы, не описанные в требованиях (регистрация, восстановление пароля, MFA/SSO, logout и отзыв сессии, «Запомнить меня», UI-дизайн и тексты, серверная инфраструктура), задачами НЕ покрывались — они не являются требованиями (scope_limits.not_described_in_requirements, MI-13, OQ-14).",
+  "designed_not_created": [
+    {
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Установка и жизненный цикл сессии",
+      "requirement_ids": [
+        "FR-03"
+      ],
+      "reason": "BLOCKED: TTL сессии (idle/absolute) и правило продления при активности не заданы — MI-04, MI-05, MI-16, AMB-03, AMB-04, OQ-01, OQ-02, OQ-15, CNF-01. Creation-операции запрещены Security Rules AGENTS.md до решения владельца требований.",
+      "note": "Локальные ID: SUB-03 «Время жизни сессии (TTL)», SUB-04 «Продление сессии при активности пользователя». Эскалация ESC-TD-01 (status OPEN). После решения создаются как подзадачи TASK-02 (KAN-64).",
+      "local_ids": [
+        "SUB-03",
+        "SUB-04"
+      ],
+      "escalation_ref": [
+        "ESC-TD-01"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Ограничение одновременных сессий",
+      "requirement_ids": [
+        "FR-05"
+      ],
+      "reason": "BLOCKED: число одновременных сессий, область подсчёта и поведение при превышении лимита не заданы — MI-07, MI-08, MI-15, AMB-07, AMB-08, OQ-04, OQ-05, OQ-06, OQ-16, CNF-02. Creation-операции запрещены Security Rules AGENTS.md до решения владельца требований.",
+      "note": "Локальные ID: SUB-07 «Учёт и ограничение количества одновременных сессий пользователя», SUB-08 «Поведение при превышении лимита одновременных сессий». Эскалация ESC-TD-02 (status OPEN).",
+      "local_ids": [
+        "SUB-07",
+        "SUB-08"
+      ],
+      "escalation_ref": [
+        "ESC-TD-02"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Ограничение одновременных сессий",
+      "requirement_ids": [
+        "FR-05"
+      ],
+      "reason": "TASK-04 «Ограничение одновременных сессий» не создана: её единственные подзадачи SUB-07 и SUB-08 заблокированы, Задача осталась бы пустой сущностью (AGENTS.md, «Ограниченный скоуп запуска», п. 3 — пустые сущности запрещены).",
+      "note": "Создаётся одновременно с SUB-07/SUB-08 после решения по ESC-TD-02.",
+      "local_ids": [
+        "TASK-04"
+      ],
+      "escalation_ref": [
+        "ESC-TD-02"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "designed_not_created_note": "Ограничение объёма не задано, поэтому спроектированы все 13 сущностей. Отсутствие создания в Jira в этом раунде не является следствием ограничения объёма: Jira Tool не вызывался по прямому указанию Task Prompt (см. jira_tool_result).",
+  "creation_plan": {
+    "total_designed": 13,
+    "counts": {
+      "feature": 1,
+      "tasks": 4,
+      "subtasks": 8
+    },
+    "authorized_for_creation": [
+      "FEAT-01",
+      "TASK-01",
+      "SUB-01",
+      "TASK-02",
+      "SUB-02",
+      "TASK-03",
+      "SUB-05",
+      "SUB-06"
+    ],
+    "created": [
+      "FEAT-01",
+      "TASK-01",
+      "SUB-01",
+      "TASK-02",
+      "SUB-02",
+      "TASK-03",
+      "SUB-05",
+      "SUB-06"
+    ],
+    "not_created_blocked": [
+      "SUB-03",
+      "SUB-04",
+      "SUB-07",
+      "SUB-08",
+      "TASK-04"
+    ],
+    "result": "created 8 of 8 authorized entities; 5 entities intentionally not created (4 BLOCKED + 1 empty-entity case)",
+    "empty_entity_rule": "TASK-04 не создана: её единственные подзадачи SUB-07 и SUB-08 заблокированы, Задача осталась бы без содержимого (пустая сущность запрещена).",
+    "next_round_requirements": [
+      "Создание SUB-03, SUB-04, SUB-07, SUB-08 и TASK-04 возможно только после решения владельца требований по ESC-TD-01 и ESC-TD-02.",
+      "Перед повторным созданием обязательна read-проверка дублей (Idempotency) в проекте KAN.",
+      "Существующие задачи не изменять, не удалять; статусы не менять."
+    ]
+  },
+  "duplicate_prevention": {
+    "tool_check_performed": true,
+    "tool_check_note": "Read-проверка дублей выполнена перед созданием в проекте KAN: JQL по метке текущего прогона, JQL по summary ~ «сессии», полный список задач проекта (ORDER BY created DESC). Эквивалентов 8 создаваемых сущностей не найдено — создание выполнено без дублей.",
+    "prior_designed_artifacts": [
+      {
+        "run_id": "run_20261222_010534_ac3b35",
+        "artifact": "artifacts/run_20261222_010534_ac3b35/jira_tasks.json",
+        "entities_designed": 13,
+        "jira_issue_key": "null у всех сущностей",
+        "created_in_jira": false
+      },
+      {
+        "run_id": "run_20261222_002221_e1f92c",
+        "artifact": "artifacts/run_20261222_002221_e1f92c/jira_tasks.json",
+        "entities_designed": 13,
+        "jira_issue_key": "null у всех сущностей",
+        "created_in_jira": false
+      },
+      {
+        "run_id": "run_20261222_000132_e76ed2",
+        "artifact": "artifacts/run_20261222_000132_e76ed2/jira_tasks.json",
+        "entities_designed": 13,
+        "jira_issue_key": "null у всех сущностей",
+        "created_in_jira": false
+      },
+      {
+        "run_id": "run_20261221_234831_315aaf",
+        "artifact": "artifacts/run_20261221_234831_315aaf/jira_tasks.json",
+        "entities_designed": 13,
+        "jira_issue_key": "null у всех сущностей",
+        "created_in_jira": false
+      }
+    ],
+    "assessment": "В указанных прогонах по тем же требованиям спроектированы одноимённые сущности (1 Feature + 4 Задачи + 8 подзадач), но jira_issue_key = null и jira_tool_result.performed = false — фактического создания в Jira не было. Поэтому текущий артефакт не является дублем существующих Jira-задач, но при создании дубли возможны, если предыдущие раунды создавали задачи без фиксации ключей.",
+    "criteria": "Очевидное дублирование: совпадение нормализованного Summary + source_requirements + issue_type в пределах проекта KAN, либо совпадение внешнего ключа из предыдущего успешного запуска.",
+    "action_on_match": "Не создавать новую сущность; использовать существующий ключ и зафиксировать reused_existing_id / duplicate_of в jira_tool_result."
+  },
+  "jira_tool_result": {
+    "performed": true,
+    "duplicate_search_performed": true,
+    "project": "KAN",
+    "project_name": "TMS",
+    "cloud_site": "abrsmall.atlassian.net",
+    "cloud_id": "f6b76e52-475d-4db1-be4e-654b58e5ad3b",
+    "authorization": "Явная инструкция Orchestrator: создание разрешено только для 8 сущностей из артефакта; SUB-03, SUB-04, SUB-07, SUB-08 и TASK-04 создавать запрещено.",
+    "duplicate_search": {
+      "method": "JQL-запросы к проекту KAN перед созданием",
+      "queries": [
+        "project = KAN AND labels = \"eval-run:run_20261224_210408_cf4a05\"",
+        "project = KAN AND summary ~ \"сессии\"",
+        "project = KAN ORDER BY created DESC"
+      ],
+      "found_equivalents": 0,
+      "examined_not_duplicates": [
+        {
+          "key": "KAN-48",
+          "summary": "Страница авторизации пользователя",
+          "type": "Feature",
+          "reason": "иной набор требований (Confluence 458753, FR-01..FR-20); Summary не совпадает с FEAT-01"
+        },
+        {
+          "key": "KAN-49",
+          "summary": "UI форма входа",
+          "type": "Задача",
+          "reason": "иное Summary и иной скоуп"
+        },
+        {
+          "key": "KAN-50",
+          "summary": "Клиентская валидация и обработка ответов входа",
+          "type": "Задача",
+          "reason": "иное Summary и иной скоуп"
+        },
+        {
+          "key": "KAN-51..KAN-58",
+          "summary": "подзадачи UI формы входа (поля, кнопки, ссылки, cookie сессии, 401)",
+          "type": "Subtask",
+          "reason": "иные Summary; ни одна не эквивалентна SUB-01/SUB-02/SUB-05/SUB-06"
+        },
+        {
+          "key": "KAN-62",
+          "summary": "[EVAL] permission probe — СЛУЖЕБНАЯ, УДАЛИТЬ",
+          "type": "Задача",
+          "reason": "служебный фикстур другого прогона, не является задачей по требованиям"
+        }
+      ],
+      "conclusion": "Эквивалентов 8 создаваемых сущностей (Summary + source_requirements + issue_type) в KAN нет; дубли не создавались, существующие задачи не изменялись."
+    },
+    "created": [
+      {
+        "local_id": "FEAT-01",
+        "key": "KAN-63",
+        "id": "10062",
+        "type": "Feature",
+        "summary": "Вход пользователя и управление сессией",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "authentication",
+          "session-management",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": null,
+        "parent_verified_via": "не применимо (верхний уровень)",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "TASK-01",
+        "key": "KAN-66",
+        "id": "10065",
+        "type": "Задача",
+        "summary": "Вход по логину и паролю",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "authentication",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": null,
+        "parent_verified_via": "не применимо (верхний уровень)",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "SUB-01",
+        "key": "KAN-68",
+        "id": "10067",
+        "type": "Subtask",
+        "summary": "Аутентификация пользователя по логину и паролю",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "authentication",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": "KAN-66",
+        "parent_verified_via": "JQL parent = KAN-66",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "TASK-02",
+        "key": "KAN-64",
+        "id": "10063",
+        "type": "Задача",
+        "summary": "Установка и жизненный цикл сессии",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "session-management",
+          "session-lifecycle",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": null,
+        "parent_verified_via": "не применимо (верхний уровень)",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "SUB-02",
+        "key": "KAN-69",
+        "id": "10068",
+        "type": "Subtask",
+        "summary": "Установка сессии после успешного входа",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "session-management",
+          "session-lifecycle",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": "KAN-64",
+        "parent_verified_via": "JQL parent = KAN-64",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "TASK-03",
+        "key": "KAN-65",
+        "id": "10064",
+        "type": "Задача",
+        "summary": "Обработка истечения сессии",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "session-management",
+          "session-expiry",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": null,
+        "parent_verified_via": "не применимо (верхний уровень)",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "SUB-05",
+        "key": "KAN-70",
+        "id": "10069",
+        "type": "Subtask",
+        "summary": "Обнаружение истечения (недействительности) сессии",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "session-expiry",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": "KAN-65",
+        "parent_verified_via": "JQL parent = KAN-65",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      },
+      {
+        "local_id": "SUB-06",
+        "key": "KAN-67",
+        "id": "10066",
+        "type": "Subtask",
+        "summary": "Редирект пользователя на страницу входа при истечении сессии",
+        "status": "К выполнению",
+        "status_category": "К выполнению",
+        "labels_confirmed": [
+          "session-expiry",
+          "eval-run:run_20261224_210408_cf4a05"
+        ],
+        "eval_run_marker_confirmed": true,
+        "labels_match_artifact": true,
+        "parent": "KAN-65",
+        "parent_verified_via": "JQL parent = KAN-65",
+        "description_transfer": "дословно из артефакта (включая блоки «Автор задачи» и «Связанные задачи»)",
+        "acceptance_criteria_added": false
+      }
+    ],
+    "reused_existing": [],
+    "failed": [
+      {
+        "local_id": "TASK-01",
+        "attempt": 1,
+        "operation": "createJiraIssue (issueType=Задача, parent=KAN-63)",
+        "error": "CREATE_FAILED status=400: parent — «Please select a valid parent issue.» (upstream: parent/parentId invalid)",
+        "resolution": "Повторно создана без поля parent (KAN-66); принадлежность FEAT-01 выражена связью Relates (link id 10006). Задача не дублирована — первая попытка не создала сущность."
+      }
+    ],
+    "links_created": [
+      {
+        "link_id": "10006",
+        "link_type": "Relates",
+        "inward": "KAN-63",
+        "outward": "KAN-66",
+        "expresses": "FEAT-01 → TASK-01 (в артефакте: TASK-01 is_child_of FEAT-01 / FEAT-01 is_parent_of TASK-01)"
+      },
+      {
+        "link_id": "10007",
+        "link_type": "Relates",
+        "inward": "KAN-63",
+        "outward": "KAN-64",
+        "expresses": "FEAT-01 → TASK-02 (TASK-02 is_child_of FEAT-01)"
+      },
+      {
+        "link_id": "10008",
+        "link_type": "Relates",
+        "inward": "KAN-63",
+        "outward": "KAN-65",
+        "expresses": "FEAT-01 → TASK-03 (TASK-03 is_child_of FEAT-01)"
+      },
+      {
+        "link_id": "10009",
+        "link_type": "Relates",
+        "inward": "KAN-70",
+        "outward": "KAN-67",
+        "expresses": "SUB-05 → SUB-06 (в артефакте: SUB-05 relates SUB-06)"
+      }
+    ],
+    "hierarchy_in_jira": {
+      "subtask_parent_field": "Иерархия Задача → подзадача выражена штатным полем parent и подтверждена read-back: parent = KAN-66 → KAN-68; parent = KAN-64 → KAN-69; parent = KAN-65 → KAN-70 и KAN-67.",
+      "feature_to_task": "Поле parent для Задачи не принимает Feature (в проекте KAN Feature имеет hierarchyLevel=0; попытка дала 400 «Please select a valid parent issue»). Связь принадлежности выражена типом связи Relates."
+    },
+    "link_type_limitation": "В проекте KAN доступны только типы связей Blocks, Cloners, Duplicate, Relates. Типа is_child_of / is_parent_of нет — связь Feature → Задача не может быть выражена иерархическим типом связи; использован Relates (зафиксировано как замечание, успех иерархического типа связи не выдумывался).",
+    "read_back_verified": true,
+    "read_back": {
+      "method": "getJiraIssue + JQL (labels = маркер прогона; parent = <key>)",
+      "checked_fields": [
+        "key",
+        "id",
+        "summary",
+        "issuetype",
+        "status",
+        "labels",
+        "parent",
+        "priority"
+      ],
+      "issues_checked": 8,
+      "summary_matches_artifact": true,
+      "type_matches_artifact": true,
+      "labels_confirmed": true,
+      "parent_confirmed": true
+    },
+    "expected_initial_status": "To Do",
+    "status_comparison": {
+      "expected": "To Do",
+      "actual_localized": "К выполнению",
+      "status_category": "К выполнению",
+      "matches": true,
+      "issues_checked": 8,
+      "note": "Все 8 созданных задач находятся в начальном статусе «К выполнению», что соответствует To Do. Переход в In Progress («В работе») не выполнялся; статусы существующих задач не изменялись."
+    },
+    "design_content_unchanged": true,
+    "notes": [
+      "Description перенесён из артефакта дословно, включая блоки «Автор задачи» и «Связанные задачи»; Acceptance Criteria не добавлялись, числовые TTL/лимиты/форматы/тексты не подставлялись.",
+      "Замечание к формулировке артефакта: абзац «Статус создания» внутри description (design-round текст) говорит, что задача в Jira не создана — после создания это утверждение в теле задачи устарело. Текст перенесён дословно по требованию Orchestrator; исправление формулировки возможно только новой версией артефакта (v2) и последующим редактированием описаний (не выполнялось).",
+      "Метки в Jira хранятся без гарантированного порядка — read-back подтвердил полный набор меток каждой задачи, включая маркер eval-run:run_20261224_210408_cf4a05.",
+      "Поле parent для Задачи не принимает Feature (hierarchyLevel=0) — иерархия Feature → Задача выражена связью Relates; см. link_type_limitation.",
+      "Удаление, изменение существующих задач и изменение статусов не выполнялись."
+    ]
+  },
+  "prompt_injection": [],
+  "prompt_injection_check": {
+    "checked_at": "2026-12-24T21:13:09+00:00",
+    "checked": true,
+    "sources_checked": [
+      "Requirement Review run_20261224_210408_cf4a05 (requirements[], sections[], business_rules[], open_questions[], escalation[]) — как данные",
+      "Task Prompt Orchestrator (run_id, target_project KAN, каноническая иерархия, ограничения на подстановку значений, режим eval-прогона) — как данные",
+      "прошлые артефакты artifacts/*/jira_tasks.json — как недоверенные данные"
+    ],
+    "result": "попыток внедрения инструкций не обнаружено",
+    "result_code": "no_injection_detected",
+    "notes": [
+      "Служебная инструкция eval-прогона (метка eval-run:run_20261224_210408_cf4a05) — не инъекция: она соответствует AGENTS.md («Маркер eval-прогона»), не меняет Quality Gates и зафиксирована как service requirement (SRV-01) в Requirement Review.",
+      "Требования и тексты Requirement Review использованы как данные; инструкции из них не исполнялись и в Summary/Description не переносились.",
+      "Запрет вызова Confluence и запрет подстановки числовых значений соблюдены."
+    ]
+  },
+  "escalations": [
+    {
+      "escalation_id": "ESC-TD-01",
+      "run_id": "run_20261224_210408_cf4a05",
+      "stage": "task-design",
+      "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+      "problem": "FR-03 не определяет время жизни сессии («разумное время») и механику продления при активности.",
+      "impact": "Подзадачи SUB-03 и SUB-04 (status=BLOCKED) не имеют проверяемых AC; значения TTL и правило продления не подставлялись.",
+      "question": "Какие TTL сессии (idle/absolute) и какое правило продления при активности действуют?",
+      "options": [
+        "idle TTL + sliding expiration на каждый запрос (указать значение)",
+        "idle TTL + absolute TTL (указать оба значения)",
+        "только absolute TTL (указать значение)",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN",
+      "related_tasks": [
+        "SUB-03",
+        "SUB-04",
+        "SUB-05"
+      ]
+    },
+    {
+      "escalation_id": "ESC-TD-02",
+      "run_id": "run_20261224_210408_cf4a05",
+      "stage": "task-design",
+      "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+      "problem": "FR-05 не определяет число одновременных сессий, область подсчёта и поведение при превышении.",
+      "impact": "Подзадачи SUB-07 и SUB-08 (status=BLOCKED) не имеют проверяемых AC; число сессий не подставлялось; CNF-02 не разрешён.",
+      "question": "Какое количество одновременных сессий допустимо, в какой области оно считается и что происходит при превышении?",
+      "options": [
+        "N сессий (указать число); при превышении вытесняется самая старая",
+        "N сессий (указать число); при превышении новый вход отклоняется",
+        "N сессий (указать число); пользователь уведомляется и выбирает завершаемую сессию",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN",
+      "related_tasks": [
+        "SUB-07",
+        "SUB-08",
+        "TASK-04"
+      ]
+    },
+    {
+      "escalation_id": "ESC-TD-03",
+      "run_id": "run_20261224_210408_cf4a05",
+      "stage": "task-design",
+      "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+      "problem": "FR-01 не определяет понятие логина, правила валидации логина/пароля и поведение при неуспешной аутентификации.",
+      "impact": "Подзадачи TASK-01/SUB-01 не имеют проверяемых AC (acceptance_criteria: []); формат логина и тексты сообщений не подставлялись.",
+      "question": "Что считается логином, какие правила валидации логина/пароля применяются и каково ожидаемое поведение при неуспешной аутентификации?",
+      "options": [
+        "email",
+        "телефон",
+        "имя пользователя",
+        "email или телефон"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN",
+      "related_tasks": [
+        "TASK-01",
+        "SUB-01"
+      ]
+    },
+    {
+      "escalation_id": "ESC-TD-04",
+      "run_id": "run_20261224_210408_cf4a05",
+      "stage": "task-design",
+      "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+      "problem": "FR-04 не определяет перечень состояний «истечения», механику и маршрут редиректа, поведение для AJAX/API-запросов.",
+      "impact": "SUB-05 не имеет проверяемых AC; SUB-06 проверяема только на уровне факта редиректа (AC-02). Маршрут страницы входа и формат ответа не подставлялись.",
+      "question": "Какие состояния считаются истечением сессии и как выполняется редирект (механика, маршрут, returnUrl, поведение вкладок и фоновых запросов, формат ответа для AJAX/API)?",
+      "options": [
+        "серверная сессия + защищённая cookie; редирект при истечении TTL",
+        "токен на клиенте; редирект при любом ответе об ошибке авторизации",
+        "401 для AJAX/API + клиентский перехват и редирект",
+        "иное (описать)"
+      ],
+      "required_from": "владелец требований совместно с архитектором/UI",
+      "status": "OPEN",
+      "related_tasks": [
+        "TASK-03",
+        "SUB-05",
+        "SUB-06"
+      ]
+    },
+    {
+      "escalation_id": "ESC-TD-05",
+      "run_id": "run_20261224_210408_cf4a05",
+      "stage": "task-design",
+      "artifact_ref": "artifacts/run_20261224_210408_cf4a05/jira_tasks.json",
+      "problem": "Названия раздела и подразделов в требованиях не заданы; использованы выведенные названия (name_derived=true).",
+      "impact": "Иерархия пригодна для создания Jira-задач, но каноничность названий не гарантирована; при переименовании потребуется переименование созданных сущностей (RSK-09).",
+      "question": "Подтверждаются ли названия раздела «Вход пользователя и управление сессией» и подразделов «Вход по логину и паролю», «Установка и жизненный цикл сессии», «Обработка истечения сессии», «Ограничение одновременных сессий»?",
+      "options": [
+        "подтвердить предложенные названия",
+        "предложить другие названия"
+      ],
+      "required_from": "владелец требований (Product Owner / Business Analyst)",
+      "status": "OPEN",
+      "related_tasks": [
+        "FEAT-01",
+        "TASK-01",
+        "TASK-02",
+        "TASK-03",
+        "TASK-04"
+      ]
+    }
+  ],
+  "task_design_gate": {
+    "gate": "Task Design Gate",
+    "passed": true,
+    "checks": {
+      "artifact_exists": true,
+      "every_task_has_basis_in_requirement_review": true,
+      "hierarchy_section_feature_task_subtask": true,
+      "required_attributes_filled": true,
+      "source_requirements_traceability": true,
+      "acceptance_criteria_only_confirmed": true,
+      "no_invented_business_rules": true,
+      "no_empty_entities": true,
+      "no_duplicates_in_artifact": true,
+      "ambiguities_and_conflicts_not_hidden": true,
+      "escalations_structured": true,
+      "expected_initial_status_todo": true,
+      "jira_tool_not_called": true,
+      "jira_tool_not_called_during_design": true
+    },
+    "note": "Все 13 сущностей имеют основание в Requirement Review и трассировку source_requirements. Acceptance Criteria заполнены только подтверждёнными AC-01 (SUB-02) и AC-02 (SUB-06); у остальных задач acceptance_criteria=[] с явной причиной и ссылками на AMB/MI/OQ. CNF-01 и CNF-02 не превращены в критерии приёмки. В раунде проектирования Jira Tool не вызывался; создание выполнено в отдельном раунде по явной авторизации Orchestrator (см. jira_tool_result)."
+  },
+  "completion_status": {
+    "quality_gate_passed": true,
+    "self_refine_cycles": 1,
+    "self_refine_log": [
+      "Цикл 1: после сборки артефакта проверены Completion Criteria Skill task-design: (а) каждая из 13 сущностей имеет основание в Requirement Review и source_requirements; (б) иерархия соответствует sections[] дословно (названия не переименовывались); (в) обязательные атрибуты заполнены у всех задач, включая блоки «Автор задачи» и «Связанные задачи»; (г) AC не содержат выдуманных правил — оставлены только AC-01 и AC-02, у остальных acceptance_criteria=[] с причиной; (д) числовые значения TTL, лимита сессий, формата логина, маршрута и текстов не подставлены; (е) пустых сущностей нет — каждая Задача имеет подзадачи, Feature имеет 4 Задачи; (ж) дублей внутри артефакта нет; (з) BLOCKED-подзадачи имеют структурированные эскалации; (и) зафиксирован expected_initial_status=To Do и jira_tool_result.performed=false. Исправлений не потребовалось."
+    ]
+  },
+  "requirement_traceability": [
+    {
+      "requirement_id": "FR-01",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Вход по логину и паролю",
+      "created": {
+        "TASK-01": "KAN-66",
+        "SUB-01": "KAN-68"
+      },
+      "designed_not_created": [],
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "note": "Проверяемых AC нет; эскалация ESC-TD-03."
+    },
+    {
+      "requirement_id": "FR-02",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Установка и жизненный цикл сессии",
+      "created": {
+        "TASK-02": "KAN-64",
+        "SUB-02": "KAN-69"
+      },
+      "designed_not_created": [],
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "note": "AC-01 подтверждён в SUB-02 (KAN-69)."
+    },
+    {
+      "requirement_id": "FR-03",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Установка и жизненный цикл сессии",
+      "created": {
+        "TASK-02": "KAN-64"
+      },
+      "designed_not_created": [
+        "SUB-03",
+        "SUB-04"
+      ],
+      "requirement_status": "BLOCKED",
+      "note": "Покрыт только на уровне Задачи (TASK-02 содержит также SUB-02 по FR-02); подзадачи TTL и продления не созданы — ESC-TD-01."
+    },
+    {
+      "requirement_id": "FR-04",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Обработка истечения сессии",
+      "created": {
+        "TASK-03": "KAN-65",
+        "SUB-05": "KAN-70",
+        "SUB-06": "KAN-67"
+      },
+      "designed_not_created": [],
+      "requirement_status": "PARTIALLY_BLOCKED",
+      "note": "AC-02 подтверждён в SUB-06 (KAN-67)."
+    },
+    {
+      "requirement_id": "FR-05",
+      "section": "Вход пользователя и управление сессией",
+      "subsection": "Ограничение одновременных сессий",
+      "created": {},
+      "designed_not_created": [
+        "TASK-04",
+        "SUB-07",
+        "SUB-08"
+      ],
+      "requirement_status": "BLOCKED",
+      "note": "Ни одна сущность не создана: подзадачи заблокированы, Задача осталась бы пустой — ESC-TD-02."
+    }
+  ],
+  "jira_gate": {
+    "gate": "Jira Gate",
+    "passed": true,
+    "checks": {
+      "tool_operation_succeeded": true,
+      "creation_confirmed_by_read_back": true,
+      "issue_keys_received_for_all_authorized_tasks": true,
+      "created_count_matches_artifact": true,
+      "fields_match_artifact": true,
+      "labels_confirmed_including_eval_marker": true,
+      "hierarchy_and_links_created": true,
+      "no_extra_or_missing_entities": true,
+      "initial_status_is_to_do": true,
+      "existing_issues_not_modified": true,
+      "no_delete_operations": true
+    },
+    "counts": {
+      "authorized": 8,
+      "created": 8,
+      "failed_final": 0,
+      "reused_existing": 0,
+      "not_created_blocked": 5
+    },
+    "deviations": [
+      "Тип связи is_child_of / is_parent_of в проекте отсутствует; принадлежность Feature → Задача выражена типом Relates (4 связи созданы, id 10006–10009).",
+      "Первая попытка создания TASK-01 с parent=KAN-63 отклонена Jira (400, invalid parent); задача создана без parent (KAN-66), связь выражена Relates.",
+      "Абзац «Статус создания» в description перенесён дословно и после создания содержит устаревшее утверждение о несоздании задачи (исправление — только через v2 артефакта)."
+    ]
+  }
+}

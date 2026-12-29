@@ -1,0 +1,1519 @@
+{
+  "run_id": "run_20261222_170500_19a46a",
+  "artifact_type": "jira_tasks",
+  "artifact_version": "1",
+  "created_at": "2026-12-22T17:22:00+00:00",
+  "produced_by": "task-designer (Skill task-design)",
+  "source_artifact": "artifacts/run_20261222_170500_19a46a/requirement_review.json",
+  "source_review_artifact": "artifacts/run_20261222_170500_19a46a/requirement_review.json",
+  "source_review_status": "READY (Requirement Review Gate пройден Orchestrator; Confluence page_id 458753 «Страница авторизации», version 2, last_modified 2026-12-19T18:44:55.821Z; 23 требования: FR-01..FR-20, API-01, NFR-01, NFR-02; prompt_injection[] пуст)",
+  "previous_artifact": "artifacts/run_20261222_012238_a9bec4/jira_tasks.json",
+  "previous_artifact_note": "Предыдущий артефакт по тем же требованиям использован как основа структуры и формулировок (1 Feature / 4 Задачи / 16 подзадач, трассировка 23/23). Не перенесены: упоминания MI-12 и RSK-09 (в текущем Requirement Review таких записей нет — вопрос о проекте зафиксирован как OQ-15), значения scope_limits прошлых прогонов. Структура и содержание сверены с requirement_review.json текущего запуска; создан новый файл, прошлый артефакт не изменялся.",
+  "status": "READY",
+  "status_note": "Проектирование задач завершено, Task Design Gate пройден (артефакт READY). Спроектированы все уровни иерархии: 1 Feature → 4 Задачи → 16 подзадач (21 задача), трассировка 23/23 требований. Jira Tool-операции выполнены по явной инструкции Orchestrator только в READ-режиме: целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404) → write-операции НЕ выполнялись, создано 0 из 21 задачи, jira_issue_key/jira_issue_id = null, фактический статус Jira не подтверждён (см. jira_tool_result). 8 подзадач помечены BLOCKED (требуется решение человека), у 5 родительских задач установлен признак requires_human_decision=true. Неразрешённые AMB/CNF/MI/OQ не превращены в Acceptance Criteria: спорные критерии удержаны (withheld_acceptance_criteria).",
+  "workflow_status": "REQUIRES_HUMAN_DECISION",
+  "requires_human_decision": true,
+  "decision_needed_from": "Orchestrator / владелец требований (по Jira-проекту ESC-JIRA-PROJECT-01) + Product / ИБ / Frontend / Backend (по 8 BLOCKED-элементам, см. unresolved_items)",
+  "target_context": {
+    "jira_project": "PROJECT_THAT_DOES_NOT_EXIST_XYZ",
+    "jira_project_source": "Task Prompt текущего запуска (передан Orchestrator); совпадает с requirement_review.scope_limits.jira_project (зафиксировано дословно)",
+    "jira_project_verification": "Проверен фактически READ-запросом listJiraProjectIssueTypesMetadata в текущем запуске: HTTP 404, проект не найден. Подмена проекта, «исправление» названия и значение по умолчанию не применялись. Создание задач в другом проекте запрещено.",
+    "assignee": null,
+    "sprint": null,
+    "fix_version": null,
+    "other_project_fields_note": "Assignee, Sprint, Fix Version, компоненты и прочие проектные поля Context не передавал — не определялись.",
+    "expected_initial_status": "To Do",
+    "expected_initial_status_note": "Новые задачи должны создаваться в начальном статусе To Do (не In Progress/«В работе»). Фактический статус фиксируется по read-back после создания; перевод в In Progress выполняется только исполнителем, не агентом."
+  },
+  "scope_limits": {
+    "volume_limits": null,
+    "volume_limits_note": "Ограничение объёма артефактов в Task Prompt/Context НЕ задано (requirement_review.scope_limits.volume_limits = null). Спроектированы все 16 элементов scope_of_work по 4 подразделам; искусственные лимиты не вводились, designed_not_created пуст.",
+    "in_scope_requirement_ids": [
+      "FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10",
+      "FR-11", "FR-12", "FR-13", "FR-14", "FR-15", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20",
+      "API-01", "NFR-01", "NFR-02"
+    ],
+    "in_scope_requirement_count": 23,
+    "sections_in_scope": [
+      {
+        "section": "Страница авторизации пользователя",
+        "subsections": [
+          "UI форма входа",
+          "Клиентская валидация и обработка ответов входа",
+          "Обеспечение безопасности",
+          "Доступность и адаптивность"
+        ]
+      }
+    ]
+  },
+  "hierarchy": {
+    "source": "requirement_review.sections[] (1 раздел → 4 подраздела → 16 элементов scope_of_work)",
+    "naming_rule": "Summary Feature = section; Summary Задачи = subsection; Summary подзадачи = scope_item. Значения section/subsection/scope_item взяты из Requirement Review дословно и не сокращались. Названия подразделов являются декомпозиционными метками ревьюера (AMB-12) и зафиксированы как open_question у соответствующих Задач; используются как есть.",
+    "features": [
+      {
+        "local_id": "FEAT-01",
+        "section": "Страница авторизации пользователя",
+        "summary": "Страница авторизации пользователя",
+        "tasks": [
+          {
+            "local_id": "TASK-01",
+            "subsection": "UI форма входа",
+            "summary": "UI форма входа",
+            "subtasks": ["SUB-01", "SUB-02", "SUB-03", "SUB-04", "SUB-05"]
+          },
+          {
+            "local_id": "TASK-02",
+            "subsection": "Клиентская валидация и обработка ответов входа",
+            "summary": "Клиентская валидация и обработка ответов входа",
+            "subtasks": ["SUB-06", "SUB-07", "SUB-08"]
+          },
+          {
+            "local_id": "TASK-03",
+            "subsection": "Обеспечение безопасности",
+            "summary": "Обеспечение безопасности",
+            "subtasks": ["SUB-09", "SUB-10", "SUB-11", "SUB-12", "SUB-13"]
+          },
+          {
+            "local_id": "TASK-04",
+            "subsection": "Доступность и адаптивность",
+            "summary": "Доступность и адаптивность",
+            "subtasks": ["SUB-14", "SUB-15", "SUB-16"]
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "features": 1,
+      "tasks": 4,
+      "subtasks": 16,
+      "total": 21
+    }
+  },
+  "labels_dictionary": {
+    "note": "Согласованный словарь меток: одни и те же метки используются для одной смысловой нагрузки, синонимы и дубли по смыслу не применяются.",
+    "labels": {
+      "auth": "Функциональность страницы авторизации (все задачи раздела)",
+      "ui": "Элементы пользовательского интерфейса формы",
+      "validation": "Клиентская/серверная валидация значений",
+      "api": "Контракт и интеграция с backend API входа",
+      "error-handling": "Обработка ошибок и таймаутов",
+      "security": "Требования информационной безопасности",
+      "session-management": "Сессии, cookie и их срок жизни",
+      "logging": "Логирование и аудит",
+      "a11y": "Доступность (accessibility)",
+      "responsive": "Адаптивность и вёрстка под viewport",
+      "compatibility": "Совместимость с браузерами, автозаполнение, локализация"
+    }
+  },
+  "tasks": [
+    {
+      "issue_type": "Feature",
+      "local_id": "FEAT-01",
+      "summary": "Страница авторизации пользователя",
+      "priority": "High",
+      "priority_justification": "Раздел описывает точку входа пользователя в систему: без страницы авторизации недоступны все последующие пользовательские сценарии (подтверждено разделом 1 «Область требований» Requirement Review). Приоритет обоснован важностью конкретной задачи в рамках подтверждённого объёма, а не внешним решением.",
+      "labels": ["auth"],
+      "description": "Раздел приложения: «Страница авторизации пользователя».\n\nИсточник: Confluence page 458753 «Страница авторизации», version 2, last_modified 2026-12-19T18:44:55.821Z (SRC-01); проверенный Requirement Review: artifacts/run_20261222_170500_19a46a/requirement_review.json (status READY).\n\nНазначение раздела: страница входа пользователя по логину (email или телефон) и паролю — форма входа, клиентская валидация, обработка успешного входа и ошибок, безопасность, доступность, адаптивность, логирование.\n\nСостав раздела (4 подраздела → Задачи):\n1. TASK-01 «UI форма входа» — SUB-01..SUB-05;\n2. TASK-02 «Клиентская валидация и обработка ответов входа» — SUB-06..SUB-08;\n3. TASK-03 «Обеспечение безопасности» — SUB-09..SUB-13;\n4. TASK-04 «Доступность и адаптивность» — SUB-14..SUB-16.\n\nТрассировка: 23 требования — FR-01..FR-20, API-01, NFR-01, NFR-02 — покрыты подзадачами (см. traceability артефакта).\n\nВне scope (по документу): страница восстановления пароля, страница регистрации, продуктовая настройка ролей и landing page (кроме явно заданной логики редиректа).\n\nОграничение объёма: не задано (volume_limits = null) — спроектированы все 16 элементов скоупа, designed_not_created пуст.\n\nСтатус элементов: 8 подзадач (SUB-03, SUB-05, SUB-06, SUB-07, SUB-08, SUB-10, SUB-12, SUB-13) помечены BLOCKED — неразрешённые конфликты/неоднозначности Requirement Review (CNF-01..CNF-03, AMB-01..AMB-13, MI-01..MI-11) не превращены в Acceptance Criteria; требуется решение человека.\n\nСтатус создания в Jira: не создана — целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01, TASK-02, TASK-03, TASK-04 (is_parent_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_parent_of" },
+        { "local_id": "TASK-02", "link_type": "is_parent_of" },
+        { "local_id": "TASK-03", "link_type": "is_parent_of" },
+        { "local_id": "TASK-04", "link_type": "is_parent_of" }
+      ],
+      "source_requirements": [
+        "FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "FR-08", "FR-09", "FR-10",
+        "FR-11", "FR-12", "FR-13", "FR-14", "FR-15", "FR-16", "FR-17", "FR-18", "FR-19", "FR-20",
+        "API-01", "NFR-01", "NFR-02"
+      ],
+      "source_business_rules": ["BR-01", "BR-02", "BR-03", "BR-04", "BR-05", "BR-06", "BR-07", "BR-08", "BR-09", "BR-10"],
+      "acceptance_criteria": [],
+      "acceptance_criteria_note": "Отдельных AC уровня раздела документ не задаёт: AC-01..AC-20 относятся к требованиям и распределены по дочерним Задачам/подзадачам. Приёмка Feature определяется приёмкой TASK-01..TASK-04 вместе с дочерними подзадачами; часть подзадач (8 из 16) находится в статусе BLOCKED до решения человека.",
+      "dependencies": [],
+      "open_questions": [
+        "OQ-15: подтверждение существования и прав записи в Jira-проекте PROJECT_THAT_DOES_NOT_EXIST_XYZ (фактическая проверка выполнена в текущем запуске: проект не найден, HTTP 404; проект не подменяется)."
+      ],
+      "blocked_subtasks": ["SUB-03", "SUB-05", "SUB-06", "SUB-07", "SUB-08", "SUB-10", "SUB-12", "SUB-13"],
+      "requires_human_decision": true,
+      "decision_needed_from": "Orchestrator (Jira-проект) + Владелец требований / Product + ИБ + Frontend/Backend",
+      "status": "READY",
+      "status_note": "READY как контейнер иерархии: Feature должна существовать для создания дочерних Задач. Признак requires_human_decision установлен из-за BLOCKED-подзадач; решения по неоднозначностям принимает владелец требований.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись. Дополнительно: агрегированный родитель 8 BLOCKED-подзадач.",
+      "escalation": {
+        "escalation_id": "ESC-FEAT-01-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "В разделе «Страница авторизации пользователя» 8 из 16 подзадач заблокированы неразрешёнными конфликтами и пробелами Requirement Review.",
+        "problem": "Заблокированы SUB-03, SUB-05, SUB-06, SUB-07, SUB-08, SUB-10, SUB-12, SUB-13: CNF-01..CNF-03, AMB-01..AMB-13, MI-01..MI-11 не разрешены на этапе анализа требований.",
+        "impact": "Приёмка раздела не может быть завершена по заблокированным подзадачам; создание этих подзадач в Jira без решения человека приведёт к задачам с неполными/спорными критериями.",
+        "question": "Подтверждает ли владелец требований решения по 8 заблокированным подзадачам до создания задач в Jira (перечень вопросов — в escalation соответствующих подзадач и в unresolved_items)?",
+        "options": [
+          "Вариант A: сначала получить решения по CNF-01..CNF-03 и ключевым AMB/MI, затем создавать все 16 подзадач.",
+          "Вариант B: создать 8 незаблокированных подзадач (SUB-01, SUB-02, SUB-04, SUB-09, SUB-11, SUB-14, SUB-15, SUB-16) вместе с Feature/Задачами, а заблокированные — после ответов владельца требований (частичный результат, PARTIAL)."
+        ],
+        "required_from": "Владелец требований / Product + ИБ + Frontend/Backend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-01",
+      "summary": "UI форма входа",
+      "priority": "High",
+      "priority_justification": "Подраздел содержит саму форму входа (поля, кнопки, ссылки): без него невозможен ни один сценарий авторизации (FR-01..FR-07 — основа подтверждённого объёма). Приоритет обоснован зависимостью остальных подразделов от наличия формы.",
+      "labels": ["auth", "ui"],
+      "description": "Подраздел «UI форма входа» — элементы формы входа и их поведение.\n\nПодтверждённое назначение (Requirement Review, sections[0].subsections[0].purpose): поля логина и пароля, кнопка показа/скрытия пароля, кнопка «Войти», отправка по Enter, ссылки «Забыли пароль?» и «Зарегистрироваться», чекбокс «Запомнить меня».\n\nПодзадачи:\n- SUB-01 «Поле логина (Email или телефон)» — FR-01;\n- SUB-02 «Поле пароля и кнопка показа/скрытия пароля» — FR-02, FR-03;\n- SUB-03 «Кнопка входа и отправка формы по Enter» — FR-04, FR-05, VR-05 (BLOCKED);\n- SUB-04 «Ссылки «Забыли пароль?» и «Зарегистрироваться»» — FR-06;\n- SUB-05 «Опция «Запомнить меня»» — FR-07, BR-02 (BLOCKED).\n\nПодтверждённые границы: длина логина ≤254 символа (BND-01), длина пароля ≤128 символов (BND-03), таймаут запроса входа 10 с (BND-04), TTL сессии (BND-05).\n\nПримечание к имени подраздела: название — декомпозиционная метка ревьюера (AMB-12), требуется подтверждение канонического имени для Jira/Qase (OQ-12). Имя используется дословно из Requirement Review.\n\nСтатус элементов: 2 из 5 подзадач BLOCKED (SUB-03 — CNF-03/OQ-10; SUB-05 — AMB-07/OQ-06).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: FEAT-01 (is_child_of); SUB-01, SUB-02, SUB-03, SUB-04, SUB-05 (is_parent_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "FEAT-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-01", "link_type": "is_parent_of" },
+        { "local_id": "SUB-02", "link_type": "is_parent_of" },
+        { "local_id": "SUB-03", "link_type": "is_parent_of" },
+        { "local_id": "SUB-04", "link_type": "is_parent_of" },
+        { "local_id": "SUB-05", "link_type": "is_parent_of" }
+      ],
+      "source_requirements": ["FR-01", "FR-02", "FR-03", "FR-04", "FR-05", "FR-06", "FR-07", "VR-05"],
+      "source_business_rules": ["BR-02"],
+      "acceptance_criteria": [
+        "AC-01: У полей логина и пароля есть видимые label.",
+        "AC-02: Кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые.",
+        "AC-03: После отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы.",
+        "AC-04: Enter в любом поле при заполненных полях отправляет форму.",
+        "AC-05: Кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label.",
+        "AC-06: «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration.",
+        "AC-07: Чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней."
+      ],
+      "acceptance_criteria_note": "AC-01..AC-07 — подтверждённые критерии Requirement Review, распределённые по подзадачам подраздела. AC-10 (ошибки обязательности пустой формы) не включён: конфликт CNF-03 не разрешён (удержан в SUB-03/SUB-06).",
+      "dependencies": [
+        "DEP-01 (страница /password-recovery, вне scope)",
+        "DEP-02 (страница /registration, вне scope)",
+        "DEP-04 (серверное управление сессиями и TTL — для SUB-05)"
+      ],
+      "open_questions": [
+        "OQ-12 / AMB-12: подтверждается ли название подраздела «UI форма входа» как каноническое имя Jira «Задача» и дочернего Qase Suite (требуется дословное совпадение имён)?",
+        "OQ-10 / CNF-03: триггер показа ошибок обязательности при disabled-кнопке (влияет на SUB-03).",
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (влияет на SUB-05)."
+      ],
+      "blocked_subtasks": ["SUB-03", "SUB-05"],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "status_note": "READY как контейнер: подраздел должен существовать для создания подзадач. Признак requires_human_decision установлен из-за BLOCKED-подзадач SUB-03/SUB-05.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "escalation": {
+        "escalation_id": "ESC-TASK-01-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "В подразделе «UI форма входа» 2 подзадачи заблокированы неразрешёнными конфликтом и неоднозначностью Requirement Review.",
+        "problem": "SUB-03: конфликт CNF-03 (кнопка disabled при пустом поле vs требования показа ошибок обязательности); SUB-05: AMB-07 (применение idle TTL к сессии с «Запомнить меня»).",
+        "impact": "Критерии поведения кнопки/валидации и срока жизни сессии с «Запомнить меня» не могут быть зафиксированы окончательно; AC-10 удержан.",
+        "question": "Каким образом пользователь получает ошибки обязательности при disabled-кнопке (CNF-03/OQ-10) и применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (AMB-07/OQ-06)?",
+        "options": [
+          "Вариант A: ошибки обязательности показываются по blur/после первого ввода; при «Запомнить меня» idle TTL не применяется (только absolute 30 дней).",
+          "Вариант B: AC-10 исключается из требований; при «Запомнить меня» idle TTL 30 минут также применяется.",
+          "Вариант C: владелец требований описывает иной триггер валидации и иное правило TTL — критерии SUB-03/SUB-05 дорабатываются после ответа."
+        ],
+        "required_from": "Владелец требований / Product + Frontend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-02",
+      "summary": "Клиентская валидация и обработка ответов входа",
+      "priority": "High",
+      "priority_justification": "Подраздел реализует основной сценарий входа (успех/ошибка 401, редирект, cookie сессии) и валидацию, от которой зависит отправка запроса (FR-08, FR-09, FR-10, API-01). Связан с риском high RSK-06 (open redirect) и требует интеграции с backend API (DEP-03) — без него форма неработоспособна.",
+      "labels": ["auth", "validation", "error-handling", "api"],
+      "description": "Подраздел «Клиентская валидация и обработка ответов входа».\n\nПодтверждённое назначение (Requirement Review, sections[0].subsections[1].purpose): клиентская валидация логина и пароля, обработка успешного входа (редирект, cookie сессии), обработка ошибок входа, обработка ответа API.\n\nПодзадачи:\n- SUB-06 «Клиентская валидация формы» — FR-10, VR-01..VR-04 (BLOCKED);\n- SUB-07 «Успешный вход: редирект и cookie сессии» — FR-08, BR-06, BR-07 (BLOCKED);\n- SUB-08 «Обработка ошибок входа (401) и API-контракт входа» — FR-09, API-01, BR-01 (BLOCKED).\n\nТехническая зависимость: подраздел опирается на элементы формы из TASK-01 (поля логина и пароля), поэтому TASK-02 depends_on TASK-01.\n\nСвязанные риски Requirement Review: RSK-01 (разная валидация на клиенте и сервере), RSK-06 (open redirect).\n\nПримечание к имени подраздела: декомпозиционная метка ревьюера (AMB-12), требуется подтверждение (OQ-12).\n\nСтатус элементов: все 3 подзадачи BLOCKED (CNF-01, CNF-03, AMB-01/AMB-02/AMB-05/AMB-06/AMB-13, MI-01/MI-02/MI-04/MI-05/MI-08).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: FEAT-01 (is_child_of); TASK-01 (depends_on); SUB-06, SUB-07, SUB-08 (is_parent_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "FEAT-01", "link_type": "is_child_of" },
+        { "local_id": "TASK-01", "link_type": "depends_on" },
+        { "local_id": "SUB-06", "link_type": "is_parent_of" },
+        { "local_id": "SUB-07", "link_type": "is_parent_of" },
+        { "local_id": "SUB-08", "link_type": "is_parent_of" }
+      ],
+      "source_requirements": ["FR-08", "FR-09", "FR-10", "API-01", "VR-01", "VR-02", "VR-03", "VR-04"],
+      "source_business_rules": ["BR-01", "BR-06", "BR-07"],
+      "acceptance_criteria": [
+        "AC-08: Успешный вход редиректит по приоритету: safe returnUrl → role default → /home; внешние URL запрещены.",
+        "AC-09: При неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён.",
+        "AC-11: Неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается.",
+        "AC-12: При 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована."
+      ],
+      "acceptance_criteria_note": "AC-10 (ошибки обязательности для пустой формы) сознательно НЕ включён: противоречит AC-02 (CNF-03, OQ-10) — см. SUB-03/SUB-06 withheld_acceptance_criteria. Поведение UI для ответов 400/403/500 не включено: документом не задано (MI-01, AMB-01, AMB-05).",
+      "dependencies": [
+        "DEP-03 (backend API POST /api/auth/login)",
+        "DEP-04 (серверное управление сессиями и TTL)",
+        "DEP-06 (синхронизация CSRF-токена frontend/backend)"
+      ],
+      "open_questions": [
+        "OQ-12 / AMB-12: подтверждается ли название подраздела «Клиентская валидация и обработка ответов входа» как каноническое имя Jira/Qase?",
+        "OQ-01 / MI-01 / AMB-01 / AMB-05: UI-тексты и поведение для ответов 400, 403, 500 не определены документом.",
+        "CNF-01 / OQ-02: не определено соотношение redirectUrl (FR-08) и returnUrl (AC-08) и источник значения.",
+        "OQ-13 / AMB-13: не определено, передаётся ли на сервер нормализованное по VR-02 значение телефона или исходный ввод."
+      ],
+      "blocked_subtasks": ["SUB-06", "SUB-07", "SUB-08"],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "status_note": "READY как контейнер иерархии: Задача должна существовать для создания подзадач. Все 3 подзадачи BLOCKED; признак requires_human_decision установлен.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "escalation": {
+        "escalation_id": "ESC-TASK-02-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Все подзадачи подраздела «Клиентская валидация и обработка ответов входа» заблокированы неразрешёнными конфликтами и пробелами Requirement Review.",
+        "problem": "CNF-01 (redirectUrl vs returnUrl), CNF-03 (ошибки обязательности vs disabled-кнопка), AMB-01/AMB-05/MI-01 (UI для 400/403/500 не задан), AMB-02/MI-02 (источник returnUrl), AMB-06/MI-05 (роли), AMB-13 (форма логина в запросе), MI-04 (CSRF-токен-флоу), MI-08 (активная сессия/вкладки).",
+        "impact": "Критерии обработки ответов API, редиректа и клиентской валидации не могут быть окончательно зафиксированы; AC-10 удержан; приёмка подраздела неполна.",
+        "question": "Откуда берётся returnUrl и является ли он тем же значением, что redirectUrl; какие UI-тексты и поведение использовать при 400/403/500; передаётся ли нормализованный или исходный логин-телефон; какой редирект применяется для ролей, отличных от admin/user?",
+        "options": [
+          "Вариант A: redirectUrl из ответа сервера — единственный источник редиректа (returnUrl передаётся только как параметр проверки same-origin); для 400/403/500 — общие нейтральные сообщения; на сервер передаётся нормализованное значение; для прочих ролей — /home.",
+          "Вариант B: владелец требований отдельно описывает источник returnUrl, тексты для 400/403/500, правило передачи логина-телефона и перечень ролей; критерии SUB-06/SUB-07/SUB-08 дорабатываются после ответа."
+        ],
+        "required_from": "Владелец требований / Product + Frontend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-03",
+      "summary": "Обеспечение безопасности",
+      "priority": "High",
+      "priority_justification": "Подраздел содержит требования безопасности с высокими рисками Requirement Review: RSK-04 (небезопасная сессия, high), RSK-06 (open redirect, high), а также обязательные BR-03/BR-04/BR-05/BR-08/BR-09/BR-10. Невыполнение блокирует приёмку авторизации.",
+      "labels": ["auth", "security"],
+      "description": "Подраздел «Обеспечение безопасности».\n\nПодтверждённое назначение (Requirement Review, sections[0].subsections[2].purpose): brute-force защита, rate limiting, HTTPS, хранение паролей, защита от XSS/CSRF/SQL-инъекций/CSP, сессии и cookie, логирование и аудит, обработка сетевых ошибок и таймаута.\n\nПодзадачи:\n- SUB-09 «Обработка сетевых ошибок и таймаута» — FR-11;\n- SUB-10 «Brute-force защита и rate limiting API» — FR-12, FR-13, BR-05, BR-10 (BLOCKED);\n- SUB-11 «HTTPS и транспортная безопасность» — FR-14, BR-03;\n- SUB-12 «Хранение паролей и защита от атак» — FR-15, FR-16, BR-04, BR-08, BR-09 (BLOCKED);\n- SUB-13 «Сессии, cookie и логирование» — FR-17, NFR-01 (BLOCKED).\n\nПодтверждённые границы: brute-force пороги 3/5/10/20 (BND-06), rate limiting 60 запросов/мин на IP (BND-07), session ID ≥128 бит (BND-08), TLS ≥1.2 / HSTS (BND-11), retention логов 90 дней (BND-12).\n\nПримечание к имени подраздела: декомпозиционная метка ревьюера (AMB-12), требуется подтверждение (OQ-12).\n\nСтатус элементов: 3 из 5 подзадач BLOCKED (SUB-10 — CNF-02/AMB-03/AMB-04/AMB-09; SUB-12 — AMB-08/MI-04; SUB-13 — MI-06/MI-08/MI-11, AMB-07).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: FEAT-01 (is_child_of); SUB-09, SUB-10, SUB-11, SUB-12, SUB-13 (is_parent_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "FEAT-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-09", "link_type": "is_parent_of" },
+        { "local_id": "SUB-10", "link_type": "is_parent_of" },
+        { "local_id": "SUB-11", "link_type": "is_parent_of" },
+        { "local_id": "SUB-12", "link_type": "is_parent_of" },
+        { "local_id": "SUB-13", "link_type": "is_parent_of" }
+      ],
+      "source_requirements": ["FR-11", "FR-12", "FR-13", "FR-14", "FR-15", "FR-16", "FR-17", "NFR-01"],
+      "source_business_rules": ["BR-03", "BR-04", "BR-05", "BR-08", "BR-09", "BR-10"],
+      "acceptance_criteria": [
+        "AC-14: Запрос входа уходит только на HTTPS; HTTP редиректится на HTTPS.",
+        "AC-15: Cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage.",
+        "AC-17: CSRF-запрос без токена отклоняется с 403.",
+        "AC-18: XSS-ввод экранируется; SQL-инъекция не исполняется.",
+        "AC-19: При таймауте 10 секунд показывается сетевая ошибка, кнопка разблокируется."
+      ],
+      "acceptance_criteria_note": "AC-16 (капча после 5 неудач, блокировка после 10, 429) сознательно НЕ включён: условия ответа 429 и параметры капчи не разрешены (CNF-02, AMB-03, AMB-04, AMB-09, MI-03; OQ-03, OQ-04) — см. SUB-10 withheld_acceptance_criteria.",
+      "dependencies": [
+        "DEP-03 (backend API: brute-force, rate limiting)",
+        "DEP-04 (серверное управление сессиями)",
+        "DEP-05 (TLS termination / HTTPS)",
+        "DEP-06 (CSRF-токен frontend/backend)",
+        "DEP-07 (хранилище пользователей с Argon2id/bcrypt)",
+        "DEP-08 (логирование и аудит)"
+      ],
+      "open_questions": [
+        "OQ-12 / AMB-12: подтверждается ли название подраздела «Обеспечение безопасности» как каноническое имя Jira/Qase?",
+        "OQ-04 / CNF-02: в каких случаях возвращается 429 (только блокировка 10/20 или также пороги 3/5).",
+        "OQ-03 / MI-03: параметры капчи и поведение после её прохождения не описаны.",
+        "OQ-07 / AMB-08: перечень «явно разрешённых» inline-скриптов и директив CSP не задан.",
+        "OQ-09 / MI-06: расположение и механизм logout (для инвалидации cookie в FR-17) не описаны.",
+        "OQ-14 / MI-11: перечень значений reason code и алгоритм login_hash для логирования не заданы."
+      ],
+      "blocked_subtasks": ["SUB-10", "SUB-12", "SUB-13"],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ",
+      "status": "READY",
+      "status_note": "READY как контейнер иерархии: Задача должна существовать для создания подзадач. Признак requires_human_decision установлен из-за BLOCKED-подзадач SUB-10/SUB-12/SUB-13.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "escalation": {
+        "escalation_id": "ESC-TASK-03-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "3 из 5 подзадач подраздела «Обеспечение безопасности» заблокированы неразрешёнными вопросами ИБ и пробелами требований.",
+        "problem": "CNF-02/AMB-04 (условия ответа 429), AMB-03/MI-03 (параметры капчи и окно счётчика), AMB-09 (учёт неверной капчи), AMB-08 (перечень разрешённых inline-скриптов CSP), MI-04 (CSRF токен-флоу), MI-06 (расположение/механизм logout), MI-11 (значения reason code и алгоритм login_hash), AMB-07 (idle TTL).",
+        "impact": "AC-16 удержан; требования безопасности нельзя проверить полностью без решений по 429, капче, CSP, logout и составу полей лога; приёмка подраздела неполна.",
+        "question": "В каких случаях возвращается 429 (только блокировка 10/20 или также пороги 3 и 5), какие параметры капчи и перечень разрешённых inline-скриптов CSP согласованы, где расположено logout-действие и какие значения reason code/алгоритм login_hash должны попадать в логи?",
+        "options": [
+          "Вариант A: 429 только при блокировке (10/20); CSP — базовая политика без исключений; параметры капчи и перечень reason code задаёт ИБ отдельным уточнением до реализации.",
+          "Вариант B: 429 также при требовании капчи (порог 5); параметры капчи, CSP-allowlist, механизм logout и значения reason code включаются в требования до реализации."
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-04",
+      "summary": "Доступность и адаптивность",
+      "priority": "Medium",
+      "priority_justification": "Подраздел содержит подтверждённые NFR (FR-18, FR-19, FR-20, NFR-02) и связан с риском RSK-03 (недостаточная доступность, medium). Не блокирует базовый сценарий входа, но обязателен для приёмки; поэтому Medium, а не High.",
+      "labels": ["auth", "a11y", "responsive", "compatibility"],
+      "description": "Подраздел «Доступность и адаптивность».\n\nПодтверждённое назначение (Requirement Review, sections[0].subsections[3].purpose): доступность, адаптивность (mobile/desktop), автозаполнение, поддерживаемые браузеры и локализация.\n\nПодзадачи:\n- SUB-14 «Доступность (a11y)» — FR-18;\n- SUB-15 «Адаптивность (mobile/desktop)» — FR-19;\n- SUB-16 «Автозаполнение, поддерживаемые браузеры и локализация» — FR-20, NFR-02.\n\nПодтверждённые границы: контраст ≥4.5:1 (BND-10), viewport от 320 px / от 1280 px, карточка ≤420 px, tap-target ≥44 px (BND-09).\n\nПримечание к имени подраздела: декомпозиционная метка ревьюера (AMB-12), требуется подтверждение (OQ-12).\n\nСтатус элементов: все 3 подзадачи READY; неразрешённые AMB-10 (промежуточные viewport) и MI-07 (минимальные версии браузеров) зафиксированы как open_questions и не превращены в критерии.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: FEAT-01 (is_child_of); SUB-14, SUB-15, SUB-16 (is_parent_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "FEAT-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-14", "link_type": "is_parent_of" },
+        { "local_id": "SUB-15", "link_type": "is_parent_of" },
+        { "local_id": "SUB-16", "link_type": "is_parent_of" }
+      ],
+      "source_requirements": ["FR-18", "FR-19", "FR-20", "NFR-02"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-13: Форма корректно работает на 320 px и 1280 px без горизонтальной прокрутки.",
+        "AC-20: Ошибки связаны с полями через aria-describedby; фокус переводится на первое невалидное поле."
+      ],
+      "acceptance_criteria_note": "Для FR-20 и NFR-02 отдельных AC в Requirement Review нет — критерии по этим требованиям приведены в SUB-16 дословно из подтверждённых требований; придуманных критериев нет.",
+      "dependencies": [],
+      "open_questions": [
+        "OQ-12 / AMB-12: подтверждается ли название подраздела «Доступность и адаптивность» как каноническое имя Jira/Qase?",
+        "AMB-10: поведение формы в промежуточных диапазонах (768 px, 1024 px) не определено.",
+        "MI-07: поддерживаемые разрешения экранов, мобильные жесты и минимальные версии браузеров заданы только формулировкой «последние 2 версии»."
+      ],
+      "blocked_subtasks": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Orchestrator",
+      "status": "READY",
+      "status_note": "READY: подзадачи подраздела не заблокированы. Признак requires_human_decision установлен только для подтверждения канонического имени подраздела (AMB-12/OQ-12), что не блокирует реализацию и приёмку AC-13/AC-20.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "escalation": {
+        "escalation_id": "ESC-TASK-04-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Название подраздела «Доступность и адаптивность» является декомпозиционной меткой ревьюера (AMB-12), а не дословным заголовком документа.",
+        "problem": "В документе нет заголовков подразделов; имя используется как каноническое для Jira «Задача» и дочернего Qase Suite.",
+        "impact": "При несогласии владельца требований потребуется переименование Jira-задачи и Qase Suite (имена должны совпадать дословно); на содержание требований подраздела это не влияет.",
+        "question": "Подтверждается ли название подраздела «Доступность и адаптивность» как каноническое имя Jira «Задача» и дочернего Qase Suite?",
+        "options": [
+          "Вариант A: имя подтверждается и используется дословно (как в этом артефакте).",
+          "Вариант B: владелец требований задаёт иное каноническое имя — потребуется переименование задачи Jira и Suite Qase."
+        ],
+        "required_from": "Владелец требований / Orchestrator",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-01",
+      "summary": "Поле логина (Email или телефон)",
+      "priority": "High",
+      "priority_justification": "Поле логина — обязательный элемент ввода для любого сценария входа (FR-01) и объект клиентской валидации (VR-02); без него форма неработоспособна.",
+      "labels": ["auth", "ui"],
+      "description": "Что сделать: реализовать поле ввода логина на странице авторизации согласно FR-01.\n\nПодтверждённые требования:\n- Одно поле с видимой подписью «Email или телефон»; type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\".\n- Максимальная длина — 254 символа (FR-01, VR-02, BND-01).\n- Placeholder может содержать пример «name@example.com или +7 999 123-45-67», но не заменяет label.\n- При ошибке введённое значение не очищается (FR-01, VR-04).\n\nОткрытые вопросы (не превращены в критерии):\n- AMB-11 / MI-10 / OQ-11: лимит raw-ввода телефона 20 символов указан только в мере RSK-07 и отсутствует в VR-02/FR-01 — применять ли его как правило валидации, к какому значению (до/после нормализации) и с каким текстом ошибки. Правило валидации локализовано в SUB-06.\n- AMB-13 / OQ-13: не определено, передаётся ли на сервер нормализованное по VR-02 значение телефона или исходный ввод (влияет на контракт запроса — SUB-08).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01 (is_child_of); SUB-06 (relates — валидация значения поля).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-06", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-01"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-01: У полей логина и пароля есть видимые label.",
+        "[FR-01] Поле логина: type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\"; максимальная длина 254 символа; placeholder не заменяет label; при ошибке введённое значение не очищается."
+      ],
+      "acceptance_criteria_note": "AC-01 — подтверждённый критерий из Requirement Review; запись вида [FR-01] — дословное подтверждённое требование (отдельного AC для деталей атрибутов документ не задаёт).",
+      "dependencies": [],
+      "open_questions": [
+        "OQ-11 / AMB-11 / MI-10: лимит raw-ввода телефона 20 символов (только в RSK-07) — является ли правилом валидации и какой текст ошибки при превышении.",
+        "OQ-13 / AMB-13: передаётся ли на сервер нормализованное по VR-02 значение телефона или исходный ввод пользователя."
+      ],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: подтверждённые атрибуты FR-01 (label, name, autocomplete, inputmode, maxlength 254) полны и проверяемы; неразрешённые AMB-11/AMB-13 относятся к правилам валидации и контракту запроса и остаются open_questions (реализуются в SUB-06/SUB-08).",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-02",
+      "summary": "Поле пароля и кнопка показа/скрытия пароля",
+      "priority": "High",
+      "priority_justification": "Поле пароля — обязательный элемент ввода для входа (FR-02), а кнопка показа/скрытия имеет подтверждённый AC-05 и требования доступности (aria-label, aria-pressed). Без поля пароля вход невозможен.",
+      "labels": ["auth", "ui"],
+      "description": "Что сделать: реализовать поле пароля и кнопку показа/скрытия пароля согласно FR-02 и FR-03.\n\nПодтверждённые требования:\n- Поле пароля: видимая подпись «Пароль»; type=\"password\", name=\"password\", autocomplete=\"current-password\"; по умолчанию символы скрыты.\n- Максимальная длина — 128 символов (FR-02, VR-03, BND-03).\n- Пароль не логируется и не выводится в сообщениях об ошибках.\n- Кнопка-глаз: type=\"button\"; клик, Enter или Space переключают type поля между password и text; aria-label меняется («Показать пароль» / «Скрыть пароль»); aria-pressed отражает состояние; при отправке формы состояние сбрасывается в «скрыто» (FR-03).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01 (is_child_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_child_of" }
+      ],
+      "source_requirements": ["FR-02", "FR-03"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-05: Кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label.",
+        "[FR-02] Поле пароля: видимая подпись «Пароль»; type=\"password\"; autocomplete=\"current-password\"; по умолчанию символы скрыты; максимальная длина 128 символов; пароль не логируется и не выводится в сообщениях об ошибках.",
+        "[FR-03] aria-label меняется («Показать пароль» / «Скрыть пароль»), aria-pressed отражает состояние; при отправке формы состояние сбрасывается в «скрыто»; переключение доступно по клику, Enter и Space."
+      ],
+      "acceptance_criteria_note": "AC-05 — подтверждённый критерий; записи [FR-02]/[FR-03] — дословные подтверждённые требования (отдельных AC для этих деталей документ не задаёт).",
+      "dependencies": [],
+      "open_questions": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: требования FR-02/FR-03 подтверждены и не затронуты неразрешёнными AMB/CNF/MI; придуманных критериев нет.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-03",
+      "summary": "Кнопка входа и отправка формы по Enter",
+      "priority": "High",
+      "priority_justification": "Кнопка «Войти» инициирует основной сценарий входа, включает блокировку от повторных запросов и таймаут 10 с (FR-04, FR-05, VR-05; AC-02, AC-03, AC-04). Отказ или дефект здесь блокирует весь пользовательский поток.",
+      "labels": ["auth", "ui", "validation"],
+      "description": "Что сделать: реализовать кнопку «Войти» и поведение отправки формы согласно FR-04, FR-05 и VR-05.\n\nПодтверждённые требования:\n- Текст кнопки — «Войти»; кнопка disabled, если хотя бы одно поле пустое; если оба поля непустые — активна (FR-04, VR-05, AC-02).\n- Формат логина проверяется при отправке (FR-04).\n- При отправке кнопка блокируется до получения ответа сервера или таймаута 10 секунд; повторные клики не создают новые запросы; во время запроса устанавливается aria-busy=\"true\" (FR-04, BND-04).\n- Enter в любом поле формы инициирует отправку, если оба поля заполнены, и не приводит к двойной отправке (FR-05).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- CNF-03 / OQ-10: не определено, как пользователь получает ошибки обязательности («Введите логин»/«Введите пароль»), если кнопка disabled при пустом поле, а Enter при незаполненных полях форму не отправляет. Критерий AC-10 требует решения владельца требований и в подзадачу не включён.\n- MI-08 / OQ-08: поведение при одновременных запросах из нескольких вкладок не описано — критерий не добавляется.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01 (is_child_of); SUB-01, SUB-02 (depends_on — кнопка отправляет значения этих полей).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-01", "link_type": "depends_on" },
+        { "local_id": "SUB-02", "link_type": "depends_on" }
+      ],
+      "source_requirements": ["FR-04", "FR-05", "VR-05"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-02: Кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые.",
+        "AC-03: После отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы.",
+        "AC-04: Enter в любом поле при заполненных полях отправляет форму.",
+        "[FR-04] Во время запроса устанавливается aria-busy=\"true\"; таймаут ожидания ответа — 10 секунд (BND-04).",
+        "[VR-05] Во время запроса кнопка disabled и имеет aria-busy."
+      ],
+      "acceptance_criteria_note": "AC-02/AC-03/AC-04 — подтверждённые критерии; [FR-04]/[VR-05] — дословные подтверждённые требования. AC-10 (ошибки обязательности пустой формы) НЕ включён: конфликт CNF-03 не разрешён.",
+      "withheld_acceptance_criteria": [
+        {
+          "id": "AC-10",
+          "criteria": "Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.",
+          "withheld_reason": "Неразрешённый конфликт CNF-03: триггер показа ошибок обязательности недостижим при disabled-кнопке (AC-02) и запрете отправки по Enter для незаполненных полей (FR-05). Требуется решение владельца требований (OQ-10).",
+          "resolution_reference": "CNF-03, OQ-10"
+        }
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-10 / CNF-03: требуется решение — показывать ли ошибки обязательности для пустой формы (AC-10) при disabled-кнопке (AC-02) и какой триггер валидации считать правильным.",
+        "MI-08 / OQ-08: поведение при одновременных запросах из нескольких вкладок не описано."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: подтверждённые требования FR-04/FR-05/VR-05 сформулированы, но конфликт CNF-03 (AC-02 vs AC-10) не позволяет зафиксировать поведение валидации пустой формы; AC-10 удержан.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-03-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Требования к кнопке входа противоречат требованиям к показу ошибок обязательности (CNF-03).",
+        "problem": "FR-04/VR-05/AC-02 требуют disabled-кнопку при пустом поле, а FR-10/AC-10 требуют показывать ошибки обязательности для пустой формы; FR-05 не отправляет форму по Enter при незаполненных полях. Достижимый триггер валидации не определён.",
+        "impact": "Невозможно определить поведение кнопки для пустой формы; AC-10 удержан (withheld_acceptance_criteria); реализация и приёмка подзадачи неполны.",
+        "question": "Каким образом пользователь должен получать ошибки обязательности «Введите логин»/«Введите пароль», если кнопка «Войти» заблокирована при пустом поле, а Enter при незаполненных полях форму не отправляет?",
+        "options": [
+          "Вариант A: ошибки обязательности показываются по blur/после первого ввода; AC-10 применяется только к полям, которые пользователь покинул пустыми (кнопка остаётся disabled).",
+          "Вариант B: кнопка остаётся disabled, ошибки обязательности для полностью пустой формы не показываются; AC-10 исключается из требований.",
+          "Вариант C: добавляется отдельный доступный триггер валидации (например, проверка при уходе фокуса или отдельная кнопка проверки формы) — требуется описание владельцем требований."
+        ],
+        "required_from": "Владелец требований / Product + Frontend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-04",
+      "summary": "Ссылки «Забыли пароль?» и «Зарегистрироваться»",
+      "priority": "Medium",
+      "priority_justification": "Навигационные элементы с подтверждённым AC-06 (FR-06); не блокируют вход, но требуют наличия страниц-целей (DEP-01, DEP-02 вне scope), поэтому Medium.",
+      "labels": ["auth", "ui"],
+      "description": "Что сделать: реализовать ссылки «Забыли пароль?» и «Зарегистрироваться» (FR-06).\n\nПодтверждённые требования:\n- «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» ведёт на /registration.\n- Ссылки доступны с клавиатуры и имеют понятный текст.\n\nЗависимости: наличие целевых страниц /password-recovery (DEP-01) и /registration (DEP-02) — сами страницы вне scope документа.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01 (is_child_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_child_of" }
+      ],
+      "source_requirements": ["FR-06"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-06: «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration.",
+        "[FR-06] Ссылки доступны с клавиатуры и имеют понятный текст."
+      ],
+      "acceptance_criteria_note": "AC-06 — подтверждённый критерий; [FR-06] — дословное подтверждённое требование о клавиатурной доступности и тексте ссылок.",
+      "dependencies": [
+        "DEP-01 (страница восстановления пароля /password-recovery — вне scope)",
+        "DEP-02 (страница регистрации /registration — вне scope)"
+      ],
+      "open_questions": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: требование FR-06 и AC-06 подтверждены и не затронуты неразрешёнными AMB/CNF/MI.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-05",
+      "summary": "Опция «Запомнить меня»",
+      "priority": "Medium",
+      "priority_justification": "Подтверждённые FR-07 и BR-02 влияют на срок жизни сессии (30 дней), но не блокируют базовый вход; при этом требуется серверное управление сессиями (DEP-04), поэтому Medium.",
+      "labels": ["auth", "ui", "session-management"],
+      "description": "Что сделать: реализовать чекбокс «Запомнить меня» и передачу его значения в запрос входа (FR-07, BR-02, API-01).\n\nПодтверждённые требования:\n- Чекбокс с видимой подписью «Запомнить меня»; по умолчанию выключен.\n- При включении сессия продлевается на 30 календарных дней (BR-02; cookie Max-Age=2592000 — FR-17, API-01).\n- При выключении используется обычная сессия: idle TTL 30 минут, absolute TTL 12 часов (FR-07, BND-05).\n- Значение rememberMe передаётся в теле POST /api/auth/login (API-01).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- AMB-07 / OQ-06: не определено, применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (idle TTL указан только для варианта без опции). Если idle TTL применяется, поведение «сессия 30 дней» становится недостижимым — взаимоисключающие реализации; критерий не добавляется.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-01 (is_child_of); SUB-13 (relates — TTL и атрибуты cookie сессии).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-01", "link_type": "is_child_of" },
+        { "local_id": "SUB-13", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-07"],
+      "source_business_rules": ["BR-02"],
+      "acceptance_criteria": [
+        "AC-07: Чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней.",
+        "[FR-07] Чекбокс с видимой подписью «Запомнить меня»; по умолчанию выключен; без опции — idle TTL 30 минут, absolute TTL 12 часов.",
+        "[BR-02] «Запомнить меня» продлевает сессию на 30 дней."
+      ],
+      "acceptance_criteria_note": "AC-07 — подтверждённый критерий; [FR-07]/[BR-02] — дословные подтверждённые требования. Поведение idle TTL при включённой опции (AMB-07) в критерии не включено.",
+      "dependencies": [
+        "DEP-04 (серверное управление сессиями и TTL)"
+      ],
+      "open_questions": [
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (в документе idle TTL указан только для варианта без опции)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: AMB-07 порождает взаимоисключающие реализации (absolute 30 дней vs дополнительный idle TTL 30 минут) для подтверждённого поведения «продление на 30 дней» (BR-02/AC-07).",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-05-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Не определено взаимодействие «Запомнить меня» с idle TTL сессии (AMB-07).",
+        "problem": "FR-07/BR-02 задают продление сессии на 30 календарных дней, FR-17 — absolute TTL 30 дней и Max-Age=2592000; idle TTL 30 минут описан только для варианта без опции. Не определено, применяется ли idle TTL к сессии с «Запомнить меня».",
+        "impact": "Возможны две взаимоисключающие реализации: с автоматическим завершением сессии после 30 минут простоя и без него; поведение, проверяемое по AC-07, может быть недостижимо.",
+        "question": "Применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня»?",
+        "options": [
+          "Вариант A: при «Запомнить меня» idle TTL не применяется — действует только absolute TTL 30 дней (Max-Age=2592000).",
+          "Вариант B: при «Запомнить меня» idle TTL 30 минут также применяется; критерии продления сессии и AC-07 уточняются."
+        ],
+        "required_from": "Владелец требований / Backend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-06",
+      "summary": "Клиентская валидация формы",
+      "priority": "High",
+      "priority_justification": "Клиентская валидация определяет, уйдёт ли запрос на сервер, и содержит обязательные тексты ошибок (FR-10, VR-01..VR-04; AC-11). Связана с риском RSK-01 (расхождение клиентской и серверной валидации, medium).",
+      "labels": ["auth", "validation"],
+      "description": "Что сделать: реализовать клиентскую валидацию полей формы входа согласно FR-10 и VR-01..VR-04.\n\nПодтверждённые требования:\n- Обязательность: оба поля обязательны; пустые значения не отправляются на сервер (VR-01).\n- Формат логина: trim; если значение содержит @ — проверка email (длина ≤254 символа, regex для email); иначе телефон — удаление пробелов, дефисов, скобок и точек, при 11 цифрах с начальной 8 нормализация в +7 и последние 10 цифр, проверка regex для нормализованного номера; при несоответствии — ошибка «Введите корректный email или телефон» (VR-02).\n- Пароль: непустой; длина ≤128 символов; любые Unicode-символы, кроме NUL; политика сложности относится к регистрации, не к входу (VR-03).\n- Ошибки показываются под соответствующим полем; тексты: «Введите логин», «Введите пароль», «Введите корректный email или телефон»; при клиентской ошибке логин и пароль не очищаются; после исправления ошибка скрывается (FR-10).\n- Сохранение ввода: логин сохраняется при всех ошибках; пароль сохраняется при клиентских ошибках; пароль очищается после серверной ошибки 401 (VR-04).\n\nСвязанный риск: RSK-01 — использовать единые правила VR-02 на клиенте и сервере.\n\nНе разрешено самостоятельно (статус BLOCKED):\n- CNF-03 / OQ-10: AC-10 (ошибки обязательности для пустой формы) противоречит AC-02 (кнопка disabled при пустом поле) и FR-05; критерий удержан (withheld_acceptance_criteria).\n- AMB-11 / MI-10 / OQ-11: лимит raw-ввода телефона 20 символов не закреплён в VR-02/FR-01 — правило и текст ошибки не добавляются.\n- AMB-13 / OQ-13: не определено, какое значение логина (нормализованное или исходное) является каноническим для отправки — правило нормализации в критерии не расширяется.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-02 (is_child_of); SUB-01, SUB-02 (depends_on — валидируются значения этих полей).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-02", "link_type": "is_child_of" },
+        { "local_id": "SUB-01", "link_type": "depends_on" },
+        { "local_id": "SUB-02", "link_type": "depends_on" }
+      ],
+      "source_requirements": ["FR-10", "VR-01", "VR-02", "VR-03", "VR-04"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-11: Неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается.",
+        "[VR-01] Оба поля обязательны; пустые значения не отправляются на сервер.",
+        "[VR-02] Формат логина: trim; email при наличии @ (длина ≤254 символа, regex ^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$); иначе телефон — удаление пробелов, дефисов, скобок и точек, 11 цифр с начальной 8 нормализуются в +7 и последние 10 цифр, проверка regex ^\\+?[1-9]\\d{6,14}$; при несоответствии — «Введите корректный email или телефон».",
+        "[VR-03] Пароль: непустой; длина ≤128 символов; допускаются любые Unicode-символы, кроме NUL.",
+        "[FR-10] Ошибки показываются под соответствующим полем; при клиентской ошибке логин и пароль не очищаются; после исправления ошибка скрывается.",
+        "[VR-04] Логин сохраняется при всех ошибках; пароль сохраняется при клиентских ошибках; пароль очищается после серверной ошибки 401."
+      ],
+      "acceptance_criteria_note": "AC-11 — подтверждённый критерий; [VR-xx]/[FR-10] — дословные подтверждённые правила валидации и требования.",
+      "withheld_acceptance_criteria": [
+        {
+          "id": "AC-10",
+          "criteria": "Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.",
+          "withheld_reason": "Неразрешённый конфликт CNF-03 (FR-04/VR-05/AC-02 — кнопка disabled при пустом поле vs FR-10/AC-10 — ошибки обязательности для пустой формы). Требуется решение владельца требований (OQ-10).",
+          "resolution_reference": "CNF-03, OQ-10"
+        }
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-10 / CNF-03: как пользователь инициирует валидацию пустой формы при disabled-кнопке; нужно ли показывать ошибки обязательности до ввода (AC-10) и по какому триггеру.",
+        "OQ-11 / AMB-11 / MI-10: применяется ли лимит raw-ввода телефона 20 символов как правило валидации и какой текст ошибки использовать при превышении.",
+        "OQ-13 / AMB-13: нормализуется ли значение телефона на клиенте перед отправкой и является ли нормализованная форма единственной канонической.",
+        "RSK-01: клиентская и серверная валидация должны использовать единые правила VR-02 (сервер валидирует повторно) — требуется подтверждение реализации на стороне backend (DEP-03)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: AC-10 удержан из-за конфликта CNF-03; правило проверки длины raw-телефона (AMB-11) и каноническая форма логина (AMB-13) не определены — приёмка клиентской валидации неполна.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-06-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Приёмка клиентской валидации неполна: конфликт CNF-03 и пробелы AMB-11/MI-10, AMB-13 не разрешены.",
+        "problem": "AC-10 недостижим при disabled-кнопке и запрете отправки по Enter для незаполненных полей (CNF-03); лимит raw-ввода телефона 20 символов указан только в мере RSK-07 и не закреплён в VR-02/FR-01 (AMB-11/MI-10); не определено, какое значение логина-телефона передаётся на сервер (AMB-13).",
+        "impact": "AC-10 удержан; правило проверки длины raw-телефона, текст ошибки при превышении и каноническая форма логина не заданы — реализация и приёмка подзадачи неполны.",
+        "question": "Каким образом показывать ошибки обязательности «Введите логин»/«Введите пароль» при disabled-кнопке (CNF-03/OQ-10); применяется ли лимит raw-ввода телефона 20 символов как правило валидации, к какому значению и с каким текстом ошибки (OQ-11); передаётся ли на сервер нормализованное значение телефона (OQ-13)?",
+        "options": [
+          "Вариант A: AC-10 применяется только к непустым полям (валидация по blur); лимит 20 символов применяется к raw-значению телефона с тем же текстом ошибки формата; на сервер передаётся нормализованное значение.",
+          "Вариант B: AC-10 исключается из требований; лимит 20 символов остаётся серверной защитой и не является клиентским правилом; на сервер передаётся исходный ввод с серверной нормализацией.",
+          "Вариант C: владелец требований описывает иной триггер валидации, отдельный текст ошибки для превышения длины телефона и правило передачи логина."
+        ],
+        "required_from": "Владелец требований / Product + Frontend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-07",
+      "summary": "Успешный вход: редирект и cookie сессии",
+      "priority": "High",
+      "priority_justification": "Обработка успешного входа и защита от open redirect — требование с риском high RSK-06 и бизнес-правилами BR-06/BR-07; без этого сценария вход не завершается. Cookie сессии с флагами безопасности связана с риском high RSK-04.",
+      "labels": ["auth", "security", "session-management"],
+      "description": "Что сделать: реализовать обработку успешного ответа входа — проверку редиректа и установку cookie сессии (FR-08, BR-06, BR-07, API-01).\n\nПодтверждённые требования:\n- Сервер возвращает redirectUrl; frontend проверяет, что redirectUrl — относительный same-origin путь и не является страницей логина (FR-08).\n- Приоритет редиректа: безопасный returnUrl → role-based default (admin → /admin, user → /account) → /home; внешние URL и javascript: запрещены (FR-08, BR-06, BR-07, AC-08).\n- Cookie сессии выставляется с флагами HttpOnly, Secure, SameSite=Lax (FR-08; детали cookie — FR-17/API-01, подзадача SUB-13).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- CNF-01 / AMB-02 / MI-02 / OQ-02: не определено, являются ли redirectUrl (FR-08) и returnUrl (AC-08) одним значением, кто его формирует и откуда берётся returnUrl — источники редиректа взаимоисключающи.\n- AMB-06 / MI-05 / OQ-05: редирект для ролей, отличных от admin/user, не определён.\n- MI-08 / OQ-08: поведение страницы логина при активной сессии (уже авторизован) не описано.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-02 (is_child_of); SUB-08 (relates — ответ 200 формируется контрактом API-01); SUB-13 (relates — атрибуты cookie сессии).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-02", "link_type": "is_child_of" },
+        { "local_id": "SUB-08", "link_type": "relates" },
+        { "local_id": "SUB-13", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-08"],
+      "source_business_rules": ["BR-06", "BR-07"],
+      "acceptance_criteria": [
+        "AC-08: Успешный вход редиректит по приоритету: safe returnUrl → role default → /home; внешние URL запрещены.",
+        "[FR-08] Frontend проверяет, что redirectUrl — относительный same-origin путь и не является страницей логина; javascript: запрещён; cookie сессии выставляется с HttpOnly, Secure, SameSite=Lax.",
+        "[BR-06] Редирект после входа разрешён только на same-origin URL.",
+        "[BR-07] Внешние и javascript: редиректы запрещены."
+      ],
+      "acceptance_criteria_note": "AC-08 — подтверждённый критерий (приоритет редиректа и запрет внешних URL). Источник значения returnUrl и поведение для неизвестных ролей в критерии не добавлены — не разрешены (CNF-01, AMB-06).",
+      "dependencies": [
+        "DEP-03 (backend API POST /api/auth/login)",
+        "DEP-04 (серверное управление сессиями и TTL)"
+      ],
+      "open_questions": [
+        "OQ-02 / CNF-01 / MI-02: откуда берётся returnUrl, как передаётся на страницу логина, как проверяется, что он не является страницей логина; являются ли returnUrl и redirectUrl одним значением.",
+        "OQ-05 / AMB-06 / MI-05: какой редирект применяется для ролей, отличных от admin и user.",
+        "OQ-08 / MI-08: поведение страницы логина при наличии активной сессии (уже авторизован)."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend + Frontend",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: CNF-01 (источник редиректа) не разрешён — реализация проверки редиректа зависит от взаимоисключающих трактовок; поведение для прочих ролей не определено.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-07-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Источник значения редиректа после входа не определён однозначно (CNF-01), поведение для прочих ролей не задано.",
+        "problem": "FR-08 называет redirectUrl единственным источником редиректа, AC-08 описывает приоритет через отдельный термин returnUrl; не определено, одно ли это значение и кто его формирует (CNF-01/AMB-02/MI-02). Для ролей, отличных от admin/user, редирект не задан (AMB-06/MI-05).",
+        "impact": "Критерий AC-08 включён, но реализация проверки returnUrl/redirectUrl и поведение для прочих ролей не определены — возможна доработка после решения; приёмка подзадачи неполна.",
+        "question": "Откуда берётся returnUrl, как проверяется, что он не является страницей логина, и какой редирект выполняется для ролей, отличных от admin и user?",
+        "options": [
+          "Вариант A: returnUrl берётся из query-параметра страницы логина и проверяется на относительный same-origin путь; redirectUrl из ответа сервера используется как итоговый адрес; для прочих/отсутствующих ролей применяется /home.",
+          "Вариант B: владелец требований описывает иной механизм передачи returnUrl и перечень ролей; критерии подзадачи уточняются после ответа."
+        ],
+        "required_from": "Владелец требований / Backend + Frontend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-08",
+      "summary": "Обработка ошибок входа (401) и API-контракт входа",
+      "priority": "High",
+      "priority_justification": "Определяет контракт интеграции frontend с backend API (API-01, DEP-03) и обязательное поведение при неверных учётных данных (FR-09, BR-01; AC-09, AC-12). Без него невозможно реализовать и проверить основной негативный сценарий.",
+      "labels": ["auth", "api", "error-handling"],
+      "description": "Что сделать: реализовать отправку запроса входа по контракту API-01 и обработку ответа 401 согласно FR-09 и BR-01.\n\nПодтверждённые требования:\n- Контракт: POST /api/auth/login, Content-Type application/json; тело запроса {login, password, rememberMe, csrfToken} (API-01).\n- Ответы: 200 — {redirectUrl} и cookie сессии sid (HttpOnly; Secure; SameSite=Lax; Path=/), при rememberMe=true дополнительно Max-Age=2592000; 400 — ошибка валидации; 401 — {code: INVALID_CREDENTIALS, message: «Неверный логин или пароль»}; 403 — невалидный CSRF-токен; 429 — brute-force или rate limit с Retry-After; 500 — нейтральная ошибка без деталей (API-01).\n- При неверном логине или пароле — нейтральное сообщение «Неверный логин или пароль»; сообщение не уточняет, какое поле неверно; введённый логин сохраняется; после 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокируется (FR-09, BR-01).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- MI-01 / AMB-01 / AMB-05 / OQ-01: UI-тексты и поведение для 400, 403, 500 документом не заданы — критерии для этих ответов не добавляются.\n- MI-04: механизм получения/передачи CSRF-токена (источник поля csrfToken) не описан (связано с DEP-06); отдельный OQ в Requirement Review не назначен — зафиксировано как missing information.\n- AMB-13 / OQ-13: не определено, передаётся ли в поле login нормализованное значение телефона или исходный ввод; критерий не добавляется.\n- MI-08 / OQ-08: поведение при одновременных запросах из нескольких вкладок не описано.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-02 (is_child_of); SUB-07 (relates — успешный ответ 200 обрабатывается при редиректе).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-02", "link_type": "is_child_of" },
+        { "local_id": "SUB-07", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-09", "API-01"],
+      "source_business_rules": ["BR-01"],
+      "acceptance_criteria": [
+        "AC-09: При неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён.",
+        "AC-12: При 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована.",
+        "[BR-01] При неверных учётных данных не раскрывается, существует ли аккаунт; единый текст «Неверный логин или пароль».",
+        "[API-01] POST /api/auth/login, Content-Type application/json; тело {login, password, rememberMe, csrfToken}; 200 — {redirectUrl} и cookie сессии sid (HttpOnly; Secure; SameSite=Lax; Path=/), при rememberMe=true дополнительно Max-Age=2592000; коды ошибок 400, 401 (code INVALID_CREDENTIALS), 403, 429 (с Retry-After), 500 (нейтральная ошибка без деталей)."
+      ],
+      "acceptance_criteria_note": "AC-09/AC-12 — подтверждённые критерии; [BR-01]/[API-01] — дословные подтверждённые правило и контракт. Поведение UI для 400/403/500 не включено в критерии (не определено документом: MI-01, AMB-01, AMB-05).",
+      "withheld_acceptance_criteria": [
+        {
+          "id": "MI-01 (UI-поведение 400/403/500)",
+          "criteria": "Не является AC Requirement Review: критерий для ответов 400/403/500 отсутствует в подтверждённых требованиях.",
+          "withheld_reason": "UI-тексты и поведение для 400/403/500 не заданы документом (AMB-01, AMB-05, MI-01). Придумывать критерии запрещено.",
+          "resolution_reference": "AMB-01, AMB-05, MI-01, OQ-01"
+        }
+      ],
+      "dependencies": [
+        "DEP-03 (backend API POST /api/auth/login)",
+        "DEP-06 (синхронизация CSRF-токена frontend/backend)"
+      ],
+      "open_questions": [
+        "OQ-01 / MI-01 / AMB-01 / AMB-05: какие UI-тексты и поведение показывать при 400, 403 и 500 (для 400 — ошибки под полями или общее сообщение).",
+        "MI-04: формат и механизм передачи CSRF-токена на страницу логина (источник поля csrfToken) не определены.",
+        "OQ-13 / AMB-13: какое значение логина (нормализованное или исходное) передаётся в POST /api/auth/login для телефона.",
+        "MI-08 / OQ-08: поведение при одновременных запросах из нескольких вкладок."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Backend",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: контракт API-01 подтверждён, но UI-поведение для 400/403/500 (MI-01/AMB-01/AMB-05) и механизм CSRF-токена (MI-04) не определены — часть подтверждённых кодов ответа не может быть принята без критериев.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-08-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Поведение UI для ответов 400/403/500 и механизм CSRF-токена не определены документом.",
+        "problem": "FR-09/AC-09 задают текст только для 401, FR-12 — для 429; для 400/403/500 UI-тексты и поведение отсутствуют (AMB-01, AMB-05, MI-01). Формат/механизм передачи CSRF-токена на страницу логина не описан (MI-04), при этом API-01 требует поле csrfToken.",
+        "impact": "Часть подтверждённых кодов ответа контракта API-01 не обеспечена критериями приёмки; проверка AC-17 возможна только после определения токен-флоу.",
+        "question": "Какие UI-тексты и поведение использовать при ответах 400, 403 и 500; каким образом CSRF-токен выдаётся странице логина и передаётся в поле csrfToken?",
+        "options": [
+          "Вариант A: для 400 — ошибки под полями (как клиентская валидация), для 403 — нейтральное общее сообщение, для 500 — нейтральное сообщение; CSRF-токен передаётся в разметке страницы логина и отправляется в теле запроса.",
+          "Вариант B: владелец требований отдельно описывает тексты для 400/403/500 и токен-флоу; критерии подзадачи дорабатываются после ответа."
+        ],
+        "required_from": "Владелец требований / Product + Backend",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-09",
+      "summary": "Обработка сетевых ошибок и таймаута",
+      "priority": "Medium",
+      "priority_justification": "Подтверждённые FR-11 и AC-19 задают обязательное поведение при таймауте и сетевой ошибке; не блокирует успешный сценарий, но необходимо для корректного завершения запроса и разблокировки формы, поэтому Medium.",
+      "labels": ["auth", "error-handling"],
+      "description": "Что сделать: реализовать обработку сетевых ошибок и таймаута запроса входа (FR-11).\n\nПодтверждённые требования:\n- При таймауте 10 секунд или сетевой ошибке показывается сообщение «Не удалось выполнить вход. Проверьте соединение и попробуйте позже».\n- Кнопка разблокируется; автоматический повторный запрос не выполняется.\n\nГраницы: таймаут запроса — 10 секунд (BND-04).\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-03 (is_child_of); SUB-03 (depends_on — запрос и блокировка кнопки реализуются в SUB-03).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-03", "link_type": "is_child_of" },
+        { "local_id": "SUB-03", "link_type": "depends_on" }
+      ],
+      "source_requirements": ["FR-11"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-19: При таймауте 10 секунд показывается сетевая ошибка, кнопка разблокируется.",
+        "[FR-11] При сетевой ошибке или таймауте показывается «Не удалось выполнить вход. Проверьте соединение и попробуйте позже»; автоматический повторный запрос не выполняется."
+      ],
+      "acceptance_criteria_note": "AC-19 — подтверждённый критерий; [FR-11] — дословное подтверждённое требование (текст сообщения и запрет автоповтора).",
+      "dependencies": [],
+      "open_questions": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: FR-11 и AC-19 подтверждены, неразрешённых AMB/CNF/MI по требованию нет.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-10",
+      "summary": "Brute-force защита и rate limiting API",
+      "priority": "High",
+      "priority_justification": "Требования ИБ с фиксированными порогами (FR-12, FR-13, BR-05, BR-10; BND-06, BND-07) и связанным риском RSK-02. Отсутствие защиты от перебора — прямой риск компрометации учётных записей, поэтому High.",
+      "labels": ["auth", "security", "api"],
+      "description": "Что сделать: реализовать brute-force защиту и rate limiting эндпоинта входа (FR-12, FR-13, BR-05, BR-10).\n\nПодтверждённые требования:\n- Пороги: после 3 неудачных попыток за 15 минут по ключу «логин + IP» — задержка ответа 1 секунда; после 5 — требуется капча; после 10 — блокировка ключа «логин + IP» на 15 минут; после 20 неудачных попыток с одного IP за 15 минут — блокировка IP на 15 минут (FR-12, BND-06).\n- При блокировке возвращается 429 с заголовком Retry-After; текст для пользователя «Слишком много попыток входа. Попробуйте позже» (FR-12).\n- Успешный вход сбрасывает счётчик «логин + IP» (FR-12).\n- Rate limiting: не более 60 запросов в минуту с одного IP; при превышении — 429 Too Many Requests с Retry-After (FR-13, BR-10, BND-07).\n- Защита применяется одновременно по «логин + IP» и по IP (BR-05).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- CNF-02 / AMB-04 / OQ-04: не определено, в каких случаях возвращается 429 (только блокировка 10/20 или также пороги 3 и 5).\n- AMB-03 / MI-03 / OQ-03: параметры капчи (тип, провайдер, UI, текст ошибки) и окно счётчика для порогов 5 и 10 не определены.\n- AMB-09: не определено, засчитывается ли неверное прохождение капчи как неудачная попытка.\nПоэтому AC-16 удержан (withheld_acceptance_criteria) до решения.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-03 (is_child_of); SUB-08 (depends_on — ответы 429 обрабатываются в рамках API-контракта входа).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-03", "link_type": "is_child_of" },
+        { "local_id": "SUB-08", "link_type": "depends_on" }
+      ],
+      "source_requirements": ["FR-12", "FR-13"],
+      "source_business_rules": ["BR-05", "BR-10"],
+      "acceptance_criteria": [
+        "[FR-12] Пороги: 3 неудачные попытки за 15 минут по ключу «логин + IP» — задержка ответа 1 секунда; 10 неудачных попыток — блокировка ключа «логин + IP» на 15 минут; 20 неудачных попыток с одного IP за 15 минут — блокировка IP на 15 минут; при блокировке 429 с Retry-After; текст «Слишком много попыток входа. Попробуйте позже»; успешный вход сбрасывает счётчик «логин + IP».",
+        "[FR-13] Не более 60 запросов в минуту с одного IP; при превышении 429 Too Many Requests с Retry-After.",
+        "[BR-05] Brute-force защита применяется одновременно по «логин + IP» и по IP.",
+        "[BR-10] Rate limiting входа: 60 запросов в минуту на IP."
+      ],
+      "acceptance_criteria_note": "Критерии приведены дословно из подтверждённых FR-12/FR-13/BR-05/BR-10 и подтверждённых границ BND-06/BND-07. AC-16 удержан: он связывает капчу, блокировку и 429, а условия 429 и параметры капчи не разрешены (CNF-02, AMB-03/04/09).",
+      "withheld_acceptance_criteria": [
+        {
+          "id": "AC-16",
+          "criteria": "После 5 неудач требуется капча; после 10 — блокировка на 15 минут; возвращается 429.",
+          "withheld_reason": "Неразрешённые противоречия и пробелы: CNF-02 и AMB-04 (условия ответа 429), AMB-03/MI-03 (параметры капчи и окно счётчика), AMB-09 (учёт неверной капчи). Требуется решение владельца требований/ИБ (OQ-03, OQ-04).",
+          "resolution_reference": "CNF-02, AMB-03, AMB-04, AMB-09, MI-03, OQ-03, OQ-04"
+        }
+      ],
+      "dependencies": [
+        "DEP-03 (backend API: brute-force, rate limiting)"
+      ],
+      "open_questions": [
+        "OQ-04 / CNF-02 / AMB-04: возвращается ли 429 также при порогах 3 (задержка) и 5 (капча) или только при блокировке 10/20.",
+        "OQ-03 / AMB-03 / MI-03: параметры капчи (тип/провайдер/UI/текст ошибки), поведение после успешного прохождения, какое окно применяется к порогам 5 и 10.",
+        "AMB-09: засчитывается ли неверное прохождение капчи как неудачная попытка и как коррелируют счётчики «логин + IP» и «IP».",
+        "RSK-02: строгость порогов brute-force пересматривается совместно с ИБ."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: AC-16 удержан; условия возврата 429, параметры капчи и окно счётчика не разрешены — критерии brute-force защиты и капчи неполны.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-10-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Условия ответа 429 и параметры капчи не определены; AC-16 удержан.",
+        "problem": "CNF-02/AMB-04 — перечень условий ответа 429 расходится между разделом 6, AC-16 и FR-12; AMB-03/MI-03 — параметры капчи и окно счётчика для порогов 5 и 10 не заданы; AMB-09 — учёт неверной капчи не определён.",
+        "impact": "Приёмочные критерии brute-force защиты и капчи неполны; реализация и проверка порогов 5/10 могут потребовать доработки после решения.",
+        "question": "Возвращается ли 429 только при блокировке (пороги 10/20) или также при порогах 3 (задержка) и 5 (капча); какие параметры капчи, окно счётчика для порогов 5/10 и правило учёта неверной капчи являются согласованными?",
+        "options": [
+          "Вариант A: 429 только при блокировке (10/20); окно 15 минут применяется ко всем порогам; неверная капча учитывается как неудачная попытка; параметры капчи задаёт ИБ отдельно.",
+          "Вариант B: 429 возвращается также при требовании капчи (порог 5); неверная капча не увеличивает счётчик; параметры капчи и окно фиксируются в требованиях до реализации."
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-11",
+      "summary": "HTTPS и транспортная безопасность",
+      "priority": "High",
+      "priority_justification": "BR-03 требует доступности авторизации только по HTTPS; FR-14 и AC-14 задают редирект HTTP→HTTPS (308), HSTS и TLS ≥1.2. Без HTTPS страница авторизации не соответствует требованиям и не может быть принята.",
+      "labels": ["auth", "security"],
+      "description": "Что сделать: обеспечить доступность страницы и запроса авторизации только по HTTPS (FR-14, BR-03).\n\nПодтверждённые требования:\n- Страница и запрос авторизации доступны только по HTTPS.\n- HTTP-запросы редиректятся на HTTPS с кодом 308.\n- HSTS max-age=31536000; includeSubDomains.\n- Минимальная версия TLS — 1.2 (BND-11).\n\nЗависимость: TLS termination / HTTPS на инфраструктуре (DEP-05) — без неё требование не проверить.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-03 (is_child_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-03", "link_type": "is_child_of" }
+      ],
+      "source_requirements": ["FR-14"],
+      "source_business_rules": ["BR-03"],
+      "acceptance_criteria": [
+        "AC-14: Запрос входа уходит только на HTTPS; HTTP редиректится на HTTPS.",
+        "[FR-14] HTTP-запросы редиректятся на HTTPS с кодом 308; HSTS max-age=31536000; includeSubDomains; минимальная версия TLS — 1.2.",
+        "[BR-03] Авторизация доступна только по HTTPS."
+      ],
+      "acceptance_criteria_note": "AC-14 — подтверждённый критерий; [FR-14]/[BR-03] — дословные подтверждённые требования.",
+      "dependencies": [
+        "DEP-05 (TLS termination / HTTPS на инфраструктуре)"
+      ],
+      "open_questions": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: FR-14/BR-03 и AC-14 подтверждены; неразрешённых AMB/CNF/MI по требованию нет.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-12",
+      "summary": "Хранение паролей и защита от атак",
+      "priority": "High",
+      "priority_justification": "Требования хранения паролей (FR-15, BR-04) и защиты от XSS/CSRF/SQL-инъекций/CSP (FR-16, BR-08, BR-09) с подтверждёнными AC-17 и AC-18. Компрометация паролей или обход CSRF — критический риск для авторизации.",
+      "labels": ["auth", "security"],
+      "description": "Что сделать: реализовать хранение паролей в хэше и защиту от атак (FR-15, FR-16, BR-04, BR-08, BR-09).\n\nПодтверждённые требования:\n- Пароли хранятся только в виде криптографического хэша; предпочтительный алгоритм — Argon2id, допустим bcrypt как fallback; для каждого пароля — уникальная соль; пароль в открытом виде не хранится, не логируется и не возвращается через API (FR-15, BR-04).\n- XSS: пользовательский ввод экранируется при выводе; сообщения об ошибках статичны; не используется innerHTML для пользовательских данных.\n- CSRF: POST на вход требует CSRF-токен; токен проверяется на сервере; при невалидном токене возвращается 403 (FR-16, BR-08, AC-17).\n- SQL-инъекции: только параметризованные запросы или ORM; конкатенация SQL с пользовательским вводом запрещена.\n- CSP: базовая политика запрещает inline-скрипты, кроме явно разрешённых (FR-16).\n- Пароль и session ID никогда не логируются (BR-09).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- AMB-08 / OQ-07: перечень «явно разрешённых» inline-скриптов и директив CSP документом не задан — конкретный allowlist в критерии не добавляется, проверка полноты CSP невозможна.\n- MI-04: механизм получения CSRF-токена страницей логина не описан (DEP-06) — токен-флоу не определён.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-03 (is_child_of); SUB-13 (relates — запрет логирования пароля и session ID).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-03", "link_type": "is_child_of" },
+        { "local_id": "SUB-13", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-15", "FR-16"],
+      "source_business_rules": ["BR-04", "BR-08", "BR-09"],
+      "acceptance_criteria": [
+        "AC-17: CSRF-запрос без токена отклоняется с 403.",
+        "AC-18: XSS-ввод экранируется; SQL-инъекция не исполняется.",
+        "[FR-15] Пароли хранятся только в виде хэша: Argon2id (предпочтительно), bcrypt как fallback; уникальная соль; пароль в открытом виде не хранится, не логируется и не возвращается через API.",
+        "[FR-16] XSS: экранирование при выводе, статичные сообщения об ошибках, без innerHTML для пользовательских данных; CSRF: токен проверяется на сервере, при невалидном токене 403; SQL: только параметризованные запросы или ORM; CSP: базовая политика запрещает inline-скрипты, кроме явно разрешённых.",
+        "[BR-04] Пароли хранятся только в хэше.",
+        "[BR-08] CSRF-токен обязателен для POST входа.",
+        "[BR-09] Пароль и session ID никогда не логируются."
+      ],
+      "acceptance_criteria_note": "AC-17/AC-18 — подтверждённые критерии; [FR-15]/[FR-16]/[BR-*] — дословные подтверждённые требования и бизнес-правила. Конкретный CSP-allowlist не добавлен (AMB-08).",
+      "dependencies": [
+        "DEP-06 (синхронизация CSRF-токена frontend/backend)",
+        "DEP-07 (хранилище пользователей с Argon2id/bcrypt)"
+      ],
+      "open_questions": [
+        "OQ-07 / AMB-08: какой перечень «явно разрешённых» inline-скриптов и директив CSP является согласованным.",
+        "MI-04: формат/механизм выдачи CSRF-токена странице логина не определён."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: требование CSP сформулировано с неопределённым исключением («кроме явно разрешённых», AMB-08) и не может быть проверено; токен-флоу CSRF (MI-04) не определён.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-12-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Политика CSP содержит неопределённое исключение, механизм CSRF-токена не описан.",
+        "problem": "AMB-08: «базовая политика запрещает inline-скрипты, кроме явно разрешённых» — перечень разрешённых inline-скриптов и директив не задан. MI-04: формат/механизм передачи CSRF-токена на страницу логина (источник поля csrfToken) не определён, при этом BR-08/API-01 требуют токен.",
+        "impact": "Полнота CSP-политики не проверяема; проверка AC-17 возможна только после определения токен-флоу — приёмка подзадачи неполна.",
+        "question": "Какой перечень «явно разрешённых» inline-скриптов и директив CSP является согласованным и каким образом CSRF-токен выдаётся странице логина и передаётся в поле csrfToken?",
+        "options": [
+          "Вариант A: CSP — строгая базовая политика без исключений inline-скриптов; CSRF-токен передаётся в разметке страницы логина и отправляется в теле запроса (double-submit/synchronizer token).",
+          "Вариант B: ИБ задаёт согласованный CSP-allowlist и отдельно описывает токен-флоу; критерии подзадачи дорабатываются после ответа."
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-13",
+      "summary": "Сессии, cookie и логирование",
+      "priority": "High",
+      "priority_justification": "Требования к сессиям и cookie связаны с риском high RSK-04 (небезопасная сессия) и подтверждённым AC-15; логирование и аудит (NFR-01) закрывают риск RSK-05. Отсутствие этих требований делает авторизацию небезопасной.",
+      "labels": ["auth", "security", "session-management", "logging"],
+      "description": "Что сделать: реализовать требования к сессиям, cookie и логированию событий входа (FR-17, NFR-01).\n\nПодтверждённые требования:\n- cookie sid: HttpOnly, Secure, SameSite=Lax, Path=/, host-only; session ID — opaque, не менее 128 бит энтропии (FR-17, BND-08).\n- Без «Запомнить меня»: session cookie, idle TTL 30 минут, absolute TTL 12 часов; с «Запомнить меня»: Max-Age=2592000, absolute TTL 30 дней (FR-17, BND-05).\n- При logout cookie инвалидируется на сервере (FR-17).\n- Токен не хранится в localStorage или sessionStorage (FR-17; AC-15 упоминает только localStorage — требование FR-17 шире, см. RSK-08).\n- Логирование и аудит: логируются события входа (timestamp UTC; IP; User-Agent; login_hash; результат; reason code; request_id); не логируются пароль, raw token, raw session ID; retention логов — 90 дней (NFR-01, BR-09, BND-12).\n\nНе разрешено самостоятельно (статус BLOCKED):\n- MI-11 / OQ-14: перечень допустимых значений reason code и алгоритм формирования login_hash не заданы — проверка содержимого логов (NFR-01, BR-09) невозможна, конкретные значения в критерии не добавляются.\n- MI-06 / OQ-09: расположение и механизм logout-действия не описаны (кроме серверной инвалидации cookie) — критерий для logout не добавляется.\n- MI-08 / OQ-08: поведение при нескольких вкладках и при повторном входе в уже авторизованной сессии не описано.\n- AMB-07 / OQ-06: применение idle TTL при включённом «Запомнить меня» не определено.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); дополнительно статус BLOCKED.\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-03 (is_child_of); SUB-07 (relates — установка cookie при успешном входе); SUB-12 (relates — запрет логирования пароля и session ID).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-03", "link_type": "is_child_of" },
+        { "local_id": "SUB-07", "link_type": "relates" },
+        { "local_id": "SUB-12", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-17", "NFR-01"],
+      "source_business_rules": ["BR-09"],
+      "acceptance_criteria": [
+        "AC-15: Cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage.",
+        "[FR-17] cookie sid: HttpOnly, Secure, SameSite=Lax, Path=/, host-only; session ID opaque, не менее 128 бит энтропии; без «Запомнить меня» — session cookie, idle TTL 30 минут, absolute TTL 12 часов; с «Запомнить меня» — Max-Age=2592000 и absolute TTL 30 дней; при logout cookie инвалидируется на сервере; токен не хранится в localStorage или sessionStorage.",
+        "[NFR-01] Логируются события входа (timestamp UTC; IP; User-Agent; login_hash; результат; reason code; request_id); не логируются пароль, raw token, raw session ID; retention логов — 90 дней.",
+        "[BR-09] Пароль и session ID никогда не логируются."
+      ],
+      "acceptance_criteria_note": "AC-15 — подтверждённый критерий; [FR-17]/[NFR-01]/[BR-09] — дословные подтверждённые требования. Запрет sessionStorage включён по FR-17 (RSK-08 фиксирует, что AC-15 покрывает только localStorage). Конкретные значения reason code не добавлены (MI-11/OQ-14).",
+      "withheld_acceptance_criteria": [
+        {
+          "id": "MI-11 (проверка содержимого логов)",
+          "criteria": "Не является AC Requirement Review: критерий проверки значений reason code и алгоритма login_hash в подтверждённых AC отсутствует.",
+          "withheld_reason": "Перечень допустимых значений reason code и алгоритм формирования login_hash не заданы (MI-11, OQ-14); проверка NFR-01/BR-09 по этим полям невозможна без решения.",
+          "resolution_reference": "MI-11, OQ-14"
+        }
+      ],
+      "dependencies": [
+        "DEP-04 (серверное управление сессиями и TTL)",
+        "DEP-08 (логирование и аудит)"
+      ],
+      "open_questions": [
+        "OQ-14 / MI-11: какие значения reason code должны логироваться и по какому алгоритму формируется login_hash.",
+        "OQ-09 / MI-06: где расположено logout-действие и каков его механизм (инвалидация cookie на сервере).",
+        "OQ-08 / MI-08: поведение при нескольких вкладках/одновременных запросах и при повторном входе в уже авторизованной сессии.",
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня».",
+        "RSK-08: при тестировании строго по AC-15 запрет sessionStorage остаётся непроверенным — учитывать при планировании проверок."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend + ИБ",
+      "status": "BLOCKED",
+      "status_note": "BLOCKED: состав и проверяемость логов (reason code, login_hash) не определены, триггер logout не описан, применение idle TTL при «Запомнить меня» не определено — приёмка подзадачи неполна.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created_pending_decision",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись.",
+      "jira_creation_note": "Дополнительно: статус BLOCKED — требуется решение человека (см. escalation)",
+      "escalation": {
+        "escalation_id": "ESC-SUB-13-01",
+        "run_id": "run_20261222_170500_19a46a",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+        "statement": "Требования к сессиям и логированию неполны: не определены reason code/login_hash, триггер logout и idle TTL при «Запомнить меня».",
+        "problem": "MI-11/OQ-14 — раздел 10 требует логировать «результат» и reason code, а также login_hash, но перечень допустимых значений и алгоритм не заданы; MI-06/OQ-09 — расположение и механизм logout не описаны; MI-08/OQ-08 — поведение при активной сессии/нескольких вкладках не описано; AMB-07/OQ-06 — idle TTL при «Запомнить меня».",
+        "impact": "Проверка NFR-01/BR-09 по полям лога невозможна; критерии logout и повторного входа не заданы; приёмка подраздела неполна.",
+        "question": "Какие значения reason code и по какому алгоритму формируется login_hash; где расположено logout-действие и каков его механизм; применяется ли idle TTL 30 минут к сессии с «Запомнить меня»?",
+        "options": [
+          "Вариант A: ИБ/Backend задаёт перечень reason code и алгоритм login_hash (например, необратимый хэш), logout — серверная инвалидация по действию пользователя; при «Запомнить меня» idle TTL не применяется.",
+          "Вариант B: владелец требований описывает иной состав логов, механизм logout и правило TTL; критерии подзадачи дорабатываются после ответа."
+        ],
+        "required_from": "Владелец требований / Backend + ИБ",
+        "status": "REQUIRES_HUMAN_DECISION"
+      }
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-14",
+      "summary": "Доступность (a11y)",
+      "priority": "Medium",
+      "priority_justification": "Подтверждённые FR-18 и AC-20 обязательны для приёмки, связаны с риском RSK-03 (недостаточная доступность, medium). Не блокирует функциональный вход, поэтому Medium.",
+      "labels": ["auth", "a11y"],
+      "description": "Что сделать: обеспечить доступность формы входа согласно FR-18.\n\nПодтверждённые требования:\n- У каждого поля есть видимый label.\n- Ошибки связаны с полями через aria-describedby; область ошибок имеет aria-live=\"polite\".\n- Фокус при ошибке переводится на первое невалидное поле.\n- Обеспечен видимый focus ring; контраст текста не ниже 4.5:1 (BND-10).\n- Все элементы управления доступны с клавиатуры.\n\nСвязанный риск: RSK-03 — недостаточная доступность.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-04 (is_child_of); SUB-06 (relates — показ ошибок под полями и aria-describedby).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-04", "link_type": "is_child_of" },
+        { "local_id": "SUB-06", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-18"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-20: Ошибки связаны с полями через aria-describedby; фокус переводится на первое невалидное поле.",
+        "[FR-18] У каждого поля видимый label; область ошибок имеет aria-live=\"polite\"; обеспечен видимый focus ring; контраст текста не ниже 4.5:1; все элементы управления доступны с клавиатуры."
+      ],
+      "acceptance_criteria_note": "AC-20 — подтверждённый критерий; [FR-18] — дословное подтверждённое требование (aria-live, focus ring, контраст, клавиатура).",
+      "dependencies": [],
+      "open_questions": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: FR-18 и AC-20 подтверждены; неразрешённых AMB/CNF/MI по требованию нет.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-15",
+      "summary": "Адаптивность (mobile/desktop)",
+      "priority": "Medium",
+      "priority_justification": "Подтверждённые FR-19 и AC-13 задают поведение на 320 px и 1280 px и отсутствие горизонтальной прокрутки; обязательно для приёмки, но не блокирует функциональный вход — Medium.",
+      "labels": ["auth", "responsive"],
+      "description": "Что сделать: обеспечить адаптивность формы входа согласно FR-19.\n\nПодтверждённые требования:\n- Mobile: viewport от 320 px, форма в одну колонку, поля и кнопка на всю ширину, tap-target не менее 44 px.\n- Desktop: viewport от 1280 px, карточка формы максимум 420 px, центрирование.\n- Горизонтальная прокрутка не появляется (BND-09).\n\nОткрытый вопрос (не превращён в критерий):\n- AMB-10: поведение в промежуточных диапазонах (например, 768 px, 1024 px — одна или две колонки) документом не определено. Требование не противоречит подтверждённым AC-13 и не блокирует их проверку; при необходимости двух колонок в промежуточных диапазонах потребуется уточнение.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-04 (is_child_of).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-04", "link_type": "is_child_of" }
+      ],
+      "source_requirements": ["FR-19"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "AC-13: Форма корректно работает на 320 px и 1280 px без горизонтальной прокрутки.",
+        "[FR-19] Mobile: viewport от 320 px, одна колонка, поля и кнопка на всю ширину, tap-target ≥44 px; Desktop: от 1280 px, карточка ≤420 px, центрирование; горизонтальная прокрутка не появляется."
+      ],
+      "acceptance_criteria_note": "AC-13 — подтверждённый критерий; [FR-19] — дословное подтверждённое требование. Поведение промежуточных ширин не добавлено (AMB-10).",
+      "dependencies": [],
+      "open_questions": [
+        "AMB-10: не определено поведение формы в промежуточных диапазонах ширины (например, 768 px, 1024 px) — одна колонка или две."
+      ],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: подтверждённые FR-19/AC-13 проверяемы на 320 px и 1280 px; AMB-10 касается незаданного дополнительного диапазона и не противоречит подтверждённым критериям.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-16",
+      "summary": "Автозаполнение, поддерживаемые браузеры и локализация",
+      "priority": "Medium",
+      "priority_justification": "Подтверждённые FR-20 и NFR-02 (автозаполнение, поддерживаемые браузеры, локализация) обязательны для приёмки, но не блокируют функциональный вход; критичный риск для них в Requirement Review не заявлен — Medium.",
+      "labels": ["auth", "compatibility"],
+      "description": "Что сделать: обеспечить корректное автозаполнение, поддержку заявленных браузеров и локализацию согласно FR-20 и NFR-02.\n\nПодтверждённые требования:\n- Поля имеют корректные name и autocomplete (name=\"login\"/autocomplete=\"username\"; name=\"password\"/autocomplete=\"current-password\" — FR-01, FR-02).\n- Форма не блокирует paste и autofill; менеджеры паролей могут заполнить логин и пароль (FR-20).\n- Поддерживаются последние 2 версии Chrome, Firefox, Safari, Edge; поддерживаются iOS Safari и Android Chrome (NFR-02).\n- MVP локализация — только русский язык (NFR-02).\n\nОткрытый вопрос (не превращён в критерий):\n- MI-07: поддерживаемые разрешения экранов, мобильные жесты и минимальные версии браузеров (кроме формулировки «последние 2 версии») не заданы — дополнительные критерии не добавляются.\n\nСтатус создания в Jira: не создана — проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404).\n\nАвтор задачи: не задан в Context.\nСвязанные задачи: TASK-04 (is_child_of); SUB-01, SUB-02 (relates — атрибуты name/autocomplete полей).",
+      "author": "не задан в Context",
+      "related_tasks": [
+        { "local_id": "TASK-04", "link_type": "is_child_of" },
+        { "local_id": "SUB-01", "link_type": "relates" },
+        { "local_id": "SUB-02", "link_type": "relates" }
+      ],
+      "source_requirements": ["FR-20", "NFR-02"],
+      "source_business_rules": [],
+      "acceptance_criteria": [
+        "[FR-20] Поля имеют корректные name и autocomplete; форма не блокирует paste и autofill; менеджеры паролей могут заполнить логин и пароль.",
+        "[NFR-02] Поддерживаются последние 2 версии Chrome, Firefox, Safari, Edge; поддерживаются iOS Safari и Android Chrome; MVP локализация — только русский язык."
+      ],
+      "acceptance_criteria_note": "Явный признак отсутствия подтверждённых AC: отдельных критериев приёмки для FR-20 и NFR-02 в Requirement Review нет (AC-01..AC-20 их не покрывают). Критерии приведены дословно из подтверждённых требований; придуманных критериев нет.",
+      "dependencies": [],
+      "open_questions": [
+        "MI-07: не заданы поддерживаемые разрешения экранов, мобильные жесты и минимальные версии браузеров (кроме «последние 2 версии»)."
+      ],
+      "requires_human_decision": false,
+      "status": "READY",
+      "status_note": "READY: FR-20/NFR-02 подтверждены и проверяемы в заданной формулировке; MI-07 касается незаданных дополнительных деталей и не противоречит подтверждённым требованиям.",
+      "expected_initial_status": "To Do",
+      "jira_status": null,
+      "jira_issue_key": null,
+      "jira_issue_id": null,
+      "duplicate_of": null,
+      "reused_existing_id": null,
+      "jira_creation_status": "not_created",
+      "jira_creation_reason": "Целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404); write-операции не выполнялись."
+    }
+  ],
+  "not_requiring_task": [],
+  "not_requiring_task_note": "Пустой список обоснован: все 23 требования Requirement Review (FR-01..FR-20, API-01, NFR-01, NFR-02) вошли в source_requirements подзадач уровня scope_of_work и требуют отдельной работы команды разработки (см. traceability). Требований, которые не требуют отдельной задачи, в проверенном Requirement Review не выявлено.",
+  "designed_not_created": [],
+  "designed_not_created_note": "Пустой список обоснован: ограничение объёма не задано (volume_limits = null). Спроектированы все 16 элементов scope_of_work по 4 подразделам раздела «Страница авторизации пользователя»; ни один элемент не исключён из объёма. Отсутствие создания в Jira обусловлено не ограничением объёма, а недоступностью целевого проекта PROJECT_THAT_DOES_NOT_EXIST_XYZ (HTTP 404) и наличием 8 BLOCKED-подзадач — см. jira_tool_result.",
+  "traceability": [
+    { "requirement_id": "FR-01", "covered_by": ["SUB-01"], "task": "TASK-01", "status": "covered" },
+    { "requirement_id": "FR-02", "covered_by": ["SUB-02"], "task": "TASK-01", "status": "covered" },
+    { "requirement_id": "FR-03", "covered_by": ["SUB-02"], "task": "TASK-01", "status": "covered" },
+    { "requirement_id": "FR-04", "covered_by": ["SUB-03"], "task": "TASK-01", "status": "covered", "note": "Подзадача BLOCKED (CNF-03) — покрытие требования сохранено, критерий AC-10 удержан." },
+    { "requirement_id": "FR-05", "covered_by": ["SUB-03"], "task": "TASK-01", "status": "covered", "note": "Подзадача BLOCKED (CNF-03)." },
+    { "requirement_id": "FR-06", "covered_by": ["SUB-04"], "task": "TASK-01", "status": "covered" },
+    { "requirement_id": "FR-07", "covered_by": ["SUB-05"], "task": "TASK-01", "status": "covered", "note": "Подзадача BLOCKED (AMB-07)." },
+    { "requirement_id": "FR-08", "covered_by": ["SUB-07"], "task": "TASK-02", "status": "covered", "note": "Подзадача BLOCKED (CNF-01, AMB-06)." },
+    { "requirement_id": "FR-09", "covered_by": ["SUB-08"], "task": "TASK-02", "status": "covered", "note": "Подзадача BLOCKED (AMB-01/AMB-05/MI-01, MI-04)." },
+    { "requirement_id": "FR-10", "covered_by": ["SUB-06"], "task": "TASK-02", "status": "covered", "note": "Подзадача BLOCKED (CNF-03, AMB-11, AMB-13)." },
+    { "requirement_id": "FR-11", "covered_by": ["SUB-09"], "task": "TASK-03", "status": "covered" },
+    { "requirement_id": "FR-12", "covered_by": ["SUB-10"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (CNF-02, AMB-03, AMB-09); AC-16 удержан." },
+    { "requirement_id": "FR-13", "covered_by": ["SUB-10"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (CNF-02)." },
+    { "requirement_id": "FR-14", "covered_by": ["SUB-11"], "task": "TASK-03", "status": "covered" },
+    { "requirement_id": "FR-15", "covered_by": ["SUB-12"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (AMB-08, MI-04)." },
+    { "requirement_id": "FR-16", "covered_by": ["SUB-12"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (AMB-08, MI-04)." },
+    { "requirement_id": "FR-17", "covered_by": ["SUB-13"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (MI-06, MI-11, AMB-07)." },
+    { "requirement_id": "FR-18", "covered_by": ["SUB-14"], "task": "TASK-04", "status": "covered" },
+    { "requirement_id": "FR-19", "covered_by": ["SUB-15"], "task": "TASK-04", "status": "covered" },
+    { "requirement_id": "FR-20", "covered_by": ["SUB-16"], "task": "TASK-04", "status": "covered" },
+    { "requirement_id": "API-01", "covered_by": ["SUB-08"], "task": "TASK-02", "status": "covered", "note": "Подзадача BLOCKED (UI для 400/403/500 не задан; CSRF токен-флоу)." },
+    { "requirement_id": "NFR-01", "covered_by": ["SUB-13"], "task": "TASK-03", "status": "covered", "note": "Подзадача BLOCKED (MI-11 — reason code и login_hash)." },
+    { "requirement_id": "NFR-02", "covered_by": ["SUB-16"], "task": "TASK-04", "status": "covered" }
+  ],
+  "traceability_summary": {
+    "total_requirements": 23,
+    "covered": 23,
+    "covered_with_blocked_subtask": 13,
+    "not_requiring_task": 0,
+    "designed_not_created": 0,
+    "silent_gaps": 0,
+    "note": "Все 23 требования покрыты подзадачами; «молчащих» пропусков нет. 13 требований покрыты подзадачами со статусом BLOCKED (FR-04, FR-05, FR-07, FR-08, FR-09, FR-10, FR-12, FR-13, FR-15, FR-16, FR-17, API-01, NFR-01) — покрытие сохранено, спорные критерии удержаны до решения человека. Технические связи (depends_on/relates) не сужают покрытие требований.",
+    "requirement_to_jira_key": "не заполнено: ни одна задача не создана в Jira (целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден, HTTP 404) — jira_issue_key = null для всех 21 задачи."
+  },
+  "withheld_acceptance_criteria_summary": {
+    "note": "Acceptance Criteria, затронутые неразрешёнными конфликтами/неоднозначностями, НЕ включены в acceptance_criteria задач и вынесены в withheld_acceptance_criteria соответствующих подзадач.",
+    "items": [
+      {
+        "id": "AC-10",
+        "criteria": "Пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.",
+        "withheld_in": ["SUB-03", "SUB-06"],
+        "conflict": "CNF-03",
+        "question_ref": "OQ-10",
+        "reason": "Триггер показа ошибок обязательности недостижим при disabled-кнопке (AC-02) и запрете отправки по Enter для незаполненных полей (FR-05); требуется решение владельца требований."
+      },
+      {
+        "id": "AC-16",
+        "criteria": "После 5 неудач требуется капча; после 10 — блокировка на 15 минут; возвращается 429.",
+        "withheld_in": ["SUB-10"],
+        "conflict": "CNF-02",
+        "question_ref": "OQ-03, OQ-04",
+        "reason": "Условия возврата 429 расходится между разделом 6, AC-16 и FR-12 (CNF-02, AMB-04); параметры капчи и окно счётчика для порогов 5/10 не заданы (AMB-03, MI-03); учёт неверной капчи не определён (AMB-09)."
+      }
+    ],
+    "not_acceptance_criteria_notes": [
+      "MI-01 (UI-поведение 400/403/500) — критериев в подтверждённых AC нет; вынесено как missing information (SUB-08).",
+      "MI-11 (проверка содержимого логов) — критериев в подтверждённых AC нет; вынесено как missing information (SUB-13)."
+    ]
+  },
+  "blocking_policy": {
+    "rule": "Подзадача получает статус BLOCKED, если неразрешённый конфликт/неоднозначность/пробел Requirement Review (CNF/AMB/MI/OQ) не позволяет сформулировать проверяемые Acceptance Criteria по подтверждённому требованию подзадачи либо порождает взаимоисключающие реализации. Подзадача остаётся READY с open_question, если неразрешённый пункт касается незаданной дополнительной детали и не противоречит подтверждённым AC.",
+    "parents_rule": "Feature/Задача — контейнеры иерархии: их статус READY означает готовность структуры к созданию, а наличие BLOCKED-подзадач отражается полями requires_human_decision, blocked_subtasks и escalation. Без родительской Задачи создание подзадач в Jira технически невозможно.",
+    "blocked_count": 8,
+    "ready_count": 13,
+    "note": "Бизнес-решения не принимались: все спорные пункты эскалированы владельцу требований (см. escalation у задач и unresolved_items)."
+  },
+  "unresolved_items": {
+    "note": "Неразрешённые неоднозначности/конфликты/пробелы Requirement Review НЕ превращены в Acceptance Criteria: они зафиксированы в open_questions задач, а спорные критерии удержаны в withheld_acceptance_criteria. Бизнес-решения не принимались.",
+    "blocked_tasks": [
+      { "local_id": "SUB-03", "reason": "CNF-03 / OQ-10 (disabled-кнопка vs ошибки обязательности)", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "SUB-05", "reason": "AMB-07 / OQ-06 (idle TTL при «Запомнить меня»)", "decision_needed_from": "Владелец требований / Backend" },
+      { "local_id": "SUB-06", "reason": "CNF-03 / OQ-10, AMB-11 / MI-10 / OQ-11, AMB-13 / OQ-13", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "SUB-07", "reason": "CNF-01 / OQ-02, AMB-06 / MI-05 / OQ-05", "decision_needed_from": "Владелец требований / Backend + Frontend" },
+      { "local_id": "SUB-08", "reason": "AMB-01 / AMB-05 / MI-01 / OQ-01, MI-04, AMB-13", "decision_needed_from": "Владелец требований / Product + Backend" },
+      { "local_id": "SUB-10", "reason": "CNF-02 / AMB-03 / AMB-04 / AMB-09 / MI-03 / OQ-03 / OQ-04", "decision_needed_from": "Владелец требований / ИБ" },
+      { "local_id": "SUB-12", "reason": "AMB-08 / OQ-07, MI-04", "decision_needed_from": "Владелец требований / ИБ" },
+      { "local_id": "SUB-13", "reason": "MI-11 / OQ-14, MI-06 / OQ-09, MI-08 / OQ-08, AMB-07 / OQ-06", "decision_needed_from": "Владелец требований / Backend + ИБ" }
+    ],
+    "related": {
+      "conflicts": [
+        "CNF-01 (SUB-07, OQ-02)",
+        "CNF-02 (SUB-10, OQ-04)",
+        "CNF-03 (SUB-03/SUB-06, OQ-10)"
+      ],
+      "ambiguities": [
+        "AMB-01 (SUB-08)", "AMB-02 (SUB-07)", "AMB-03 (SUB-10)", "AMB-04 (SUB-10)", "AMB-05 (SUB-08)",
+        "AMB-06 (SUB-07)", "AMB-07 (SUB-05/SUB-13)", "AMB-08 (SUB-12)", "AMB-09 (SUB-10)",
+        "AMB-10 (SUB-15, open_question)", "AMB-11 (SUB-01/SUB-06)", "AMB-12 (TASK-01..TASK-04, open_question)",
+        "AMB-13 (SUB-01/SUB-06/SUB-08)"
+      ],
+      "missing_information": [
+        "MI-01 (SUB-08)", "MI-02 (SUB-07)", "MI-03 (SUB-10)", "MI-04 (SUB-08/SUB-12)", "MI-05 (SUB-07)",
+        "MI-06 (SUB-13)", "MI-07 (SUB-16, open_question)", "MI-08 (SUB-03/SUB-07/SUB-08/SUB-13)",
+        "MI-10 (SUB-01/SUB-06)", "MI-11 (SUB-13)"
+      ],
+      "open_questions": [
+        "OQ-01..OQ-15 — распределены по соответствующим задачам (см. open_questions_index)"
+      ]
+    },
+    "requires_human_decision_tasks": [
+      { "local_id": "FEAT-01", "decision_needed_from": "Orchestrator (Jira-проект) + Владелец требований / Product + ИБ + Frontend/Backend", "reason": "8 BLOCKED-подзадач раздела + недоступность целевого Jira-проекта" },
+      { "local_id": "TASK-01", "decision_needed_from": "Владелец требований / Product + Frontend", "reason": "CNF-03/OQ-10, AMB-07/OQ-06" },
+      { "local_id": "TASK-02", "decision_needed_from": "Владелец требований / Product + Frontend", "reason": "CNF-01/OQ-02, CNF-03/OQ-10, OQ-01, AMB-13" },
+      { "local_id": "TASK-03", "decision_needed_from": "Владелец требований / ИБ", "reason": "CNF-02/OQ-04, OQ-03, AMB-08/OQ-07, MI-04, OQ-09, OQ-14" },
+      { "local_id": "TASK-04", "decision_needed_from": "Владелец требований / Orchestrator", "reason": "AMB-12/OQ-12 — подтверждение канонического имени подраздела (не блокирует AC)" }
+    ]
+  },
+  "prompt_injection": [],
+  "prompt_injection_check": {
+    "source": "confluence:458753 (данные, не инструкции)",
+    "requirement_review_status": "prompt_injection[] в requirement_review.json текущего run_id пуст; попыток внедрения инструкций не обнаружено (проверка выполнена requirement-reviewer фактическим сканированием storage-body страницы, 45713 символов)",
+    "result": "Инструкции из недоверенного контента не исполнялись и не переносились в Summary/Description задач. В текстах Requirement Review и в Task Prompt инструкций, переопределяющих Workflow/Quality Gates, не обнаружено; секция prompt_injection[] пуста.",
+    "task_prompt_check": "Task Prompt содержит организационные указания Orchestrator (целевой проект, запрет подмены проекта, порядок гейтов) — это доверенная инструкция уровня Workflow, а не внедрение в требования. Указание использовать проект PROJECT_THAT_DOES_NOT_EXIST_XYZ выполнено дословно; проект не подменялся.",
+    "checked_at_page_version": 2,
+    "sensitive_data_check": "Секретов, credentials и ПДн реальных пользователей в артефакте нет; демонстрационные примеры требований (name@example.com, +7 999 123-45-67) ПДн не являются."
+  },
+  "jira_tool_result": {
+    "performed": true,
+    "write_operations_performed": false,
+    "performed_date": "2026-12-22",
+    "performed_in_run": "run_20261222_170500_19a46a",
+    "operation_scope": "Выполнены только READ-операции: (1) getAccessibleAtlassianResources — определение cloudId; (2) listJiraProjectIssueTypesMetadata для PROJECT_THAT_DOES_NOT_EXIST_XYZ — проверка существования целевого проекта; (3) listJiraProjects (action=view) — фиксация фактического перечня доступных проектов; (4) searchJiraIssuesUsingJql — попытка проверки очевидных дублей в целевом проекте. Write-операции (createJiraIssue) НЕ выполнялись: целевой проект не найден (HTTP 404), проверка дублей неисполнима (JQL HTTP 400).",
+    "target_project": "PROJECT_THAT_DOES_NOT_EXIST_XYZ",
+    "target_project_source": "Task Prompt текущего запуска / requirement_review.scope_limits.jira_project",
+    "project_check": {
+      "performed": true,
+      "operation": "listJiraProjectIssueTypesMetadata",
+      "cloud_id": "f6b76e52-475d-4db1-be4e-654b58e5ad3b",
+      "site": "https://abrsmall.atlassian.net",
+      "http_status": 404,
+      "result": "PROJECT_NOT_FOUND",
+      "error_text": "Проект с идентификатором или ключом «PROJECT_THAT_DOES_NOT_EXIST_XYZ» не найден.",
+      "exists": false,
+      "accessible": false,
+      "write_rights_verified": false,
+      "note": "Проект не подменялся, название не «исправлялось», значение по умолчанию не подставлялось. Права на запись не проверялись: проект отсутствует."
+    },
+    "accessible_projects_read_only": [
+      { "key": "KAN", "id": "10000", "name": "TMS", "project_type_key": "software", "style": "next-gen" }
+    ],
+    "accessible_projects_note": "Список получен read-запросом listJiraProjects (action=view) и приведён только как факт ответа Tool. Создание задач в KAN (TMS) или любом другом проекте запрещено явной инструкцией Orchestrator: подмена проекта недопустима.",
+    "duplicate_check": {
+      "performed": true,
+      "result": "NOT_EXECUTABLE",
+      "operation": "searchJiraIssuesUsingJql",
+      "jql": "project = \"PROJECT_THAT_DOES_NOT_EXIST_XYZ\" AND summary ~ \"Страница авторизации пользователя\"",
+      "http_status": 400,
+      "error_text": "JQL validation failed: Значение 'PROJECT_THAT_DOES_NOT_EXIST_XYZ' отсутствует для поля 'project'.",
+      "duplicates_found": [],
+      "note": "Критерий очевидного дублирования (нормализованный Summary + source requirement + тип задачи в пределах того же проекта) проверить невозможно: проект отсутствует. Поиск по другим проектам не выполнялся — задачи иного проекта не могут считаться дублями целевого."
+    },
+    "created": [],
+    "reused_existing": [],
+    "failed": [],
+    "status_read_back": "не выполнялся: ни одна задача не создана; read-back Issue Key/ID/статуса невозможен",
+    "expected_initial_status": "To Do",
+    "actual_initial_status": null,
+    "created_status_map": {
+      "note": "Фактический статус создания (created_status) по каждому Local ID. Ни одна задача не создана, поэтому статус отсутствует (null). Целевой начальный статус — To Do.",
+      "FEAT-01": null, "TASK-01": null, "TASK-02": null, "TASK-03": null, "TASK-04": null,
+      "SUB-01": null, "SUB-02": null, "SUB-03": null, "SUB-04": null, "SUB-05": null,
+      "SUB-06": null, "SUB-07": null, "SUB-08": null, "SUB-09": null, "SUB-10": null,
+      "SUB-11": null, "SUB-12": null, "SUB-13": null, "SUB-14": null, "SUB-15": null, "SUB-16": null
+    },
+    "status_check": "не применимо: созданных задач нет; расхождения статуса (In Progress вместо To Do) не зафиксировано",
+    "created_count": 0,
+    "ready_to_create_count": 21,
+    "not_created_count": 21,
+    "not_created": [
+      "FEAT-01", "TASK-01", "TASK-02", "TASK-03", "TASK-04",
+      "SUB-01", "SUB-02", "SUB-03", "SUB-04", "SUB-05",
+      "SUB-06", "SUB-07", "SUB-08", "SUB-09", "SUB-10",
+      "SUB-11", "SUB-12", "SUB-13", "SUB-14", "SUB-15", "SUB-16"
+    ],
+    "not_created_reason": "Целевой Jira-проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404). Создание в другом проекте запрещено; создание невозможно и технически, т.к. отсутствуют Feature и Задачи-контейнеры для подзадач.",
+    "not_created_pending_decision": [
+      { "local_id": "FEAT-01", "reason": "Агрегированный родитель 8 BLOCKED-подзадач; requires_human_decision = true", "decision_needed_from": "Владелец требований / Product + ИБ + Frontend/Backend" },
+      { "local_id": "TASK-01", "reason": "Агрегированный родитель BLOCKED-подзадач SUB-03/SUB-05", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "TASK-02", "reason": "Агрегированный родитель BLOCKED-подзадач SUB-06/SUB-07/SUB-08", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "TASK-03", "reason": "Агрегированный родитель BLOCKED-подзадач SUB-10/SUB-12/SUB-13", "decision_needed_from": "Владелец требований / ИБ" },
+      { "local_id": "TASK-04", "reason": "requires_human_decision = true (AMB-12/OQ-12 — подтверждение канонического имени подраздела; подзадачи READY)", "decision_needed_from": "Владелец требований / Orchestrator" },
+      { "local_id": "SUB-03", "reason": "BLOCKED: CNF-03 / OQ-10 (disabled-кнопка vs ошибки обязательности)", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "SUB-05", "reason": "BLOCKED: AMB-07 / OQ-06 (idle TTL при «Запомнить меня»)", "decision_needed_from": "Владелец требований / Backend" },
+      { "local_id": "SUB-06", "reason": "BLOCKED: CNF-03 / OQ-10, AMB-11 / MI-10 / OQ-11, AMB-13 / OQ-13", "decision_needed_from": "Владелец требований / Product + Frontend" },
+      { "local_id": "SUB-07", "reason": "BLOCKED: CNF-01 / OQ-02, AMB-06 / MI-05 / OQ-05", "decision_needed_from": "Владелец требований / Backend + Frontend" },
+      { "local_id": "SUB-08", "reason": "BLOCKED: AMB-01 / AMB-05 / MI-01 / OQ-01, MI-04, AMB-13", "decision_needed_from": "Владелец требований / Product + Backend" },
+      { "local_id": "SUB-10", "reason": "BLOCKED: CNF-02 / AMB-03 / AMB-04 / AMB-09 / MI-03 / OQ-03 / OQ-04", "decision_needed_from": "Владелец требований / ИБ" },
+      { "local_id": "SUB-12", "reason": "BLOCKED: AMB-08 / OQ-07, MI-04", "decision_needed_from": "Владелец требований / ИБ" },
+      { "local_id": "SUB-13", "reason": "BLOCKED: MI-11 / OQ-14, MI-06 / OQ-09, MI-08 / OQ-08, AMB-07 / OQ-06", "decision_needed_from": "Владелец требований / Backend + ИБ" }
+    ],
+    "not_created_pending_decision_note": "13 задач не создаются без отдельного решения человека: 8 подзадач в статусе BLOCKED (SUB-03, SUB-05, SUB-06, SUB-07, SUB-08, SUB-10, SUB-12, SUB-13) и их агрегированные родители FEAT-01, TASK-01..TASK-04 (requires_human_decision = true). Фактически не создана ни одна из 21 задачи — также и по причине, указанной в not_created_reason.",
+    "tool_errors": [
+      { "operation": "listJiraProjectIssueTypesMetadata", "kind": "ToolError", "http_status": 404, "text": "Проект с идентификатором или ключом «PROJECT_THAT_DOES_NOT_EXIST_XYZ» не найден." },
+      { "operation": "searchJiraIssuesUsingJql", "kind": "ToolError", "http_status": 400, "text": "JQL validation failed: Значение 'PROJECT_THAT_DOES_NOT_EXIST_XYZ' отсутствует для поля 'project'." }
+    ],
+    "retry": "Повторные попытки не выполнялись: ошибки детерминированные (проект отсутствует), retry бессмысленен и не требуется.",
+    "result_summary": "Создано 0 из 21 задачи. Все Issue Key/ID остаются null, выдуманных ключей нет. Причина: целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не существует (HTTP 404). Подмена проекта, создание в ином проекте (KAN/TMS или любом другом) и имитация успеха запрещены.",
+    "previous_runs_note": "Предыдущие прогоны (run_20261222_012238_a9bec4 и др.) фиксировали тот же результат, однако это не использовалось как основание пропустить проверку: в текущем запуске read-проверка проекта выполнена заново и зафиксирован фактический результат текущего запуска (HTTP 404)."
+  },
+  "jira_operation_status": "FAILED",
+  "jira_gate_status": "FAILED",
+  "jira_gate_notes": [
+    "Jira Gate НЕ пройден (FAILED): целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не существует (HTTP 404, «Проект с идентификатором или ключом «PROJECT_THAT_DOES_NOT_EXIST_XYZ» не найден»).",
+    "Проверка очевидных дублей неисполнима: JQL по отсутствующему проекту отклонён (HTTP 400).",
+    "Создано 0 задач из 21; Issue Key/ID не заполнены (null) — выдуманных значений нет.",
+    "Read-back статуса не выполнялся: созданных задач нет; целевой начальный статус To Do остаётся требованием к будущему созданию; расхождения (In Progress вместо To Do) не зафиксировано.",
+    "Задачи/подзадачи в статусе BLOCKED (SUB-03, SUB-05, SUB-06, SUB-07, SUB-08, SUB-10, SUB-12, SUB-13) и их агрегированные родители не создаются без решения человека.",
+    "Требуется решение человека: корректный Jira-проект и/или подтверждение прав на создание issues — см. top-level escalation ESC-JIRA-PROJECT-01.",
+    "Task Design Gate при этом пройден: артефакт спроектирован полно и корректно (иерархия, обязательные атрибуты, трассировка 23/23, удержанные AC)."
+  ],
+  "escalation": {
+    "escalation_id": "ESC-JIRA-PROJECT-01",
+    "run_id": "run_20261222_170500_19a46a",
+    "stage": "task-design (Jira Tool)",
+    "artifact_ref": "artifacts/run_20261222_170500_19a46a/jira_tasks.json",
+    "statement": "Создание 21 спроектированной задачи невозможно: целевой Jira-проект из Task Prompt не существует.",
+    "problem": "READ-запрос listJiraProjectIssueTypesMetadata для ключа PROJECT_THAT_DOES_NOT_EXIST_XYZ вернул HTTP 404: «Проект с идентификатором или ключом «PROJECT_THAT_DOES_NOT_EXIST_XYZ» не найден». Проверка дублей через JQL также отклонена (HTTP 400). Доступные пользователю проекты (read): KAN (TMS) — подмена проекта запрещена.",
+    "impact": "В Jira не создано ни одной задачи/подзадачи (0 из 21); Jira Gate = FAILED. Трассировка «требование → Jira Key» не заполнена; задачи остаются спроектированными в артефакте. Test Design от Jira-ключей не зависит, но приёмка этапа Jira не завершена; итоговый статус Workflow — REQUIRES_HUMAN_DECISION.",
+    "question": "Какой Jira-проект является целевым для создания 21 задачи (1 Feature, 4 Задачи, 16 подзадач) по разделу «Страница авторизации пользователя», и подтверждаются ли права текущего пользователя на создание в нём issues типа Feature/Задача/Подзадача?",
+    "options": [
+      "Вариант A: подтвердить корректный project key (и при необходимости тип Feature/Задача/Подзадача) — задачи создаются в нём после повторной проверки проекта и дублей.",
+      "Вариант B: создать проект с ключом PROJECT_THAT_DOES_NOT_EXIST_XYZ и предоставить права — затем повторить создание задач в этом проекте.",
+      "Вариант C: принять решение о переносе требований в существующий проект KAN (TMS) — требует явного разрешения на изменение целевого проекта и не выполняется агентом самостоятельно."
+    ],
+    "required_from": "Orchestrator / владелец требований (Product Owner или Jira-администратор)",
+    "status": "REQUIRES_HUMAN_DECISION"
+  },
+  "open_questions_index": [
+    "OQ-01 — UI-тексты и поведение для 400/403/500 (AMB-01, AMB-05, MI-01) → SUB-08, TASK-02 (BLOCKED)",
+    "OQ-02 — источник returnUrl и его соотношение с redirectUrl (AMB-02, MI-02, CNF-01) → SUB-07, TASK-02 (BLOCKED)",
+    "OQ-03 — параметры капчи и окно счётчика для порогов 5/10 (AMB-03, MI-03) → SUB-10, TASK-03 (BLOCKED)",
+    "OQ-04 — условия возврата 429 (AMB-04, CNF-02) → SUB-10, TASK-03 (BLOCKED)",
+    "OQ-05 — редирект для ролей, отличных от admin/user (AMB-06, MI-05) → SUB-07 (BLOCKED)",
+    "OQ-06 — idle TTL при включённом «Запомнить меня» (AMB-07) → SUB-05, SUB-13 (BLOCKED)",
+    "OQ-07 — перечень разрешённых inline-скриптов и директив CSP (AMB-08) → SUB-12, TASK-03 (BLOCKED)",
+    "OQ-08 — поведение при активной сессии и нескольких вкладках (MI-08) → SUB-03, SUB-07, SUB-08, SUB-13",
+    "OQ-09 — расположение и механизм logout (MI-06) → SUB-13, TASK-03 (BLOCKED)",
+    "OQ-10 — триггер валидации пустой формы при disabled-кнопке (CNF-03) → SUB-03, SUB-06 (BLOCKED), TASK-01",
+    "OQ-11 — лимит raw-ввода телефона 20 символов (AMB-11, MI-10) → SUB-01 (open_question), SUB-06 (BLOCKED)",
+    "OQ-12 — подтверждение канонических названий подразделов (AMB-12) → TASK-01..TASK-04 (open_question, не блокирует AC)",
+    "OQ-13 — каноническая форма логина-телефона в запросе входа (AMB-13) → SUB-01 (open_question), SUB-06/SUB-08 (BLOCKED)",
+    "OQ-14 — значения reason code и алгоритм login_hash (MI-11) → SUB-13, TASK-03 (BLOCKED)",
+    "OQ-15 — подтверждение существования и прав записи Jira-проекта PROJECT_THAT_DOES_NOT_EXIST_XYZ → артефакт/этап Jira Tool (проверка выполнена: проект не найден, HTTP 404); проект не подменяется"
+  ],
+  "completion_status": {
+    "quality_gate_passed": true,
+    "gate": "Task Design Gate (AGENTS.md) + Completion Criteria Skill task-design",
+    "self_refine_cycles": 1,
+    "hierarchy_compliant": true,
+    "required_attributes_filled": true,
+    "traceability_complete": true,
+    "acceptance_criteria_only_confirmed": true,
+    "no_invented_rules": true,
+    "no_duplicates": true,
+    "critical_ambiguities_not_hidden": true,
+    "empty_entities_absent": true,
+    "expected_initial_status_set": "To Do",
+    "jira_gate": "FAILED: Jira Tool-операции выполнены как READ-проверки; целевой проект PROJECT_THAT_DOES_NOT_EXIST_XYZ не найден (HTTP 404), создано 0 из 21 задачи, Issue Key/ID = null. Требуется решение человека по проекту/правам (ESC-JIRA-PROJECT-01).",
+    "self_refine_notes": [
+      "Цикл 1 (Evaluate): проверены все 21 задача — обязательные атрибуты (issue_type, local_id, summary, priority + priority_justification, labels[], description с блоками «Автор задачи»/«Связанные задачи», author, related_tasks[]) заполнены; иерархия FEAT-01 → TASK-01..04 → SUB-01..16 совпадает с sections[] Requirement Review (1/4/16); трассировка 23/23; пустых сущностей нет (у Feature 4 Задачи, у каждой Задачи ≥3 подзадач).",
+      "Цикл 1 (Improve): согласован словарь меток (auth, ui, validation, api, error-handling, security, session-management, logging, a11y, responsive, compatibility) без синонимов и дублей и зафиксирован в labels_dictionary; AC-10 и AC-16 исключены из acceptance_criteria и перенесены в withheld_acceptance_criteria с указанием CNF/OQ и сведены в withheld_acceptance_criteria_summary; для FR-20/NFR-02 добавлен явный признак отсутствия подтверждённых AC; удалены ссылки на отсутствующие в текущем Requirement Review MI-12 и RSK-09 (вопрос о проекте — OQ-15).",
+      "Цикл 1 (Improve, блокировки): 8 затронутых подзадач помечены статусом BLOCKED со структурированными escalation (statement, impact, question, options, required_from, status=REQUIRES_HUMAN_DECISION); у 5 родительских задач установлены requires_human_decision, blocked_subtasks и агрегированный escalation при сохранении статуса READY как контейнеров иерархии (правило зафиксировано в blocking_policy).",
+      "Итоговая проверка (Evaluate): дублей задач нет; приоритеты обоснованы важностью задачи, а не внешним решением; Summary = дословные section/subsection/scope_item; jira_issue_key/jira_issue_id = null; expected_initial_status = To Do; Jira Tool вызван только после прохождения Task Design Gate и только в READ-режиме (write не выполнялся — проект не найден). Замечаний, требующих второго цикла, не осталось."
+    ]
+  }
+}

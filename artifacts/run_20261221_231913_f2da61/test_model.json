@@ -1,0 +1,4480 @@
+{
+  "run_id": "run_20261221_231913_f2da61",
+  "artifact_type": "test_model",
+  "artifact_version": "1",
+  "created_at": "2026-12-21T23:52:00+00:00",
+  "produced_by": "test-designer subagent (Skill test-design)",
+  "source_artifact": "artifacts/run_20261221_231913_f2da61/requirement_review.json",
+  "source_requirement_review": "artifacts/run_20261221_231913_f2da61/requirement_review.json",
+  "source_requirement_review_status": "READY",
+  "source_jira_tasks_artifact": "artifacts/run_20261221_231913_f2da61/jira_tasks.json",
+  "qase_project": "DEMO",
+  "qase_project_source": "Task Prompt текущего запуска (Context): Qase-проект DEMO; значение по умолчанию не подставлялось",
+  "scope_notes": {
+    "volume_limits": null,
+    "volume_limits_note": "Ограничение объёма в Task Prompt НЕ задано. Спроектированы ТК для всех 23 требований (FR-01..FR-20, API-01, NFR-01, NFR-02); designed_not_created = [].",
+    "hierarchy": "Suite раздела «Страница авторизации пользователя» (= Jira Feature FEAT-01) → 4 дочерних Suite подразделов (= Jira Задачи TASK-01..TASK-04) → ТК. Каждый дочерний Suite содержит ТК; пустых сущностей нет.",
+    "subtask_tags": "Jira Issue Key подзадач на момент проектирования отсутствуют (создание задач идёт параллельно), поэтому в тегах ТК используются Local ID подзадач Jira (SUB-01..SUB-16) согласно jira_tasks.json.",
+    "blocked_scope": "Частично проверяемые сценарии (CNF-01, CNF-02, AMB-01..AMB-10, MI-01..MI-08) сформулированы только по подтверждённой части требований; непроверяемые без решения владельца требований части вынесены в excluded_blocked[] с вопросом человеку.",
+    "risk_based_note": "Risk-based ТК (type=risk-based, заголовок с префиксом RSK-xx) — проверки инвариантов по risks[] Requirement Review (RSK-01..RSK-07), а НЕ бизнес-требования. Их Expected Result сформулирован как проверка инварианта/риска."
+  },
+  "test_suites": [
+    {
+      "id": "LSUITE-SECTION-01",
+      "name": "Страница авторизации пользователя",
+      "description": "Suite раздела требований (одноимённо с разделом «Страница авторизации пользователя» и Jira Feature FEAT-01). Содержит 4 дочерних Suite подразделов, каждый — с ТК. Собственных ТК уровня раздела нет: все ТК размещены в дочерних Suite подразделов.",
+      "test_cases": [],
+      "child_suites": [
+        {
+          "id": "LSUITE-SUB-01",
+          "parent_suite_id": "LSUITE-SECTION-01",
+          "name": "UI форма входа",
+          "description": "Дочерний Suite подраздела «UI форма входа» (одноимённо с Jira Задачей TASK-01). ТК покрывают требования подзадач SUB-01..SUB-05.",
+          "test_cases": [
+            {
+              "case_number": "TM-01",
+              "local_id": "TC-UI-01",
+              "title": "Поле логина «Email или телефон»: видимая подпись, атрибуты и сохранение значения при ошибке",
+              "preconditions": [
+                "Страница авторизации открыта по HTTPS",
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Подготовлен тестовый пользователь с корректным email и паролем"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить подпись поля логина.",
+                  "expected_result": "У поля логина есть видимая подпись «Email или телефон»; placeholder (при наличии) не заменяет label."
+                },
+                {
+                  "action": "Проверить атрибуты поля логина в DOM.",
+                  "expected_result": "type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\"; на форме одно поле логина (не отдельные поля для email и телефона)."
+                },
+                {
+                  "action": "Ввести корректный логин и заведомо неверный пароль, отправить форму.",
+                  "expected_result": "Сервер возвращает 401; введённое значение поля логина не очищается и сохраняется в поле."
+                }
+              ],
+              "test_intent": "Позитивная проверка обязательных атрибутов поля логина и сохранения ввода при ошибке (FR-01, VR-04, AC-01).",
+              "tags": [
+                "SUB-01",
+                "FR-01",
+                "AC-01",
+                "VR-04",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-01",
+                "VR-04"
+              ],
+              "acceptance_criteria": [
+                "AC-01"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "52",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-02",
+              "local_id": "TC-UI-02",
+              "title": "Граница длины логина: 254 символа принимаются, 255-й не вводится",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известен корректный email тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести в поле логина значение длиной 254 символа.",
+                  "expected_result": "Значение принимается полностью (254 символа); ввод не блокируется."
+                },
+                {
+                  "action": "Попытаться ввести 255-й символ.",
+                  "expected_result": "Дополнительный символ не вводится: длина значения остаётся 254 символа (maxlength 254)."
+                },
+                {
+                  "action": "Вставить (paste) строку длиной более 254 символов.",
+                  "expected_result": "Значение обрезается до 254 символов; ошибки, зависания и потери отзывчивости страницы нет."
+                }
+              ],
+              "test_intent": "Boundary-проверка лимита длины логина (BND-01, FR-01) и меры против DoS длинными строками (RSK-07).",
+              "tags": [
+                "SUB-01",
+                "FR-01",
+                "VR-02",
+                "BND-01",
+                "RSK-07",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-01",
+                "VR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-07"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "53",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-03",
+              "local_id": "TC-UI-03",
+              "title": "Поле пароля: видимая подпись, скрытый ввод, атрибуты и кнопка показа/скрытия",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "В поле пароля введено тестовое значение"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить подпись, тип и атрибуты поля пароля.",
+                  "expected_result": "Видимая подпись «Пароль»; type=\"password\"; name=\"password\"; autocomplete=\"current-password\"."
+                },
+                {
+                  "action": "Ввести пароль и посмотреть отображение символов.",
+                  "expected_result": "Символы скрыты (точки/маркеры); значение пароля не отображается в открытом виде."
+                },
+                {
+                  "action": "Проверить наличие кнопки показа/скрытия рядом с полем.",
+                  "expected_result": "Рядом с полем пароля есть кнопка с иконкой глаза (type=\"button\"), предназначенная для переключения видимости (FR-03)."
+                }
+              ],
+              "test_intent": "Позитивная проверка обязательных атрибутов поля пароля (FR-02, AC-01).",
+              "tags": [
+                "SUB-02",
+                "FR-02",
+                "AC-01",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-02"
+              ],
+              "acceptance_criteria": [
+                "AC-01"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "54",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-04",
+              "local_id": "TC-UI-04",
+              "title": "Граница длины пароля 128 символов и допустимость Unicode-символов",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известен корректный логин тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести пароль длиной 128 символов (включая кириллицу и эмодзи) и попытаться добавить 129-й символ.",
+                  "expected_result": "128 символов принимаются, включая Unicode-символы; 129-й символ не вводится (maxlength 128)."
+                },
+                {
+                  "action": "Ввести пароль с Unicode-символами (кириллица, эмодзи, пробелы внутри) и отправить форму.",
+                  "expected_result": "Значение передаётся в запросе входа без искажений и без обрезки; ошибок кодировки нет."
+                },
+                {
+                  "action": "Проверить, что политика сложности пароля на входе не применяется (например, пароль из одних строчных букв).",
+                  "expected_result": "Клиентская проверка не отклоняет пароль по сложности: политика сложности относится к регистрации, а не к входу."
+                }
+              ],
+              "test_intent": "Boundary-проверка лимита и допустимых символов пароля (BND-03, VR-03), мера против DoS (RSK-07).",
+              "tags": [
+                "SUB-02",
+                "FR-02",
+                "VR-03",
+                "BND-03",
+                "RSK-07",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-02",
+                "VR-03"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-07"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "55",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-05",
+              "local_id": "TC-UI-05",
+              "title": "Показ/скрытие пароля: клик, клавиатура, aria-label/aria-pressed и сброс состояния при отправке",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "В поле пароля введено тестовое значение"
+              ],
+              "steps": [
+                {
+                  "action": "Нажать кнопку-глаз мышью.",
+                  "expected_result": "type поля меняется с password на text; пароль отображается открыто; aria-label = «Скрыть пароль»; aria-pressed=\"true\"."
+                },
+                {
+                  "action": "Повторно нажать кнопку-глаз.",
+                  "expected_result": "type возвращается в password; пароль скрыт; aria-label = «Показать пароль»; aria-pressed=\"false\"."
+                },
+                {
+                  "action": "Переключить кнопку с клавиатуры: Tab до кнопки, затем Enter, затем Space.",
+                  "expected_result": "Кнопка доступна с клавиатуры (type=\"button\"); Enter и Space переключают видимость так же, как клик."
+                },
+                {
+                  "action": "Оставить пароль в открытом состоянии и отправить форму.",
+                  "expected_result": "После отправки состояние сбрасывается в «скрыто»: type=password, aria-pressed=\"false\"."
+                }
+              ],
+              "test_intent": "Позитивная проверка переключателя видимости пароля и его доступности (FR-03, AC-05).",
+              "tags": [
+                "SUB-02",
+                "FR-03",
+                "AC-05",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-03"
+              ],
+              "acceptance_criteria": [
+                "AC-05"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "56",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-06",
+              "local_id": "TC-UI-06",
+              "title": "Значение пароля не выводится в сообщениях об ошибках и подсказках страницы",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известен существующий логин тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести логин и неверный пароль со спецсимволами, отправить форму.",
+                  "expected_result": "Показано сообщение «Неверный логин или пароль»; текст сообщения статичен и не содержит введённого пароля."
+                },
+                {
+                  "action": "Проверить все сообщения об ошибках и подсказки страницы (клиентская валидация, 401, сетевая ошибка).",
+                  "expected_result": "Ни одно сообщение и ни одна подсказка не содержат значения пароля; в DOM нет атрибутов (title/aria-label/значения скрытых полей) с паролем."
+                }
+              ],
+              "test_intent": "Негативная проверка запрета вывода пароля в сообщениях об ошибках (FR-02, BR-04 в части «пароль не выводится»).",
+              "tags": [
+                "SUB-02",
+                "FR-02",
+                "BR-04",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-02",
+                "BR-04"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "57",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-07",
+              "local_id": "TC-UI-07",
+              "title": "Кнопка «Войти»: disabled при пустом поле, активна при заполненных полях",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Backend POST /api/auth/login доступен (DEP-03)"
+              ],
+              "steps": [
+                {
+                  "action": "Открыть страницу с пустыми полями и проверить кнопку.",
+                  "expected_result": "Кнопка «Войти» disabled; текст кнопки «Войти»."
+                },
+                {
+                  "action": "Заполнить только поле логина.",
+                  "expected_result": "Кнопка остаётся disabled."
+                },
+                {
+                  "action": "Очистить логин и заполнить только поле пароля.",
+                  "expected_result": "Кнопка остаётся disabled."
+                },
+                {
+                  "action": "Заполнить оба поля, указав некорректный формат логина (например, «abc»).",
+                  "expected_result": "Кнопка активна: формат логина проверяется при отправке, а не при вводе."
+                }
+              ],
+              "test_intent": "Позитивная проверка условия доступности кнопки входа (FR-04, VR-05, AC-02).",
+              "tags": [
+                "SUB-03",
+                "FR-04",
+                "VR-05",
+                "AC-02",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-04",
+                "VR-05"
+              ],
+              "acceptance_criteria": [
+                "AC-02"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "58",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-08",
+              "local_id": "TC-UI-08",
+              "title": "Блокировка кнопки на время запроса: aria-busy, отсутствие повторных запросов, разблокировка по ответу и таймауту",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна эмуляция задержки ответа сервера и сетевого таймаута",
+                "Включён перехват сетевых запросов (DevTools/прокси)"
+              ],
+              "steps": [
+                {
+                  "action": "Заполнить оба поля и нажать «Войти» при эмуляции задержки ответа 5 секунд; несколько раз нажать кнопку повторно.",
+                  "expected_result": "Кнопка disabled на время запроса; aria-busy=\"true\"; в сети ровно один запрос POST /api/auth/login (повторные клики не создают запросов)."
+                },
+                {
+                  "action": "Дождаться ответа сервера (200 или 401).",
+                  "expected_result": "Кнопка разблокирована; aria-busy снят; повторная отправка возможна."
+                },
+                {
+                  "action": "Эмулировать отсутствие ответа более 10 секунд.",
+                  "expected_result": "По истечении 10 секунд запрос прекращается (таймаут), кнопка разблокирована, aria-busy снят."
+                }
+              ],
+              "test_intent": "Негативная проверка блокировки кнопки и защиты от повторной отправки (FR-04, VR-05, AC-03, BND-04).",
+              "tags": [
+                "SUB-03",
+                "FR-04",
+                "VR-05",
+                "AC-03",
+                "BND-04",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-04",
+                "VR-05"
+              ],
+              "acceptance_criteria": [
+                "AC-03"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "59",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-09",
+              "local_id": "TC-UI-09",
+              "title": "Отправка формы по Enter из любого поля без двойной отправки",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов",
+                "Известны корректные логин и пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Заполнить оба поля, установить фокус в поле логина и нажать Enter.",
+                  "expected_result": "Форма отправляется один раз: в сети ровно один POST /api/auth/login."
+                },
+                {
+                  "action": "Повторить отправку, установив фокус в поле пароля.",
+                  "expected_result": "Форма отправляется один раз; двойной отправки нет."
+                },
+                {
+                  "action": "Нажать Enter при пустом пароле.",
+                  "expected_result": "Отправка не выполняется (кнопка disabled / срабатывает клиентская валидация); запрос на сервер не уходит."
+                }
+              ],
+              "test_intent": "Позитивная проверка отправки по Enter (FR-05, AC-04).",
+              "tags": [
+                "SUB-03",
+                "FR-05",
+                "AC-04",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-05"
+              ],
+              "acceptance_criteria": [
+                "AC-04"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "60",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-10",
+              "local_id": "TC-UI-10",
+              "title": "Ссылки «Забыли пароль?» и «Зарегистрироваться»: цели переходов и доступность с клавиатуры",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Страницы /password-recovery и /registration доступны (DEP-01, DEP-02)"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить наличие, видимость и текст ссылок.",
+                  "expected_result": "На странице есть ссылки «Забыли пароль?» и «Зарегистрироваться»; текст понятный, ссылки видимы."
+                },
+                {
+                  "action": "Перейти к ссылке «Забыли пароль?» с клавиатуры (Tab → Enter).",
+                  "expected_result": "Выполняется переход на /password-recovery (same-origin)."
+                },
+                {
+                  "action": "Вернуться и активировать ссылку «Зарегистрироваться».",
+                  "expected_result": "Выполняется переход на /registration (same-origin)."
+                }
+              ],
+              "test_intent": "Позитивная проверка навигационных ссылок (FR-06, AC-06).",
+              "tags": [
+                "SUB-04",
+                "FR-06",
+                "AC-06",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-06"
+              ],
+              "acceptance_criteria": [
+                "AC-06"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "61",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-11",
+              "local_id": "TC-UI-11",
+              "title": "Опция «Запомнить меня»: подпись, выключенное по умолчанию состояние и продление сессии на 30 дней",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известны корректные логин и пароль тестового пользователя",
+                "Включён перехват сетевых запросов и заголовков ответа"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить чекбокс при загрузке страницы.",
+                  "expected_result": "Чекбокс с видимой подписью «Запомнить меня»; по умолчанию выключен."
+                },
+                {
+                  "action": "Включить чекбокс и выполнить вход с корректными данными.",
+                  "expected_result": "В запросе POST /api/auth/login передано rememberMe=true; сервер возвращает 200."
+                },
+                {
+                  "action": "Проверить Set-Cookie и серверную сессию.",
+                  "expected_result": "Cookie sid содержит Max-Age=2592000 (30 дней); серверная сессия имеет absolute TTL 30 дней (AC-07)."
+                }
+              ],
+              "test_intent": "Позитивная проверка опции «Запомнить меня» и продления сессии (FR-07, BR-02, AC-07).",
+              "tags": [
+                "SUB-05",
+                "FR-07",
+                "BR-02",
+                "AC-07",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-07",
+                "BR-02"
+              ],
+              "acceptance_criteria": [
+                "AC-07"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-07 / OQ-06: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» — не проверяется в этом ТК до решения владельца требований.",
+              "blocker": null,
+              "qase_id": "62",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            },
+            {
+              "case_number": "TM-12",
+              "local_id": "TC-RISK-01",
+              "title": "RSK-07 (risk-based): превышение лимитов длины не приводит к отправке запроса и ошибкам сервера",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Вставить в поле логина строку из 10 000 символов.",
+                  "expected_result": "Значение ограничивается 254 символами; страница остаётся отзывчивой, ошибок и зависания нет."
+                },
+                {
+                  "action": "Вставить в поле пароля строку из 10 000 символов.",
+                  "expected_result": "Значение ограничивается 128 символами; страница остаётся отзывчивой."
+                },
+                {
+                  "action": "Отправить форму с максимально допустимыми значениями (254 и 128 символов).",
+                  "expected_result": "Запрос уходит с длинами в пределах лимитов; сервер не возвращает 5xx и не разрывает соединение."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: система не допускает отправки значений сверх установленных лимитов длины (RSK-07; опирается на FR-01, FR-02, VR-03). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-01",
+                "SUB-02",
+                "FR-01",
+                "FR-02",
+                "RSK-07",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-01",
+                "FR-02",
+                "VR-03"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-07"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "63",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "29"
+            }
+          ],
+          "qase_suite_id": "29"
+        },
+        {
+          "id": "LSUITE-SUB-02",
+          "parent_suite_id": "LSUITE-SECTION-01",
+          "name": "Клиентская валидация и обработка ответов входа",
+          "description": "Дочерний Suite подраздела «Клиентская валидация и обработка ответов входа» (одноимённо с Jira Задачей TASK-02). ТК покрывают требования подзадач SUB-06..SUB-08.",
+          "test_cases": [
+            {
+              "case_number": "TM-13",
+              "local_id": "TC-VAL-01",
+              "title": "Пустая форма: ошибки «Введите логин» и «Введите пароль» под полями, запрос не отправляется",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Оставить оба поля пустыми и нажать «Войти».",
+                  "expected_result": "Запрос на сервер не уходит; кнопка «Войти» disabled (FR-04)."
+                },
+                {
+                  "action": "Инициировать отправку с пустыми полями (Enter в поле логина).",
+                  "expected_result": "Под полями показаны ошибки «Введите логин» и «Введите пароль»."
+                },
+                {
+                  "action": "Проверить сохранение введённых значений.",
+                  "expected_result": "Ранее введённые значения не стираются; ошибки отображаются под соответствующими полями."
+                }
+              ],
+              "test_intent": "Негативная проверка обязательности полей и текстов ошибок (FR-10, VR-01, AC-10, NF-01).",
+              "tags": [
+                "SUB-06",
+                "FR-10",
+                "VR-01",
+                "AC-10",
+                "NF-01",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-10",
+                "VR-01"
+              ],
+              "acceptance_criteria": [
+                "AC-10"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "64",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-14",
+              "local_id": "TC-VAL-02",
+              "title": "Неверный формат логина: ошибка «Введите корректный email или телефон» и её скрытие после исправления",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести в поле логина «abc», заполнить пароль и отправить форму.",
+                  "expected_result": "Под полем логина показана ошибка «Введите корректный email или телефон»; запрос на сервер не уходит."
+                },
+                {
+                  "action": "Проверить сохранение ввода.",
+                  "expected_result": "Введённые логин и пароль не очищаются (клиентская ошибка)."
+                },
+                {
+                  "action": "Исправить логин на корректный email.",
+                  "expected_result": "Ошибка под полем скрывается после исправления."
+                }
+              ],
+              "test_intent": "Негативная проверка формата логина на клиенте (FR-10, VR-02, AC-11, NF-02).",
+              "tags": [
+                "SUB-06",
+                "FR-10",
+                "VR-02",
+                "AC-11",
+                "NF-02",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-10",
+                "VR-02"
+              ],
+              "acceptance_criteria": [
+                "AC-11"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "65",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-15",
+              "local_id": "TC-VAL-03",
+              "title": "Вход по телефону с нормализацией номера (8 999 123-45-67 → +79991234567)",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "У тестового пользователя логином является телефон +79991234567",
+                "Backend POST /api/auth/login доступен (DEP-03)"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести телефон «8 999 123-45-67» и корректный пароль, отправить форму.",
+                  "expected_result": "Клиентская валидация проходит: значение распознано как телефон, ошибка формата не показывается."
+                },
+                {
+                  "action": "Проверить нормализацию значения.",
+                  "expected_result": "Пробелы, дефисы, скобки и точки удалены; 11 цифр, начинающихся с 8, нормализованы в «+7» и последние 10 цифр (+79991234567)."
+                },
+                {
+                  "action": "Проверить результат входа.",
+                  "expected_result": "Сервер возвращает 200 и redirectUrl; выполняется редирект (успешный вход по телефону)."
+                }
+              ],
+              "test_intent": "Позитивная проверка нормализации телефона и успешного входа по телефону (FR-01, FR-10, VR-02, PF-05).",
+              "tags": [
+                "SUB-06",
+                "FR-01",
+                "FR-10",
+                "VR-02",
+                "PF-05",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-01",
+                "FR-10",
+                "VR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "66",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-16",
+              "local_id": "TC-VAL-04",
+              "title": "Границы формата телефона: 7 и 15 цифр принимаются, 6 и 16 отклоняются",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести телефон из 7 цифр (например, +1234567) и отправить форму.",
+                  "expected_result": "Формат принимается: минимальная граница regex ^\\+?[1-9]\\d{6,14}$ (7 цифр) соблюдена, ошибки формата нет."
+                },
+                {
+                  "action": "Ввести телефон из 15 цифр и отправить форму.",
+                  "expected_result": "Формат принимается: максимальная граница (15 цифр) соблюдена."
+                },
+                {
+                  "action": "Ввести телефон из 6 цифр, затем из 16 цифр.",
+                  "expected_result": "Оба значения отклоняются с ошибкой «Введите корректный email или телефон»; запрос на сервер не уходит."
+                },
+                {
+                  "action": "Вставить в поле телефона строку длиной более 20 символов.",
+                  "expected_result": "Значение обрабатывается в пределах raw-длины 20 (BND-02/RSK-07); страница не зависает, ошибок сервера нет."
+                }
+              ],
+              "test_intent": "Boundary-проверка границ формата телефона (VR-02, BND-02).",
+              "tags": [
+                "SUB-06",
+                "FR-10",
+                "VR-02",
+                "BND-02",
+                "RSK-07",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-10",
+                "VR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-07"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "67",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-17",
+              "local_id": "TC-VAL-05",
+              "title": "Trim логина и граница длины email 254/255 символов",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести email с пробелами по краям (« user@example.com ») и отправить форму.",
+                  "expected_result": "После trim значение считается валидным; ошибка формата не показывается."
+                },
+                {
+                  "action": "Ввести email длиной ровно 254 символа.",
+                  "expected_result": "Значение принимается (длина ≤ 254)."
+                },
+                {
+                  "action": "Ввести email длиной 255 символов.",
+                  "expected_result": "Показывается ошибка «Введите корректный email или телефон» (превышена длина 254); запрос на сервер не уходит."
+                }
+              ],
+              "test_intent": "Boundary-проверка trim и лимита длины email (VR-02, BND-01).",
+              "tags": [
+                "SUB-06",
+                "FR-01",
+                "FR-10",
+                "VR-02",
+                "BND-01",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-01",
+                "FR-10",
+                "VR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "68",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-18",
+              "local_id": "TC-RISK-02",
+              "title": "RSK-01 (risk-based): единые правила формата логина на клиенте и сервере",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна отправка запросов напрямую в POST /api/auth/login (обход UI)",
+                "Подготовлен набор граничных значений логина по VR-02"
+              ],
+              "steps": [
+                {
+                  "action": "Подготовить набор значений логина на границах VR-02: email 254/255 символов, телефон 7/15 цифр, «8» + 10 цифр, значение с @ без домена, значение с пробелами по краям.",
+                  "expected_result": "Набор из ~10 значений готов; для каждого зафиксировано ожидаемое решение по VR-02 (принять/отклонить)."
+                },
+                {
+                  "action": "Проверить решение клиентской валидации для каждого значения.",
+                  "expected_result": "Клиент принимает/отклоняет значение в соответствии с VR-02."
+                },
+                {
+                  "action": "Для каждого значения отправить запрос напрямую в POST /api/auth/login и сравнить с решением клиента.",
+                  "expected_result": "Сервер не возвращает 400 для значений, принятых клиентом, и возвращает 400 для значений, отклонённых клиентом: правила клиента и сервера совпадают, расхождений нет."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: клиентская и серверная валидация логина используют единые правила (RSK-01; опирается на FR-10, VR-02). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-06",
+                "FR-10",
+                "VR-02",
+                "RSK-01",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-10",
+                "VR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-01"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "69",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-19",
+              "local_id": "TC-SUCCESS-01",
+              "title": "Успешный вход: редирект на относительный same-origin путь, не являющийся страницей логина, и cookie сессии",
+              "preconditions": [
+                "Страница авторизации открыта по HTTPS",
+                "Известны корректные логин и пароль тестового пользователя",
+                "Включён перехват сетевых запросов и заголовков ответа"
+              ],
+              "steps": [
+                {
+                  "action": "Войти с корректными логином и паролем (rememberMe=false).",
+                  "expected_result": "Сервер возвращает 200 и redirectUrl; Set-Cookie sid с флагами HttpOnly, Secure, SameSite=Lax."
+                },
+                {
+                  "action": "Проверить значение redirectUrl и цель перехода.",
+                  "expected_result": "Переход выполняется на относительный same-origin путь (начинается с «/», без схемы и хоста) и не на страницу логина."
+                },
+                {
+                  "action": "Проверить сессию после перехода.",
+                  "expected_result": "Пользователь авторизован: защищённая страница открывается без повторного входа; возврат на страницу логина не происходит."
+                }
+              ],
+              "test_intent": "Позитивная проверка успешного входа, безопасного редиректа и установки cookie сессии (FR-08, BR-06, PF-01).",
+              "tags": [
+                "SUB-07",
+                "FR-08",
+                "BR-06",
+                "PF-01",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-08",
+                "BR-06"
+              ],
+              "acceptance_criteria": [
+                "AC-08"
+              ],
+              "risk_reference": [
+                "RSK-06"
+              ],
+              "open_question": "CNF-01 / AMB-02 / MI-02 / OQ-02: не проверяется, какое именно значение (redirectUrl с сервера или returnUrl из внешнего параметра) и из какого источника используется — приоритет и источник редиректа не решены владельцем требований.",
+              "blocker": null,
+              "qase_id": "70",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-20",
+              "local_id": "TC-SUCCESS-02",
+              "title": "Role-based default редирект: admin → /admin, user → /account",
+              "preconditions": [
+                "Подготовлены тестовые пользователи с ролями admin и user",
+                "Для входа не задан редирект-параметр (значение редиректа определяется role-based default)"
+              ],
+              "steps": [
+                {
+                  "action": "Войти пользователем с ролью admin.",
+                  "expected_result": "Выполняется переход на /admin (role-based default для admin)."
+                },
+                {
+                  "action": "Войти пользователем с ролью user.",
+                  "expected_result": "Выполняется переход на /account (role-based default для user)."
+                },
+                {
+                  "action": "Проверить, что переходы остаются same-origin.",
+                  "expected_result": "Оба перехода выполняются в пределах своего домена; внешних URL в редиректе нет."
+                }
+              ],
+              "test_intent": "Позитивная проверка role-based default редиректа для подтверждённых ролей (FR-08, AC-08).",
+              "tags": [
+                "SUB-07",
+                "FR-08",
+                "AC-08",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-08"
+              ],
+              "acceptance_criteria": [
+                "AC-08"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-06 / MI-05 / OQ-05: редирект для ролей, отличных от admin и user (включая отсутствующую/неизвестную роль), не определён — в этом ТК не проверяется.",
+              "blocker": null,
+              "qase_id": "71",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-21",
+              "local_id": "TC-SEC-01",
+              "title": "Запрет открытого редиректа: внешний URL и javascript:-URL не выполняются",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известны корректные логин и пароль тестового пользователя",
+                "Доступна передача редирект-параметра (redirectUrl/returnUrl)"
+              ],
+              "steps": [
+                {
+                  "action": "Инициировать вход, передав в редирект-параметре внешний URL https://evil.example/phish.",
+                  "expected_result": "Переход на внешний домен не выполняется; используется безопасный same-origin default."
+                },
+                {
+                  "action": "Передать в редирект-параметре javascript:alert(1).",
+                  "expected_result": "javascript:-URL отклоняется; скрипт не исполняется; выполняется same-origin default."
+                },
+                {
+                  "action": "Проверить состояние пользователя после отклонения редиректа.",
+                  "expected_result": "Пользователь авторизован и находится на странице своего домена; перехода на чужой домен и потери сессии нет."
+                }
+              ],
+              "test_intent": "Негативная проверка запрета внешних и javascript:-редиректов (FR-08, BR-06, BR-07, NF-07; риск open redirect RSK-06).",
+              "tags": [
+                "SUB-07",
+                "FR-08",
+                "BR-06",
+                "BR-07",
+                "NF-07",
+                "RSK-06",
+                "UI"
+              ],
+              "severity": "critical",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-08",
+                "BR-06",
+                "BR-07"
+              ],
+              "acceptance_criteria": [
+                "AC-08"
+              ],
+              "risk_reference": [
+                "RSK-06"
+              ],
+              "open_question": "CNF-01 / AMB-02: проверяется только подтверждённая часть (запрет внешних и javascript:-значений); источник значения редиректа не проверяется.",
+              "blocker": null,
+              "qase_id": "72",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-22",
+              "local_id": "TC-RISK-03",
+              "title": "RSK-06 (risk-based): обходные формы open redirect отклоняются",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна передача редирект-параметра",
+                "Известны корректные логин и пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Передать варианты редирект-значения: «//evil.example», «/\\evil.example», «/%09/evil.example», «https:/evil.example», «/%2F%2Fevil.example».",
+                  "expected_result": "Ни один вариант не приводит к переходу на внешний домен: все отклонены, выполняется same-origin default."
+                },
+                {
+                  "action": "Передать относительный путь, ведущий на страницу логина («/login?next=/account»).",
+                  "expected_result": "Переход на страницу логина как целевой редирект не выполняется (проверка «не является страницей логина»)."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: система не допускает редиректа за пределы своего origin ни в одной обходной форме (RSK-06; опирается на FR-08, BR-06, BR-07). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-07",
+                "FR-08",
+                "BR-06",
+                "BR-07",
+                "RSK-06",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-08",
+                "BR-06",
+                "BR-07"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-06"
+              ],
+              "open_question": "AMB-02 / MI-02: механизм передачи значения редиректа не определён; проверяются обходные формы, применимые к любому источнику значения.",
+              "blocker": null,
+              "qase_id": "73",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-23",
+              "local_id": "TC-ERR-01",
+              "title": "Неверные учётные данные (401): нейтральное сообщение, сохранение логина, очистка пароля и фокус",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известен существующий логин тестового пользователя",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести существующий логин и неверный пароль, отправить форму.",
+                  "expected_result": "Сервер возвращает 401 {code: INVALID_CREDENTIALS, message: «Неверный логин или пароль»}."
+                },
+                {
+                  "action": "Проверить сообщение на странице.",
+                  "expected_result": "Показано нейтральное сообщение «Неверный логин или пароль»; сообщение не указывает, какое именно поле неверно."
+                },
+                {
+                  "action": "Проверить состояние полей, фокуса и кнопки.",
+                  "expected_result": "Логин сохранён; пароль очищен; фокус переведён в поле пароля; кнопка «Войти» разблокирована."
+                }
+              ],
+              "test_intent": "Негативная проверка обработки 401 и нейтральности сообщения (FR-09, BR-01, VR-04, AC-09, AC-12, NF-03).",
+              "tags": [
+                "SUB-08",
+                "FR-09",
+                "BR-01",
+                "VR-04",
+                "AC-09",
+                "AC-12",
+                "NF-03",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-09",
+                "BR-01",
+                "VR-04"
+              ],
+              "acceptance_criteria": [
+                "AC-09",
+                "AC-12"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "74",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-24",
+              "local_id": "TC-ERR-02",
+              "title": "Ответ 401 не раскрывает существование аккаунта (одинаковое поведение для существующего и несуществующего логина)",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Известен существующий логин и заведомо несуществующий логин",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Войти с несуществующим логином (например, no-such-user@example.com) и произвольным паролем.",
+                  "expected_result": "Ответ 401 с code INVALID_CREDENTIALS и сообщением «Неверный логин или пароль»; поведение полей и фокуса соответствует FR-09."
+                },
+                {
+                  "action": "Войти с существующим логином и неверным паролем.",
+                  "expected_result": "Ответ 401 с тем же code/message; сообщение, статус и поведение полей идентичны шагу 1."
+                },
+                {
+                  "action": "Сравнить тела ответов и статусы для обоих случаев.",
+                  "expected_result": "Тела ответов и статусы неразличимы по смыслу; сообщение не раскрывает, существует ли аккаунт."
+                }
+              ],
+              "test_intent": "Негативная проверка анти-энумерации аккаунтов (FR-09, BR-01).",
+              "tags": [
+                "SUB-08",
+                "FR-09",
+                "BR-01",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-09",
+                "BR-01"
+              ],
+              "acceptance_criteria": [
+                "AC-09"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "75",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-25",
+              "local_id": "TC-API-01",
+              "title": "API-контракт успешного входа: POST /api/auth/login → 200 {redirectUrl} и Set-Cookie sid",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известны корректные логин и пароль тестового пользователя",
+                "Получен валидный CSRF-токен (DEP-06)"
+              ],
+              "steps": [
+                {
+                  "action": "Отправить POST /api/auth/login с Content-Type application/json и телом {login, password, rememberMe:false, csrfToken}.",
+                  "expected_result": "Ответ 200; тело содержит redirectUrl; Content-Type ответа — application/json."
+                },
+                {
+                  "action": "Проверить Set-Cookie при rememberMe=false.",
+                  "expected_result": "Set-Cookie sid содержит HttpOnly; Secure; SameSite=Lax; Path=/; атрибут Max-Age отсутствует."
+                },
+                {
+                  "action": "Повторить запрос с rememberMe=true.",
+                  "expected_result": "Set-Cookie sid содержит Max-Age=2592000."
+                }
+              ],
+              "test_intent": "Позитивная проверка API-контракта успешного входа (API-01).",
+              "tags": [
+                "SUB-08",
+                "API-01",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "API-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "76",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            },
+            {
+              "case_number": "TM-26",
+              "local_id": "TC-API-02",
+              "title": "API-контракт ошибок входа: 400 (валидация), 401 (INVALID_CREDENTIALS), 500 (нейтральная ошибка)",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Доступен способ вызвать внутреннюю ошибку сервера (тестовый флаг/недоступность зависимости)"
+              ],
+              "steps": [
+                {
+                  "action": "Отправить запрос с невалидным телом (например, без поля password).",
+                  "expected_result": "Ответ 400 (ошибка валидации). UI-поведение для 400 в этом ТК не проверяется (см. excluded_blocked TC-EXCL-01)."
+                },
+                {
+                  "action": "Отправить запрос с неверными учётными данными.",
+                  "expected_result": "Ответ 401; тело {code: INVALID_CREDENTIALS, message: «Неверный логин или пароль»}."
+                },
+                {
+                  "action": "Вызвать внутреннюю ошибку сервера.",
+                  "expected_result": "Ответ 500; тело нейтральное — без стека, деталей БД, SQL и внутренних идентификаторов."
+                }
+              ],
+              "test_intent": "Негативная проверка контракта ошибочных ответов API (API-01).",
+              "tags": [
+                "SUB-08",
+                "API-01",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "API-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "AMB-01 / MI-01 / OQ-01: UI-тексты и UI-поведение для 400/403/500 не заданы; проверяется только серверный контракт.",
+              "blocker": null,
+              "qase_id": "77",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "30"
+            }
+          ],
+          "qase_suite_id": "30"
+        },
+        {
+          "id": "LSUITE-SUB-03",
+          "parent_suite_id": "LSUITE-SECTION-01",
+          "name": "Обеспечение безопасности",
+          "description": "Дочерний Suite подраздела «Обеспечение безопасности» (одноимённо с Jira Задачей TASK-03). ТК покрывают требования подзадач SUB-09..SUB-13.",
+          "test_cases": [
+            {
+              "case_number": "TM-27",
+              "local_id": "TC-NET-01",
+              "title": "Сетевая ошибка и таймаут 10 секунд: сообщение, разблокировка кнопки и отсутствие автоповтора",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна эмуляция сетевой ошибки (offline/обрыв соединения) и задержки ответа",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Эмулировать сетевую ошибку при отправке формы.",
+                  "expected_result": "Показано сообщение «Не удалось выполнить вход. Проверьте соединение и попробуйте позже»; кнопка разблокирована; автоматического повторного запроса нет (в сети только один POST)."
+                },
+                {
+                  "action": "Эмулировать задержку ответа более 10 секунд.",
+                  "expected_result": "По истечении 10 секунд показано то же сообщение; запрос прекращён; кнопка разблокирована; автоматического повтора нет."
+                },
+                {
+                  "action": "Проверить возможность повторной отправки.",
+                  "expected_result": "Повторная отправка выполняется только по явному действию пользователя (клик/Enter)."
+                }
+              ],
+              "test_intent": "Негативная проверка обработки сетевых ошибок и таймаута (FR-11, AC-19, NF-04, BND-04).",
+              "tags": [
+                "SUB-09",
+                "FR-11",
+                "AC-19",
+                "NF-04",
+                "BND-04",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-11"
+              ],
+              "acceptance_criteria": [
+                "AC-19"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "78",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-28",
+              "local_id": "TC-BF-01",
+              "title": "Brute-force, порог 3 неудачных попыток: задержка ответа 1 секунда по ключу «логин + IP»",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известен существующий логин тестового пользователя",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 2 неудачные попытки входа по одному логину с одного IP в течение 15 минут.",
+                  "expected_result": "Задержка ответа отсутствует (порог не достигнут)."
+                },
+                {
+                  "action": "Выполнить 3-ю неудачную попытку.",
+                  "expected_result": "Ответ приходит с задержкой около 1 секунды (задержка применяется по ключу «логин + IP»)."
+                },
+                {
+                  "action": "Выполнить 4-ю неудачную попытку.",
+                  "expected_result": "Задержка сохраняется (не менее 1 секунды)."
+                }
+              ],
+              "test_intent": "Boundary-проверка порога задержки brute-force (FR-12, BR-05, BND-06).",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "BR-05",
+                "BND-06",
+                "API"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12",
+                "BR-05"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "79",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-29",
+              "local_id": "TC-BF-02",
+              "title": "Brute-force, порог 5 неудачных попыток: вход без прохождения капчи не выполняется",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известен существующий логин тестового пользователя",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 5 неудачных попыток входа по одному логину с одного IP за 15 минут.",
+                  "expected_result": "После 5-й попытки система требует прохождение капчи для следующей попытки входа."
+                },
+                {
+                  "action": "Попытаться выполнить вход без прохождения капчи.",
+                  "expected_result": "Вход не выполняется: система не допускает обработку учётных данных без капчи."
+                }
+              ],
+              "test_intent": "Негативная проверка порога капчи brute-force (FR-12, AC-16).",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "AC-16",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [
+                "AC-16"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-03 / MI-03 / OQ-03: тип/провайдер капчи, UI и текст ошибки при неверной капче, поведение после успешного прохождения, окно счётчика для порогов 5 и 10 не заданы; AMB-09: засчитывается ли неверная капча как неудачная попытка — эти части не проверяются.",
+              "blocker": null,
+              "qase_id": "80",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-30",
+              "local_id": "TC-BF-03",
+              "title": "Brute-force, порог 10 неудачных попыток: блокировка ключа «логин + IP» на 15 минут, 429 с Retry-After",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известен существующий логин тестового пользователя",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 10 неудачных попыток за 15 минут по ключу «логин + IP».",
+                  "expected_result": "Ключ «логин + IP» блокируется на 15 минут."
+                },
+                {
+                  "action": "Проверить ответ API при попытке входа в период блокировки.",
+                  "expected_result": "Ответ 429 с заголовком Retry-After; значение Retry-After указывает время до конца блокировки."
+                },
+                {
+                  "action": "Проверить сообщение в UI.",
+                  "expected_result": "Показано «Слишком много попыток входа. Попробуйте позже»."
+                }
+              ],
+              "test_intent": "Негативная проверка блокировки по ключу «логин + IP» и ответа 429 (FR-12, AC-16).",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "AC-16",
+                "CNF-02",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [
+                "AC-16"
+              ],
+              "risk_reference": null,
+              "open_question": "CNF-02 / AMB-04 / OQ-04: не проверяется, возвращается ли 429 также на порогах 3 (задержка 1 с) и 5 (капча); здесь проверяется только подтверждённая часть — 429 при блокировке после 10 неудач.",
+              "blocker": null,
+              "qase_id": "81",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-31",
+              "local_id": "TC-BF-04",
+              "title": "Brute-force, порог 20 неудачных попыток с одного IP: блокировка IP на 15 минут",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Подготовлено 20 различных логинов",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 20 неудачных попыток за 15 минут с одного IP, используя разные логины.",
+                  "expected_result": "IP блокируется на 15 минут; ответы 429 с Retry-After."
+                },
+                {
+                  "action": "Попытаться войти с другим логином с того же IP в период блокировки.",
+                  "expected_result": "Вход не выполняется (429 с Retry-After), даже если лимит «логин + IP» по этому логину не исчерпан."
+                }
+              ],
+              "test_intent": "Негативная проверка IP-порога brute-force (FR-12, BR-05, BND-06).",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "BR-05",
+                "BND-06",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12",
+                "BR-05"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "82",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-32",
+              "local_id": "TC-BF-05",
+              "title": "Успешный вход сбрасывает счётчик неудачных попыток «логин + IP»",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известны корректные логин и пароль тестового пользователя",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 2 неудачные попытки входа по одному логину с одного IP.",
+                  "expected_result": "Счётчик неудачных попыток равен 2; задержки ответа нет."
+                },
+                {
+                  "action": "Выполнить успешный вход тем же логином с того же IP.",
+                  "expected_result": "Вход успешен (200); счётчик «логин + IP» сбрасывается."
+                },
+                {
+                  "action": "Выполнить ещё 2 неудачные попытки.",
+                  "expected_result": "Задержка не применяется: счётчик начат заново, порог 3 не достигнут."
+                }
+              ],
+              "test_intent": "Позитивная проверка сброса счётчика при успешном входе (FR-12).",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "API"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "83",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-33",
+              "local_id": "TC-RL-01",
+              "title": "Rate limiting: 60 запросов в минуту с IP проходят, 61-й возвращает 429 с Retry-After",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Доступна отправка серии запросов с одного IP",
+                "Счётчики rate limit предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 60 запросов POST /api/auth/login в течение одной минуты с одного IP.",
+                  "expected_result": "Все 60 запросов обработаны (200/401); ответ 429 не возвращается."
+                },
+                {
+                  "action": "Выполнить 61-й запрос в ту же минуту.",
+                  "expected_result": "Ответ 429 Too Many Requests с заголовком Retry-After."
+                },
+                {
+                  "action": "Повторить запрос после истечения окна (60 секунд).",
+                  "expected_result": "Запрос обрабатывается без 429."
+                }
+              ],
+              "test_intent": "Boundary-проверка лимита частоты запросов входа (FR-13, BR-10, NF-09, BND-07).",
+              "tags": [
+                "SUB-10",
+                "FR-13",
+                "BR-10",
+                "NF-09",
+                "BND-07",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-13",
+                "BR-10"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "84",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-34",
+              "local_id": "TC-RISK-04",
+              "title": "RSK-02 (risk-based): параметры brute-force не блокируют легитимного пользователя",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Подготовлены 3 тестовых пользователя с корректными паролями",
+                "Счётчики brute-force предварительно сброшены"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить 1–2 неудачные попытки, затем корректный вход тем же логином с того же IP.",
+                  "expected_result": "Вход успешен без капчи и без 429; задержка ответа не превышает 1 секунды."
+                },
+                {
+                  "action": "Для трёх разных пользователей с одного IP выполнить по 2 неудачные попытки.",
+                  "expected_result": "Ни один последующий корректный вход не блокируется: лимит «логин + IP» не исчерпан, IP-лимит 20 попыток не достигнут."
+                },
+                {
+                  "action": "Зафиксировать фактически наблюдаемые пороги и задержки.",
+                  "expected_result": "Фактические пороги соответствуют FR-12 (3/5/10/20); при расхождении фиксируется дефект с указанием измеренных значений."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: защита от перебора не создаёт ложных блокировок для легитимного пользователя при параметрах FR-12 (RSK-02). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-10",
+                "FR-12",
+                "RSK-02",
+                "API"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-02"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "85",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-35",
+              "local_id": "TC-TLS-01",
+              "title": "HTTP-запросы к странице и API входа редиректятся на HTTPS с кодом 308",
+              "preconditions": [
+                "Доступен HTTP-порт тестового окружения",
+                "TLS-терминация настроена (DEP-05)"
+              ],
+              "steps": [
+                {
+                  "action": "Отправить GET http://<host>/login.",
+                  "expected_result": "Ответ 308 Permanent Redirect на https://<host>/login (тот же путь)."
+                },
+                {
+                  "action": "Отправить POST http://<host>/api/auth/login.",
+                  "expected_result": "Ответ 308 на HTTPS-адрес; учётные данные не передаются по HTTP в открытом виде."
+                },
+                {
+                  "action": "Проверить, что страница входа по HTTP без редиректа недоступна.",
+                  "expected_result": "Страница логина по HTTP не отдаётся — только редирект на HTTPS."
+                }
+              ],
+              "test_intent": "Негативная проверка транспортной безопасности и редиректа HTTP→HTTPS (FR-14, BR-03, AC-14, NF-10).",
+              "tags": [
+                "SUB-11",
+                "FR-14",
+                "BR-03",
+                "NF-10",
+                "AC-14",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-14",
+                "BR-03"
+              ],
+              "acceptance_criteria": [
+                "AC-14"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "86",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-36",
+              "local_id": "TC-TLS-02",
+              "title": "HSTS (max-age=31536000; includeSubDomains) и минимальная версия TLS 1.2",
+              "preconditions": [
+                "TLS-терминация настроена (DEP-05)",
+                "Доступен инструмент установки TLS-соединения с выбором версии протокола"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить заголовок Strict-Transport-Security в HTTPS-ответе.",
+                  "expected_result": "Заголовок HSTS присутствует: max-age=31536000; includeSubDomains."
+                },
+                {
+                  "action": "Установить TLS-соединение с версией протокола 1.2.",
+                  "expected_result": "Соединение устанавливается успешно."
+                },
+                {
+                  "action": "Попытаться установить соединение с TLS 1.0 и TLS 1.1.",
+                  "expected_result": "Соединения отклоняются (рукопожатие не завершается): минимальная поддерживаемая версия — TLS 1.2."
+                }
+              ],
+              "test_intent": "Boundary-проверка HSTS и минимальной версии TLS (FR-14, BND-11).",
+              "tags": [
+                "SUB-11",
+                "FR-14",
+                "BND-11",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-14"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "87",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-37",
+              "local_id": "TC-CSRF-01",
+              "title": "CSRF-защита: POST входа без токена или с невалидным токеном отклоняется с 403",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Известны корректные логин и пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Отправить POST /api/auth/login без CSRF-токена.",
+                  "expected_result": "Ответ 403; cookie сессии не выставляется; вход не выполняется."
+                },
+                {
+                  "action": "Отправить POST /api/auth/login с невалидным/поддельным CSRF-токеном.",
+                  "expected_result": "Ответ 403; cookie сессии не выставляется."
+                },
+                {
+                  "action": "Проверить состояние сессии после отклонённых запросов.",
+                  "expected_result": "Сессия не создана; пользователь остаётся неавторизованным. UI-текст для 403 не проверяется (см. excluded_blocked TC-EXCL-01)."
+                }
+              ],
+              "test_intent": "Негативная проверка обязательности и валидации CSRF-токена (FR-16, BR-08, AC-17, NF-06).",
+              "tags": [
+                "SUB-12",
+                "FR-16",
+                "BR-08",
+                "AC-17",
+                "NF-06",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-16",
+                "BR-08"
+              ],
+              "acceptance_criteria": [
+                "AC-17"
+              ],
+              "risk_reference": null,
+              "open_question": "MI-04: формат и механизм передачи CSRF-токена на страницу логина не заданы — проверяется только серверная проверка токена (403 при отсутствии/невалидности).",
+              "blocker": null,
+              "qase_id": "88",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-38",
+              "local_id": "TC-XSS-01",
+              "title": "XSS: пользовательский ввод экранируется при выводе и не исполняется",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Включён перехват сетевых запросов"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести в поле логина строку <script>alert(1)</script> и отправить форму.",
+                  "expected_result": "Скрипт не исполняется; диалог alert не появляется."
+                },
+                {
+                  "action": "Проверить отображение введённого значения в поле и в сообщении об ошибке.",
+                  "expected_result": "Значение отображается как текст (экранировано, например &lt;script&gt;); innerHTML не используется для вывода пользовательских данных."
+                },
+                {
+                  "action": "Проверить тексты сообщений об ошибках.",
+                  "expected_result": "Тексты сообщений статичны и не содержат пользовательского ввода."
+                }
+              ],
+              "test_intent": "Негативная проверка защиты от XSS (FR-16, AC-18, NF-08).",
+              "tags": [
+                "SUB-12",
+                "FR-16",
+                "AC-18",
+                "NF-08",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-16"
+              ],
+              "acceptance_criteria": [
+                "AC-18"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "89",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-39",
+              "local_id": "TC-SQLI-01",
+              "title": "SQL-инъекция в поле логина не исполняется, ошибки БД не раскрываются",
+              "preconditions": [
+                "Backend POST /api/auth/login доступен (DEP-03)",
+                "Доступен доступ к коду доступа к данным (параметризация запросов)"
+              ],
+              "steps": [
+                {
+                  "action": "Ввести в поле логина ' OR 1=1 -- и произвольный пароль, отправить форму.",
+                  "expected_result": "Вход не выполняется; ответ 401 с нейтральным сообщением; ошибок БД и стека нет."
+                },
+                {
+                  "action": "Ввести в поле логина admin'-- и проверить результат.",
+                  "expected_result": "Вход не выполняется; поведение идентично обычному 401, признаков обхода аутентификации нет."
+                },
+                {
+                  "action": "Проверить реализацию запросов к хранилищу пользователей.",
+                  "expected_result": "В коде доступа к данным отсутствует конкатенация SQL с пользовательским вводом; используются параметризованные запросы или ORM."
+                }
+              ],
+              "test_intent": "Негативная проверка защиты от SQL-инъекций (FR-16, AC-18, NF-08).",
+              "tags": [
+                "SUB-12",
+                "FR-16",
+                "AC-18",
+                "NF-08",
+                "UI+API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI+API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-16"
+              ],
+              "acceptance_criteria": [
+                "AC-18"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "90",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-40",
+              "local_id": "TC-PWD-01",
+              "title": "Хранение паролей: только хэш (Argon2id/bcrypt) с уникальной солью, без открытого пароля в API и логах",
+              "preconditions": [
+                "Доступ к тестовому хранилищу пользователей (DEP-07)",
+                "Доступ к логам приложения (DEP-08)",
+                "Известен пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить запись пользователя в хранилище после создания/смены пароля.",
+                  "expected_result": "Сохранён только криптографический хэш (Argon2id; bcrypt допустим как fallback); открытый пароль отсутствует."
+                },
+                {
+                  "action": "Сравнить хэши двух пользователей с одинаковым паролем.",
+                  "expected_result": "Хэши различаются: для каждого пароля используется уникальная соль."
+                },
+                {
+                  "action": "Проверить ответы API и логи на наличие пароля.",
+                  "expected_result": "Пароль в открытом виде не возвращается через API и не записывается в логи."
+                }
+              ],
+              "test_intent": "Позитивная проверка требований к хранению паролей (FR-15, BR-04).",
+              "tags": [
+                "SUB-12",
+                "FR-15",
+                "BR-04",
+                "API"
+              ],
+              "severity": "critical",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-15",
+                "BR-04"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "91",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-41",
+              "local_id": "TC-CSP-01",
+              "title": "CSP: базовая политика запрещает inline-скрипты без явного разрешения",
+              "preconditions": [
+                "Страница авторизации открыта по HTTPS",
+                "Доступен просмотр заголовков ответа и консоли браузера"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить наличие заголовка Content-Security-Policy на странице входа.",
+                  "expected_result": "Заголовок CSP присутствует; политика не допускает inline-скрипты без явного разрешения (nonce/hash)."
+                },
+                {
+                  "action": "Внедрить inline-скрипт без разрешения (через devtools/тестовую страницу).",
+                  "expected_result": "Скрипт блокируется браузером: в консоли фиксируется нарушение CSP, alert не выполняется."
+                }
+              ],
+              "test_intent": "Негативная проверка базовой политики CSP (FR-16).",
+              "tags": [
+                "SUB-12",
+                "FR-16",
+                "CSP",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "negative",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-16"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "AMB-08 / OQ-07: перечень «явно разрешённых» inline-скриптов не задан — проверяется только базовая политика (inline запрещён, кроме явно разрешённых).",
+              "blocker": null,
+              "qase_id": "92",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-42",
+              "local_id": "TC-SESS-01",
+              "title": "Cookie сессии: HttpOnly, Secure, SameSite=Lax, Path=/, host-only и непрозрачный session ID",
+              "preconditions": [
+                "Известны корректные логин и пароль тестового пользователя",
+                "Включён перехват заголовков ответа"
+              ],
+              "steps": [
+                {
+                  "action": "Войти и проверить Set-Cookie sid.",
+                  "expected_result": "Cookie sid содержит HttpOnly; Secure; SameSite=Lax; Path=/; атрибут Domain отсутствует (host-only)."
+                },
+                {
+                  "action": "Проверить значение session ID.",
+                  "expected_result": "Session ID непрозрачный (opaque): не содержит логина, роли и времени в открытом виде; длина соответствует не менее 128 бит энтропии."
+                },
+                {
+                  "action": "Сравнить sid двух последовательных входов.",
+                  "expected_result": "Идентификаторы различаются; предсказуемой последовательности нет."
+                }
+              ],
+              "test_intent": "Позитивная проверка атрибутов cookie сессии и требований к session ID (FR-17, AC-15, BND-08).",
+              "tags": [
+                "SUB-13",
+                "FR-17",
+                "AC-15",
+                "BND-08",
+                "API"
+              ],
+              "severity": "critical",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [
+                "AC-15"
+              ],
+              "risk_reference": [
+                "RSK-04"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "93",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-43",
+              "local_id": "TC-RISK-05",
+              "title": "RSK-04 (risk-based): session ID недоступен из JavaScript и не хранится в web storage",
+              "preconditions": [
+                "Пользователь авторизован на странице входа",
+                "Доступна консоль браузера"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить в консоли document.cookie.",
+                  "expected_result": "Cookie sid отсутствует в document.cookie (HttpOnly); доступного из JavaScript идентификатора сессии нет."
+                },
+                {
+                  "action": "Проверить содержимое localStorage и sessionStorage.",
+                  "expected_result": "В localStorage/sessionStorage отсутствуют токен сессии, sid и учётные данные."
+                },
+                {
+                  "action": "Проверить URL и историю переходов после входа.",
+                  "expected_result": "Session ID не передаётся в URL и не сохраняется в истории браузера."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: сессия не может быть украдена через JavaScript или web storage (RSK-04; опирается на FR-17, AC-15). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-13",
+                "FR-17",
+                "RSK-04",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [
+                "AC-15"
+              ],
+              "risk_reference": [
+                "RSK-04"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "94",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-44",
+              "local_id": "TC-SESS-02",
+              "title": "TTL сессии без «Запомнить меня»: session cookie, idle 30 минут и absolute TTL 12 часов",
+              "preconditions": [
+                "Известны корректные логин и пароль тестового пользователя",
+                "Доступно управление временем на тестовом окружении или ожидание TTL",
+                "Включён перехват заголовков ответа"
+              ],
+              "steps": [
+                {
+                  "action": "Войти без «Запомнить меня» и проверить Set-Cookie.",
+                  "expected_result": "Cookie sid является session cookie: атрибуты Max-Age и Expires отсутствуют."
+                },
+                {
+                  "action": "Оставить сессию без активности 30 минут, затем выполнить запрос к защищённой странице.",
+                  "expected_result": "Сессия недействительна (idle TTL 30 минут истёк): требуется повторный вход."
+                },
+                {
+                  "action": "Активно использовать сессию до достижения 12 часов с момента входа, затем выполнить запрос.",
+                  "expected_result": "По достижении absolute TTL 12 часов сессия недействительна независимо от активности."
+                }
+              ],
+              "test_intent": "Boundary-проверка TTL сессии без «Запомнить меня» (FR-17, BND-05).",
+              "tags": [
+                "SUB-13",
+                "FR-17",
+                "BND-05",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "AMB-07 / OQ-06: применимость idle TTL 30 минут к сессии с «Запомнить меня» не проверяется — не решено владельцем требований.",
+              "blocker": null,
+              "qase_id": "95",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-45",
+              "local_id": "TC-SESS-03",
+              "title": "Logout: серверная инвалидация сессии — старый sid больше не принимается",
+              "preconditions": [
+                "Пользователь авторизован",
+                "Доступно действие logout (расположение/триггер — открытый вопрос OQ-09)",
+                "Сохранено значение cookie sid до logout"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить logout.",
+                  "expected_result": "Сервер инвалидирует сессию; cookie sid удаляется или становится недействительной."
+                },
+                {
+                  "action": "Повторить запрос к защищённой странице, подставив сохранённый ранее sid.",
+                  "expected_result": "Запрос отклоняется (редирект на страницу логина/401): старый sid на сервере недействителен."
+                }
+              ],
+              "test_intent": "Позитивная проверка серверной инвалидации сессии при logout (FR-17).",
+              "tags": [
+                "SUB-13",
+                "FR-17",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "MI-06 / OQ-09: расположение logout и его триггер на странице авторизации не описаны — проверяется только серверная инвалидация cookie.",
+              "blocker": null,
+              "qase_id": "96",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-46",
+              "local_id": "TC-LOG-01",
+              "title": "Логирование и аудит входа: состав записи, отсутствие секретов и retention 90 дней",
+              "preconditions": [
+                "Доступ к логам/аудиту приложения (DEP-08)",
+                "Известны корректные логин и пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить успешный и неуспешный вход, затем изучить записи аудита.",
+                  "expected_result": "Для каждой попытки есть запись: timestamp UTC, IP, User-Agent, login_hash, результат, reason code, request_id."
+                },
+                {
+                  "action": "Проверить отсутствие секретов в логах.",
+                  "expected_result": "В логах отсутствуют пароль в открытом виде, raw token и raw session ID."
+                },
+                {
+                  "action": "Проверить настройку хранения логов.",
+                  "expected_result": "Настроено хранение логов 90 дней (retention = 90 дней)."
+                }
+              ],
+              "test_intent": "Позитивная проверка требований к логированию и аудиту (NFR-01, BR-09, BND-12; риск RSK-05).",
+              "tags": [
+                "SUB-13",
+                "NFR-01",
+                "BR-09",
+                "BND-12",
+                "RSK-05",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "NFR-01",
+                "BR-09"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-05"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "97",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            },
+            {
+              "case_number": "TM-47",
+              "local_id": "TC-RISK-06",
+              "title": "RSK-05 (risk-based): неуспешные попытки входа прослеживаются в аудите для разбора инцидента",
+              "preconditions": [
+                "Доступ к логам/аудиту приложения (DEP-08)",
+                "Доступна отправка серии запросов входа с фиксацией request_id"
+              ],
+              "steps": [
+                {
+                  "action": "Выполнить серию из 5 неуспешных попыток входа по одному логину с одного IP.",
+                  "expected_result": "Каждая попытка зафиксирована отдельной записью аудита с уникальным request_id."
+                },
+                {
+                  "action": "Сопоставить записи аудита с фактическими HTTP-запросами по request_id.",
+                  "expected_result": "Все 5 запросов найдены в аудите; сопоставление однозначное, пропусков нет."
+                },
+                {
+                  "action": "Проверить, что причина отказа устанавливается по записи без раскрытия секретов.",
+                  "expected_result": "reason code указывает причину (неверные учётные данные/блокировка); пароль и session ID в записи отсутствуют."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта: любая попытка входа оставляет прослеживаемый след в аудите (RSK-05; опирается на NFR-01). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-13",
+                "NFR-01",
+                "RSK-05",
+                "API"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "negative",
+              "layer": "API",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "NFR-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-05"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "98",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "31"
+            }
+          ],
+          "qase_suite_id": "31"
+        },
+        {
+          "id": "LSUITE-SUB-04",
+          "parent_suite_id": "LSUITE-SECTION-01",
+          "name": "Доступность и адаптивность",
+          "description": "Дочерний Suite подраздела «Доступность и адаптивность» (одноимённо с Jira Задачей TASK-04). ТК покрывают требования подзадач SUB-14..SUB-16.",
+          "test_cases": [
+            {
+              "case_number": "TM-48",
+              "local_id": "TC-A11Y-01",
+              "title": "Доступность ошибок: aria-describedby, aria-live=polite и фокус на первом невалидном поле",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступен инспектор DOM"
+              ],
+              "steps": [
+                {
+                  "action": "Вызвать клиентскую ошибку валидации (пустые поля) и проверить разметку.",
+                  "expected_result": "Сообщения об ошибках связаны с полями через aria-describedby; область сообщений имеет aria-live=\"polite\"."
+                },
+                {
+                  "action": "Проверить поведение фокуса при ошибке.",
+                  "expected_result": "Фокус автоматически переводится на первое невалидное поле (логин)."
+                },
+                {
+                  "action": "Исправить логин, оставив пароль пустым, и отправить форму.",
+                  "expected_result": "Фокус переводится на следующее невалидное поле (пароль); ошибка логина скрыта."
+                }
+              ],
+              "test_intent": "Позитивная проверка доступности сообщений об ошибках и управления фокусом (FR-18, AC-20).",
+              "tags": [
+                "SUB-14",
+                "FR-18",
+                "AC-20",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [
+                "AC-20"
+              ],
+              "risk_reference": [
+                "RSK-03"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "99",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-49",
+              "local_id": "TC-A11Y-02",
+              "title": "Клавиатурная доступность всех элементов формы и видимый focus ring",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Управление только с клавиатуры"
+              ],
+              "steps": [
+                {
+                  "action": "Пройти по всем элементам формы клавишей Tab.",
+                  "expected_result": "Все элементы (логин, пароль, кнопка-глаз, «Войти», ссылки, чекбокс «Запомнить меня») достижимы; порядок обхода логичный."
+                },
+                {
+                  "action": "Активировать элементы с клавиатуры (Enter/Space).",
+                  "expected_result": "Кнопка-глаз, чекбокс и ссылки активируются с клавиатуры; фокус не теряется."
+                },
+                {
+                  "action": "Проверить видимость индикатора фокуса.",
+                  "expected_result": "У каждого интерактивного элемента видимый focus ring; он не скрыт стилями (outline не удалён)."
+                }
+              ],
+              "test_intent": "Позитивная проверка клавиатурной доступности и focus ring (FR-18).",
+              "tags": [
+                "SUB-14",
+                "FR-18",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "HIGH",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-03"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "100",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-50",
+              "local_id": "TC-A11Y-03",
+              "title": "Контраст текста не ниже 4.5:1 для подписей, сообщений об ошибках и кнопки",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступен инструмент измерения контраста (например, axe/DevTools)"
+              ],
+              "steps": [
+                {
+                  "action": "Измерить контраст текста label, placeholder, сообщений об ошибках и текста кнопки «Войти».",
+                  "expected_result": "Контраст текста не ниже 4.5:1 для обычного текста."
+                },
+                {
+                  "action": "Проверить контраст в состояниях focus и hover.",
+                  "expected_result": "Контраст сохраняется не ниже 4.5:1 в состояниях focus и hover."
+                }
+              ],
+              "test_intent": "Boundary-проверка порога контраста (FR-18, BND-10).",
+              "tags": [
+                "SUB-14",
+                "FR-18",
+                "BND-10",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": false,
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-03"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "101",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-51",
+              "local_id": "TC-RISK-07",
+              "title": "RSK-03 (risk-based): поля и сообщения об ошибках доступны скрин-ридеру",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступен скрин-ридер (NVDA/VoiceOver)"
+              ],
+              "steps": [
+                {
+                  "action": "Открыть страницу со скрин-ридером и перейти по полям формы.",
+                  "expected_result": "Скрин-ридер объявляет роль, имя (label) и автозаполнение для полей логина и пароля."
+                },
+                {
+                  "action": "Вызвать ошибку валидации.",
+                  "expected_result": "Сообщение об ошибке объявляется автоматически (aria-live=polite) и связано с полем (aria-describedby)."
+                },
+                {
+                  "action": "Переключить кнопку-глаз с клавиатуры.",
+                  "expected_result": "Изменение состояния объявляется: aria-label меняется с «Показать пароль» на «Скрыть пароль» (aria-pressed обновляется)."
+                }
+              ],
+              "test_intent": "QA/Risk-based проверка инварианта доступности: элементы формы и ошибки воспринимаются вспомогательными технологиями (RSK-03; опирается на FR-18, AC-20). Не является отдельным бизнес-требованием.",
+              "tags": [
+                "SUB-14",
+                "FR-18",
+                "RSK-03",
+                "UI"
+              ],
+              "severity": "major",
+              "priority": "MEDIUM",
+              "type": "risk-based",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": false,
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [
+                "AC-20"
+              ],
+              "risk_reference": [
+                "RSK-03"
+              ],
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "102",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-52",
+              "local_id": "TC-RESP-01",
+              "title": "Mobile 320 px: одна колонка, элементы на всю ширину, tap-target ≥44 px, без горизонтальной прокрутки",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна эмуляция viewport шириной 320 px"
+              ],
+              "steps": [
+                {
+                  "action": "Открыть страницу при ширине viewport 320 px.",
+                  "expected_result": "Форма в одну колонку; поля и кнопка «Войти» на всю ширину; горизонтальная прокрутка отсутствует."
+                },
+                {
+                  "action": "Измерить размеры интерактивных элементов.",
+                  "expected_result": "Tap-target полей, кнопки «Войти», кнопки-глаз, чекбокса и ссылок не менее 44×44 px."
+                }
+              ],
+              "test_intent": "Boundary-проверка минимального поддерживаемого viewport и tap-target (FR-19, AC-13, BND-09).",
+              "tags": [
+                "SUB-15",
+                "FR-19",
+                "AC-13",
+                "BND-09",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "boundary",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-19"
+              ],
+              "acceptance_criteria": [
+                "AC-13"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-10: поведение формы в промежуточных диапазонах ширины (768/1024 px) не определено — проверяются только 320 px и 1280 px.",
+              "blocker": null,
+              "qase_id": "103",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-53",
+              "local_id": "TC-RESP-02",
+              "title": "Desktop 1280 px: карточка формы не шире 420 px, центрирование, без горизонтальной прокрутки",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступна эмуляция viewport шириной 1280 px"
+              ],
+              "steps": [
+                {
+                  "action": "Открыть страницу при ширине viewport 1280 px.",
+                  "expected_result": "Карточка формы не шире 420 px; карточка центрирована по горизонтали."
+                },
+                {
+                  "action": "Проверить отсутствие горизонтальной прокрутки и перекрытий элементов.",
+                  "expected_result": "Горизонтальная прокрутка отсутствует; элементы формы не перекрываются и не обрезаются."
+                }
+              ],
+              "test_intent": "Позитивная проверка desktop-разметки (FR-19, AC-13, BND-09).",
+              "tags": [
+                "SUB-15",
+                "FR-19",
+                "AC-13",
+                "BND-09",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-19"
+              ],
+              "acceptance_criteria": [
+                "AC-13"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-10: поведение формы в промежуточных диапазонах ширины (768/1024 px) не определено — проверяются только 320 px и 1280 px.",
+              "blocker": null,
+              "qase_id": "104",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-54",
+              "local_id": "TC-AUTOFILL-01",
+              "title": "Автозаполнение: корректные name/autocomplete, paste и менеджер паролей работают",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "В браузере включён менеджер паролей",
+                "Сохранены тестовые учётные данные в менеджере паролей"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить атрибуты полей.",
+                  "expected_result": "Логин: name=\"login\", autocomplete=\"username\"; пароль: name=\"password\", autocomplete=\"current-password\"."
+                },
+                {
+                  "action": "Вставить значения через paste в оба поля.",
+                  "expected_result": "Вставка (Ctrl+V/контекстное меню) не блокируется; значения вставляются полностью."
+                },
+                {
+                  "action": "Заполнить форму менеджером паролей (автозаполнение браузера).",
+                  "expected_result": "Менеджер паролей распознаёт форму и заполняет оба поля; значения принимаются без обрезки."
+                }
+              ],
+              "test_intent": "Позитивная проверка автозаполнения и совместимости с менеджерами паролей (FR-20).",
+              "tags": [
+                "SUB-16",
+                "FR-20",
+                "UI"
+              ],
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": true,
+              "source_requirement": [
+                "FR-20"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "105",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-55",
+              "local_id": "TC-COMPAT-01",
+              "title": "Поддерживаемые браузеры: последние 2 версии Chrome, Firefox, Safari, Edge, iOS Safari и Android Chrome",
+              "preconditions": [
+                "Доступны устройства/эмуляторы с последними 2 версиями Chrome, Firefox, Safari, Edge, iOS Safari и Android Chrome",
+                "Известны корректные логин и пароль тестового пользователя"
+              ],
+              "steps": [
+                {
+                  "action": "Открыть страницу входа и выполнить вход в последних 2 версиях Chrome, Firefox, Safari и Edge (desktop).",
+                  "expected_result": "Страница отображается корректно; вход выполняется успешно во всех проверенных браузерах."
+                },
+                {
+                  "action": "Повторить проверку в iOS Safari и Android Chrome.",
+                  "expected_result": "Страница отображается корректно; вход выполняется успешно в обоих мобильных браузерах."
+                }
+              ],
+              "test_intent": "Позитивная проверка поддерживаемых браузеров (NFR-02).",
+              "tags": [
+                "SUB-16",
+                "NFR-02",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "LOW",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": false,
+              "source_requirement": [
+                "NFR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "MI-07: минимальные версии браузеров, поддерживаемые разрешения и мобильные жесты не заданы — проверка ограничена формулировкой «последние 2 версии».",
+              "blocker": null,
+              "qase_id": "106",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            },
+            {
+              "case_number": "TM-56",
+              "local_id": "TC-L10N-01",
+              "title": "Локализация MVP: интерфейс страницы входа полностью на русском языке",
+              "preconditions": [
+                "Страница авторизации открыта",
+                "Доступен просмотр разметки страницы"
+              ],
+              "steps": [
+                {
+                  "action": "Проверить язык всех текстов страницы входа.",
+                  "expected_result": "Подписи, кнопки, ссылки и сообщения об ошибках на русском языке; непереведённых строк нет."
+                },
+                {
+                  "action": "Проверить наличие переключателя языка.",
+                  "expected_result": "Переключатель языка/локализации отсутствует (MVP — только русский язык)."
+                },
+                {
+                  "action": "Проверить отображение текста и состав интерфейса.",
+                  "expected_result": "Текст отображается без искажений кодировки; на странице нет элементов интерфейса на других языках."
+                }
+              ],
+              "test_intent": "Позитивная проверка локализации MVP (NFR-02).",
+              "tags": [
+                "SUB-16",
+                "NFR-02",
+                "UI"
+              ],
+              "severity": "minor",
+              "priority": "LOW",
+              "type": "positive",
+              "status": "Actual",
+              "behavior": "positive",
+              "layer": "UI",
+              "automation_status": "Not automated",
+              "to_be_automated": false,
+              "source_requirement": [
+                "NFR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "blocker": null,
+              "qase_id": "107",
+              "duplicate_of": null,
+              "reused_existing_id": null,
+              "qase_suite_id": "32"
+            }
+          ],
+          "qase_suite_id": "32"
+        }
+      ],
+      "qase_suite_id": "28"
+    }
+  ],
+  "traceability_matrix": {
+    "requirements": {
+      "FR-01": [
+        "TM-01",
+        "TM-02",
+        "TM-12",
+        "TM-15",
+        "TM-17"
+      ],
+      "FR-02": [
+        "TM-03",
+        "TM-04",
+        "TM-06",
+        "TM-12"
+      ],
+      "FR-03": [
+        "TM-05"
+      ],
+      "FR-04": [
+        "TM-07",
+        "TM-08"
+      ],
+      "FR-05": [
+        "TM-09"
+      ],
+      "FR-06": [
+        "TM-10"
+      ],
+      "FR-07": [
+        "TM-11"
+      ],
+      "FR-08": [
+        "TM-19",
+        "TM-20",
+        "TM-21",
+        "TM-22"
+      ],
+      "FR-09": [
+        "TM-23",
+        "TM-24"
+      ],
+      "FR-10": [
+        "TM-13",
+        "TM-14",
+        "TM-15",
+        "TM-16",
+        "TM-17",
+        "TM-18"
+      ],
+      "FR-11": [
+        "TM-27"
+      ],
+      "FR-12": [
+        "TM-28",
+        "TM-29",
+        "TM-30",
+        "TM-31",
+        "TM-32",
+        "TM-34"
+      ],
+      "FR-13": [
+        "TM-33"
+      ],
+      "FR-14": [
+        "TM-35",
+        "TM-36"
+      ],
+      "FR-15": [
+        "TM-40"
+      ],
+      "FR-16": [
+        "TM-37",
+        "TM-38",
+        "TM-39",
+        "TM-41"
+      ],
+      "FR-17": [
+        "TM-42",
+        "TM-43",
+        "TM-44",
+        "TM-45"
+      ],
+      "FR-18": [
+        "TM-48",
+        "TM-49",
+        "TM-50",
+        "TM-51"
+      ],
+      "FR-19": [
+        "TM-52",
+        "TM-53"
+      ],
+      "FR-20": [
+        "TM-54"
+      ],
+      "API-01": [
+        "TM-25",
+        "TM-26"
+      ],
+      "NFR-01": [
+        "TM-46",
+        "TM-47"
+      ],
+      "NFR-02": [
+        "TM-55",
+        "TM-56"
+      ]
+    },
+    "positive_flows": {
+      "PF-01": [
+        "TM-19",
+        "TM-25"
+      ],
+      "PF-02": [
+        "TM-11"
+      ],
+      "PF-03": [
+        "TM-05",
+        "TM-09"
+      ],
+      "PF-04": [
+        "TM-10"
+      ],
+      "PF-05": [
+        "TM-15"
+      ]
+    },
+    "negative_flows": {
+      "NF-01": [
+        "TM-13"
+      ],
+      "NF-02": [
+        "TM-14"
+      ],
+      "NF-03": [
+        "TM-23",
+        "TM-24"
+      ],
+      "NF-04": [
+        "TM-27"
+      ],
+      "NF-05": [
+        "TM-28",
+        "TM-29",
+        "TM-30",
+        "TM-31"
+      ],
+      "NF-06": [
+        "TM-37"
+      ],
+      "NF-07": [
+        "TM-21",
+        "TM-22"
+      ],
+      "NF-08": [
+        "TM-38",
+        "TM-39"
+      ],
+      "NF-09": [
+        "TM-33"
+      ],
+      "NF-10": [
+        "TM-35"
+      ]
+    },
+    "validation_rules": {
+      "VR-01": [
+        "TM-13"
+      ],
+      "VR-02": [
+        "TM-14",
+        "TM-15",
+        "TM-16",
+        "TM-17",
+        "TM-18"
+      ],
+      "VR-03": [
+        "TM-04"
+      ],
+      "VR-04": [
+        "TM-01",
+        "TM-13",
+        "TM-23"
+      ],
+      "VR-05": [
+        "TM-07",
+        "TM-08"
+      ]
+    },
+    "boundaries": {
+      "BND-01": [
+        "TM-02",
+        "TM-17"
+      ],
+      "BND-02": [
+        "TM-16"
+      ],
+      "BND-03": [
+        "TM-04"
+      ],
+      "BND-04": [
+        "TM-08",
+        "TM-27"
+      ],
+      "BND-05": [
+        "TM-11",
+        "TM-44"
+      ],
+      "BND-06": [
+        "TM-28",
+        "TM-29",
+        "TM-30",
+        "TM-31"
+      ],
+      "BND-07": [
+        "TM-33"
+      ],
+      "BND-08": [
+        "TM-42"
+      ],
+      "BND-09": [
+        "TM-52",
+        "TM-53"
+      ],
+      "BND-10": [
+        "TM-50"
+      ],
+      "BND-11": [
+        "TM-36"
+      ],
+      "BND-12": [
+        "TM-46"
+      ]
+    },
+    "risks": {
+      "RSK-01": [
+        "TM-18"
+      ],
+      "RSK-02": [
+        "TM-34"
+      ],
+      "RSK-03": [
+        "TM-48",
+        "TM-49",
+        "TM-50",
+        "TM-51"
+      ],
+      "RSK-04": [
+        "TM-42",
+        "TM-43"
+      ],
+      "RSK-05": [
+        "TM-46",
+        "TM-47"
+      ],
+      "RSK-06": [
+        "TM-19",
+        "TM-21",
+        "TM-22"
+      ],
+      "RSK-07": [
+        "TM-02",
+        "TM-04",
+        "TM-12",
+        "TM-16"
+      ]
+    },
+    "subtasks": {
+      "SUB-01": [
+        "TM-01",
+        "TM-02",
+        "TM-12"
+      ],
+      "SUB-02": [
+        "TM-03",
+        "TM-04",
+        "TM-05",
+        "TM-06",
+        "TM-12"
+      ],
+      "SUB-03": [
+        "TM-07",
+        "TM-08",
+        "TM-09"
+      ],
+      "SUB-04": [
+        "TM-10"
+      ],
+      "SUB-05": [
+        "TM-11"
+      ],
+      "SUB-06": [
+        "TM-13",
+        "TM-14",
+        "TM-15",
+        "TM-16",
+        "TM-17",
+        "TM-18"
+      ],
+      "SUB-07": [
+        "TM-19",
+        "TM-20",
+        "TM-21",
+        "TM-22"
+      ],
+      "SUB-08": [
+        "TM-23",
+        "TM-24",
+        "TM-25",
+        "TM-26"
+      ],
+      "SUB-09": [
+        "TM-27"
+      ],
+      "SUB-10": [
+        "TM-28",
+        "TM-29",
+        "TM-30",
+        "TM-31",
+        "TM-32",
+        "TM-33",
+        "TM-34"
+      ],
+      "SUB-11": [
+        "TM-35",
+        "TM-36"
+      ],
+      "SUB-12": [
+        "TM-37",
+        "TM-38",
+        "TM-39",
+        "TM-40",
+        "TM-41"
+      ],
+      "SUB-13": [
+        "TM-42",
+        "TM-43",
+        "TM-44",
+        "TM-45",
+        "TM-46",
+        "TM-47"
+      ],
+      "SUB-14": [
+        "TM-48",
+        "TM-49",
+        "TM-50",
+        "TM-51"
+      ],
+      "SUB-15": [
+        "TM-52",
+        "TM-53"
+      ],
+      "SUB-16": [
+        "TM-54",
+        "TM-55",
+        "TM-56"
+      ]
+    }
+  },
+  "excluded_blocked": [
+    {
+      "local_id": "TC-EXCL-01",
+      "title": "UI-обработка ответов 400, 403 и 500 от POST /api/auth/login",
+      "reason": "UI-тексты и UI-поведение для ответов 400, 403 и 500 не заданы в требованиях; однозначный Expected Result спроектировать невозможно (MI-01, AMB-01, AMB-05, OQ-01).",
+      "question": "Какие UI-тексты и поведение должны отображаться при ответах 400 (ошибка валидации), 403 (невалидный CSRF-токен) и 500 от POST /api/auth/login?",
+      "escalation": {
+        "escalation_id": "ESC-TM-01",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "UI-тексты и поведение для ответов 400/403/500 не заданы (MI-01, AMB-01, AMB-05).",
+        "impact": "Сценарии UI-обработки 400/403/500 исключены из готовой к созданию части Test Model; серверный контракт этих кодов проверяется в TM-26 и TM-37.",
+        "question": "Какие UI-тексты и поведение должны отображаться при ответах 400 (ошибка валидации), 403 (невалидный CSRF-токен) и 500 от POST /api/auth/login?",
+        "options": [
+          "400 обрабатывается как клиентская ошибка (ошибки под полями); 403 и 500 — нейтральное сообщение (текст уточнить)",
+          "Все 400/403/500 показываются единым общим сообщением (текст уточнить)",
+          "Тексты и поведение задаются на стороне backend (code/message) и не требуют отдельного UI-требования"
+        ],
+        "required_from": "Владелец требований / Product",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-02",
+      "title": "Источник и приоритет редиректа после входа (returnUrl vs redirectUrl)",
+      "reason": "Не определено, являются ли redirectUrl (FR-08) и returnUrl (AC-08) одним значением, кто его формирует и откуда оно берётся; проверка приоритета «safe returnUrl → role default → /home» в этой части невозможна (CNF-01 medium, AMB-02, MI-02, OQ-02). В TM-19/TM-20/TM-21/TM-22 проверена только подтверждённая часть.",
+      "question": "Являются ли redirectUrl (FR-08) и returnUrl (AC-08) одним и тем же значением? Кто формирует значение редиректа (сервер или frontend из внешнего параметра), откуда оно берётся и как проверяется, что оно не является страницей логина?",
+      "escalation": {
+        "escalation_id": "ESC-TM-02",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Конфликт CNF-01 (medium): redirectUrl и returnUrl — одно значение или разные; источник значения не определён.",
+        "impact": "Сценарий проверки приоритета редиректа с внешним параметром (returnUrl) исключён из готовой к созданию части Test Model.",
+        "question": "Являются ли redirectUrl (FR-08) и returnUrl (AC-08) одним и тем же значением? Кто формирует значение редиректа (сервер или frontend из внешнего параметра), откуда оно берётся и как проверяется, что оно не является страницей логина?",
+        "options": [
+          "redirectUrl с сервера — единственный источник; returnUrl в AC-08 — тот же redirectUrl (frontend только валидирует)",
+          "returnUrl берётся из query-параметра страницы логина; redirectUrl с сервера имеет меньший приоритет",
+          "Оба значения используются, но приоритет задаётся отдельным правилом (уточнить правило)"
+        ],
+        "required_from": "Владелец требований / Product + Backend/Frontend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-03",
+      "title": "Редирект после входа для ролей, отличных от admin и user",
+      "reason": "FR-08 задаёт role-based default только для admin → /admin и user → /account; поведение для прочих/отсутствующих ролей не определено (AMB-06, MI-05, OQ-05).",
+      "question": "Какой редирект выполняется для ролей, отличных от admin и user (включая отсутствующую или неизвестную роль)?",
+      "escalation": {
+        "escalation_id": "ESC-TM-03",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Не определено поведение role-based default для ролей, отличных от admin/user (AMB-06, MI-05).",
+        "impact": "Сценарий редиректа для прочих ролей исключён; TM-20 покрывает только admin и user.",
+        "question": "Какой редирект выполняется для ролей, отличных от admin и user (включая отсутствующую или неизвестную роль)?",
+        "options": [
+          "Для прочих ролей используется /home (третий приоритет FR-08)",
+          "Для прочих ролей выполняется отдельный редирект (указать путь)",
+          "Для прочих ролей вход запрещён/показывается ошибка (уточнить поведение)"
+        ],
+        "required_from": "Владелец требований / Product",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-04",
+      "title": "Капча brute-force: параметры, UI, текст ошибки и окно счётчика для порогов 5/10",
+      "reason": "Не заданы тип/провайдер капчи, её UI, текст ошибки при неверной капче, поведение после успешного прохождения и окно счётчика для порогов 5 и 10 (AMB-03, MI-03, OQ-03). TM-29 проверяет только инвариант «вход без капчи после 5 неудач не выполняется».",
+      "question": "Какие параметры капчи (тип, провайдер, UI, текст ошибки при неверной капче), что происходит после успешного прохождения и какое окно счётчика применяется к порогам 5 и 10?",
+      "escalation": {
+        "escalation_id": "ESC-TM-04",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Параметры капчи и окно счётчика для порогов 5/10 не заданы (AMB-03, MI-03).",
+        "impact": "Детальные сценарии капчи исключены из готовой к созданию части Test Model.",
+        "question": "Какие параметры капчи (тип, провайдер, UI, текст ошибки при неверной капче), что происходит после успешного прохождения и какое окно счётчика применяется к порогам 5 и 10?",
+        "options": [
+          "Окно 15 минут применяется ко всем порогам (3/5/10/20)",
+          "Для порогов 5 и 10 окно не ограничено (уточнить)",
+          "Параметры капчи определяются реализацией и не являются требованием"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-05",
+      "title": "Условия ответа 429 на порогах 3 (задержка) и 5 (капча)",
+      "reason": "Перечень условий ответа 429 не определён: раздел 6 трактует 429 как любой trigger, AC-16 локализует его вокруг блокировки после 10 неудач, FR-12 связывает 429 с блокировкой (CNF-02 low, AMB-04, OQ-04). TM-30 проверяет только подтверждённую часть — 429 при блокировке.",
+      "question": "Возвращается ли 429 также при порогах 3 (задержка 1 секунда) и 5 (требуется капча), или только при блокировке (10/20)?",
+      "escalation": {
+        "escalation_id": "ESC-TM-05",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Конфликт CNF-02 (low): условия возврата 429 не определены для порогов 3 и 5.",
+        "impact": "Сценарий проверки 429 на порогах 3/5 исключён из готовой к созданию части Test Model.",
+        "question": "Возвращается ли 429 также при порогах 3 (задержка 1 секунда) и 5 (требуется капча), или только при блокировке (10/20)?",
+        "options": [
+          "429 возвращается только при блокировке (пороги 10 и 20)",
+          "429 возвращается также при требовании капчи (порог 5)",
+          "429 возвращается на всех порогах, начиная с 3 (с Retry-After)"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-06",
+      "title": "Учёт неверной капчи как неудачной попытки и корреляция счётчиков «логин + IP» и «IP»",
+      "reason": "Не определено, засчитывается ли неверное прохождение капчи как неудачная попытка и как коррелируют счётчики при общих попытках по разным логинам с одного IP (AMB-09).",
+      "question": "Засчитывается ли неверное прохождение капчи как неудачная попытка входа и как коррелируют счётчики «логин + IP» и «IP» при попытках по разным логинам с одного IP?",
+      "escalation": {
+        "escalation_id": "ESC-TM-06",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Не определено влияние неверной капчи на счётчики brute-force и корреляция счётчиков (AMB-09).",
+        "impact": "Сценарий корреляции счётчиков исключён из готовой к созданию части Test Model.",
+        "question": "Засчитывается ли неверное прохождение капчи как неудачная попытка входа и как коррелируют счётчики «логин + IP» и «IP» при попытках по разным логинам с одного IP?",
+        "options": [
+          "Неверная капча не увеличивает счётчик неудачных попыток",
+          "Неверная капча учитывается как неудачная попытка",
+          "Счётчики независимы: IP-счётчик считает все попытки, «логин + IP» — только попытки по логину"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-07",
+      "title": "Idle TTL 30 минут для сессии с включённым «Запомнить меня»",
+      "reason": "FR-17 указывает idle TTL 30 минут только для варианта без «Запомнить меня»; применяется ли он при включённой опции — не определено (AMB-07, OQ-06). TM-11 проверяет только absolute TTL 30 дней.",
+      "question": "Применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня», или действует только absolute TTL 30 дней?",
+      "escalation": {
+        "escalation_id": "ESC-TM-07",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Не определено применение idle TTL к сессии с «Запомнить меня» (AMB-07).",
+        "impact": "Сценарий idle-таймаута remember-me сессии исключён из готовой к созданию части Test Model.",
+        "question": "Применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня», или действует только absolute TTL 30 дней?",
+        "options": [
+          "При «Запомнить меня» idle TTL не применяется (только absolute 30 дней)",
+          "При «Запомнить меня» idle TTL 30 минут также применяется",
+          "Для remember-me сессии задан отдельный idle TTL (указать значение)"
+        ],
+        "required_from": "Владелец требований / Backend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-08",
+      "title": "Перечень «явно разрешённых» inline-скриптов в CSP",
+      "reason": "FR-16 задаёт базовую политику CSP без перечня разрешённых inline-скриптов (AMB-08, OQ-07). TM-41 проверяет только инвариант «inline-скрипт без разрешения блокируется».",
+      "question": "Каков перечень «явно разрешённых» inline-скриптов (или директив) в базовой политике CSP?",
+      "escalation": {
+        "escalation_id": "ESC-TM-08",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Перечень разрешённых inline-скриптов в CSP не задан (AMB-08).",
+        "impact": "Сценарий проверки разрешённых исключений CSP исключён из готовой к созданию части Test Model.",
+        "question": "Каков перечень «явно разрешённых» inline-скриптов (или директив) в базовой политике CSP?",
+        "options": [
+          "Базовая политика без исключений (strict CSP, nonce/hash для всех скриптов)",
+          "Есть согласованный allowlist inline-скриптов (предоставить перечень)",
+          "Исключения определяются реализацией и не являются требованием"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-09",
+      "title": "Механизм передачи CSRF-токена на страницу логина",
+      "reason": "Не указан формат и механизм передачи CSRF-токена на страницу логина и источник поля csrfToken в запросе (MI-04, DEP-06). TM-37 проверяет только серверную проверку токена.",
+      "question": "Каким образом CSRF-токен передаётся на страницу логина и попадает в поле csrfToken запроса входа?",
+      "escalation": {
+        "escalation_id": "ESC-TM-09",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Токен-флоу CSRF не описан (MI-04).",
+        "impact": "Сценарий проверки получения/передачи CSRF-токена исключён из готовой к созданию части Test Model.",
+        "question": "Каким образом CSRF-токен передаётся на страницу логина и попадает в поле csrfToken запроса входа?",
+        "options": [
+          "Токен выдаётся в разметке страницы логина (meta/скрытое поле) и передаётся в теле запроса",
+          "Токен выдаётся отдельным API-эндпоинтом и запрашивается frontend-ом",
+          "Используется double-submit cookie (значение токена дублируется в cookie и в теле запроса)"
+        ],
+        "required_from": "Владелец требований / Backend + Frontend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-10",
+      "title": "Расположение и триггер logout",
+      "reason": "FR-17 упоминает инвалидацию cookie на сервере при logout, но не определено, где находится logout и каков его триггер на странице авторизации (MI-06, OQ-09). TM-45 проверяет только серверную инвалидацию сессии.",
+      "question": "Где расположен logout и каков его триггер (какое действие пользователя инициирует инвалидацию сессии)?",
+      "escalation": {
+        "escalation_id": "ESC-TM-10",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Триггер logout не описан (MI-06).",
+        "impact": "Сценарий UI-проверки logout исключён из готовой к созданию части Test Model.",
+        "question": "Где расположен logout и каков его триггер (какое действие пользователя инициирует инвалидацию сессии)?",
+        "options": [
+          "Logout расположен в шапке/меню авторизованной области (не на странице логина)",
+          "Logout вызывается отдельным API-эндпоинтом без UI-элемента на странице логина",
+          "Logout на странице авторизации не предусмотрен (уточнить, где он находится)"
+        ],
+        "required_from": "Владелец требований",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-11",
+      "title": "Поведение при активной сессии и при одновременных запросах из нескольких вкладок",
+      "reason": "Не описано поведение страницы логина при наличии активной сессии (уже авторизован) и при одновременной отправке из нескольких вкладок (OQ-08, MI-08).",
+      "question": "Какое поведение страницы логина при наличии активной сессии (уже авторизован) и при одновременных запросах из нескольких вкладок?",
+      "escalation": {
+        "escalation_id": "ESC-TM-11",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Не определено поведение при активной сессии и многократной отправке (OQ-08, MI-08).",
+        "impact": "Сценарии «уже авторизован» и «одновременная отправка из вкладок» исключены из готовой к созданию части Test Model.",
+        "question": "Какое поведение страницы логина при наличии активной сессии (уже авторизован) и при одновременных запросах из нескольких вкладок?",
+        "options": [
+          "При активной сессии страница логина редиректит в авторизованную область; одновременные запросы обрабатываются независимо",
+          "Страница логина доступна всегда; повторный вход перезаписывает сессию",
+          "Повторный вход запрещён с сообщением (текст уточнить)"
+        ],
+        "required_from": "Владелец требований / Frontend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-12",
+      "title": "Поведение формы в промежуточных диапазонах ширины (768 px, 1024 px)",
+      "reason": "FR-19 задаёт только два порога (320 px и 1280 px); поведение в промежуточных диапазонах не определено (AMB-10). TM-52 и TM-53 проверяют только 320 px и 1280 px.",
+      "question": "Какое поведение формы в промежуточных диапазонах ширины (например, 768 px и 1024 px) — одна колонка или две?",
+      "escalation": {
+        "escalation_id": "ESC-TM-12",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Промежуточные брейкпоинты не заданы (AMB-10).",
+        "impact": "Сценарий проверки промежуточных ширин исключён из готовой к созданию части Test Model.",
+        "question": "Какое поведение формы в промежуточных диапазонах ширины (например, 768 px и 1024 px) — одна колонка или две?",
+        "options": [
+          "Одна колонка на всех ширинах меньше 1280 px",
+          "Промежуточные брейкпоинты определяются реализацией без требований",
+          "Для промежуточных ширин задаётся отдельная раскладка (описать)"
+        ],
+        "required_from": "Владелец требований / Product + Design",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-EXCL-13",
+      "title": "Минимальные версии браузеров, поддерживаемые разрешения и мобильные жесты",
+      "reason": "NFR-02 ограничивается формулировкой «последние 2 версии»; минимальные версии, поддерживаемые разрешения экранов и мобильные жесты не заданы (MI-07). TM-55 проверяет только «последние 2 версии».",
+      "question": "Какие минимальные версии браузеров, поддерживаемые разрешения экранов и мобильные жесты являются обязательными (кроме формулировки «последние 2 версии»)?",
+      "escalation": {
+        "escalation_id": "ESC-TM-13",
+        "run_id": "run_20261221_231913_f2da61",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/run_20261221_231913_f2da61/test_model.json",
+        "problem": "Границы совместимости не заданы (MI-07).",
+        "impact": "Сценарий проверки минимальных версий/разрешений/жестов исключён из готовой к созданию части Test Model.",
+        "question": "Какие минимальные версии браузеров, поддерживаемые разрешения экранов и мобильные жесты являются обязательными (кроме формулировки «последние 2 версии»)?",
+        "options": [
+          "Достаточно требования «последние 2 версии» без минимальных версий и разрешений",
+          "Задаётся явная матрица минимальных версий и разрешений (предоставить)",
+          "Мобильные жесты не поддерживаются; учитывается только тач-ввод"
+        ],
+        "required_from": "Владелец требований / Product",
+        "status": "OPEN"
+      }
+    }
+  ],
+  "designed_not_created": [],
+  "gaps_and_blockers": {
+    "requirements_without_cases": [],
+    "requirements_coverage": "23 из 23 требований (FR-01..FR-20, API-01, NFR-01, NFR-02) покрыты ТК; молчащих пропусков нет (см. traceability_matrix.requirements).",
+    "flows_coverage": "Все positive flows PF-01..PF-05 и все negative flows NF-01..NF-10 покрыты ТК (см. traceability_matrix.positive_flows / negative_flows).",
+    "validation_rules_coverage": "VR-01..VR-05 покрыты ТК.",
+    "boundaries_coverage": "BND-01..BND-12 покрыты ТК.",
+    "risks_coverage": "RSK-01..RSK-07 покрыты ТК; для каждого риска есть явный risk-based ТК (TM-12, TM-18, TM-22, TM-34, TM-43, TM-47, TM-51).",
+    "blocked_items": "13 сценариев/частей сценариев исключены из готовой к созданию части и вынесены в excluded_blocked[] (CNF-01, CNF-02, AMB-01..AMB-10, MI-01..MI-08) с вопросами человеку; частично проверяемые части реализованы в ТК по подтверждённой части требований.",
+    "conflicts_handled": [
+      "CNF-01 (medium): не разрешён; ТК по редиректу (TM-19, TM-20, TM-21, TM-22) сформулированы только по подтверждённой части; спорная часть — TC-EXCL-02.",
+      "CNF-02 (low): не разрешён; TM-30 проверяет только 429 при блокировке; условия 429 на порогах 3/5 — TC-EXCL-05."
+    ],
+    "open_escalations": [
+      "ESC-TM-01",
+      "ESC-TM-02",
+      "ESC-TM-03",
+      "ESC-TM-04",
+      "ESC-TM-05",
+      "ESC-TM-06",
+      "ESC-TM-07",
+      "ESC-TM-08",
+      "ESC-TM-09",
+      "ESC-TM-10",
+      "ESC-TM-11",
+      "ESC-TM-12",
+      "ESC-TM-13"
+    ]
+  },
+  "prompt_injection": [],
+  "qase_tool_result": {
+    "performed": true,
+    "write_operations_performed": true,
+    "target_project": "DEMO",
+    "project_check": {
+      "performed": true,
+      "method": "read: qase_project_context(project_code=\"DEMO\", full=true)",
+      "result": "Проект DEMO найден и доступен (title «Getting Started»): 27 suites, 51 case, 2 milestones до создания. Ошибок доступа нет; проект по умолчанию не подставлялся.",
+      "project_code": "DEMO"
+    },
+    "duplicate_check": {
+      "performed": true,
+      "method": "read: qase_project_context(full=true) — дерево Suite; qase_list(entity=\"case\", code=\"DEMO\", limit=100) — 51 существующий ТК",
+      "suites_checked": [
+        "Страница авторизации пользователя",
+        "UI форма входа",
+        "Клиентская валидация и обработка ответов входа",
+        "Обеспечение безопасности",
+        "Доступность и адаптивность"
+      ],
+      "result": "В проекте DEMO отсутствуют Suite с указанными названиями и ТК с совпадающими Title + Source Requirement (FR-xx/SUB-xx) + Expected Result. Существующие 51 ТК относятся к демо-магазину GameDay Gear и не эквивалентны спроектированным.",
+      "duplicates_found": 0,
+      "reused": 0
+    },
+    "created": [
+      {
+        "entity": "suite",
+        "local_id": "LSUITE-SECTION-01",
+        "name": "Страница авторизации пользователя",
+        "qase_id": "28",
+        "parent_qase_id": null
+      },
+      {
+        "entity": "child_suite",
+        "local_id": "LSUITE-SUB-01",
+        "name": "UI форма входа",
+        "qase_id": "29",
+        "parent_qase_id": "28"
+      },
+      {
+        "entity": "child_suite",
+        "local_id": "LSUITE-SUB-02",
+        "name": "Клиентская валидация и обработка ответов входа",
+        "qase_id": "30",
+        "parent_qase_id": "28"
+      },
+      {
+        "entity": "child_suite",
+        "local_id": "LSUITE-SUB-03",
+        "name": "Обеспечение безопасности",
+        "qase_id": "31",
+        "parent_qase_id": "28"
+      },
+      {
+        "entity": "child_suite",
+        "local_id": "LSUITE-SUB-04",
+        "name": "Доступность и адаптивность",
+        "qase_id": "32",
+        "parent_qase_id": "28"
+      }
+    ],
+    "created_cases": [
+      {
+        "entity": "case",
+        "case_number": "TM-01",
+        "local_id": "TC-UI-01",
+        "qase_id": "52",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Поле логина «Email или телефон»: видимая подпись, атрибуты и сохранение значения при ошибке",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-02",
+        "local_id": "TC-UI-02",
+        "qase_id": "53",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Граница длины логина: 254 символа принимаются, 255-й не вводится",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-03",
+        "local_id": "TC-UI-03",
+        "qase_id": "54",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Поле пароля: видимая подпись, скрытый ввод, атрибуты и кнопка показа/скрытия",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-04",
+        "local_id": "TC-UI-04",
+        "qase_id": "55",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Граница длины пароля 128 символов и допустимость Unicode-символов",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-05",
+        "local_id": "TC-UI-05",
+        "qase_id": "56",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Показ/скрытие пароля: клик, клавиатура, aria-label/aria-pressed и сброс состояния при отправке",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-06",
+        "local_id": "TC-UI-06",
+        "qase_id": "57",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Значение пароля не выводится в сообщениях об ошибках и подсказках страницы",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-07",
+        "local_id": "TC-UI-07",
+        "qase_id": "58",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Кнопка «Войти»: disabled при пустом поле, активна при заполненных полях",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-08",
+        "local_id": "TC-UI-08",
+        "qase_id": "59",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Блокировка кнопки на время запроса: aria-busy, отсутствие повторных запросов, разблокировка по ответу и таймауту",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-09",
+        "local_id": "TC-UI-09",
+        "qase_id": "60",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Отправка формы по Enter из любого поля без двойной отправки",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-10",
+        "local_id": "TC-UI-10",
+        "qase_id": "61",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Ссылки «Забыли пароль?» и «Зарегистрироваться»: цели переходов и доступность с клавиатуры",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-11",
+        "local_id": "TC-UI-11",
+        "qase_id": "62",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "Опция «Запомнить меня»: подпись, выключенное по умолчанию состояние и продление сессии на 30 дней",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-12",
+        "local_id": "TC-RISK-01",
+        "qase_id": "63",
+        "suite_id": "29",
+        "suite_name": "UI форма входа",
+        "title": "RSK-07 (risk-based): превышение лимитов длины не приводит к отправке запроса и ошибкам сервера",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-13",
+        "local_id": "TC-VAL-01",
+        "qase_id": "64",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Пустая форма: ошибки «Введите логин» и «Введите пароль» под полями, запрос не отправляется",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-14",
+        "local_id": "TC-VAL-02",
+        "qase_id": "65",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Неверный формат логина: ошибка «Введите корректный email или телефон» и её скрытие после исправления",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-15",
+        "local_id": "TC-VAL-03",
+        "qase_id": "66",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Вход по телефону с нормализацией номера (8 999 123-45-67 → +79991234567)",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-16",
+        "local_id": "TC-VAL-04",
+        "qase_id": "67",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Границы формата телефона: 7 и 15 цифр принимаются, 6 и 16 отклоняются",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-17",
+        "local_id": "TC-VAL-05",
+        "qase_id": "68",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Trim логина и граница длины email 254/255 символов",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-18",
+        "local_id": "TC-RISK-02",
+        "qase_id": "69",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "RSK-01 (risk-based): единые правила формата логина на клиенте и сервере",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-19",
+        "local_id": "TC-SUCCESS-01",
+        "qase_id": "70",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Успешный вход: редирект на относительный same-origin путь, не являющийся страницей логина, и cookie сессии",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-20",
+        "local_id": "TC-SUCCESS-02",
+        "qase_id": "71",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Role-based default редирект: admin → /admin, user → /account",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-21",
+        "local_id": "TC-SEC-01",
+        "qase_id": "72",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Запрет открытого редиректа: внешний URL и javascript:-URL не выполняются",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-22",
+        "local_id": "TC-RISK-03",
+        "qase_id": "73",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "RSK-06 (risk-based): обходные формы open redirect отклоняются",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-23",
+        "local_id": "TC-ERR-01",
+        "qase_id": "74",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Неверные учётные данные (401): нейтральное сообщение, сохранение логина, очистка пароля и фокус",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-24",
+        "local_id": "TC-ERR-02",
+        "qase_id": "75",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "Ответ 401 не раскрывает существование аккаунта (одинаковое поведение для существующего и несуществующего логина)",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-25",
+        "local_id": "TC-API-01",
+        "qase_id": "76",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "API-контракт успешного входа: POST /api/auth/login → 200 {redirectUrl} и Set-Cookie sid",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-26",
+        "local_id": "TC-API-02",
+        "qase_id": "77",
+        "suite_id": "30",
+        "suite_name": "Клиентская валидация и обработка ответов входа",
+        "title": "API-контракт ошибок входа: 400 (валидация), 401 (INVALID_CREDENTIALS), 500 (нейтральная ошибка)",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-27",
+        "local_id": "TC-NET-01",
+        "qase_id": "78",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Сетевая ошибка и таймаут 10 секунд: сообщение, разблокировка кнопки и отсутствие автоповтора",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-28",
+        "local_id": "TC-BF-01",
+        "qase_id": "79",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Brute-force, порог 3 неудачных попыток: задержка ответа 1 секунда по ключу «логин + IP»",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-29",
+        "local_id": "TC-BF-02",
+        "qase_id": "80",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Brute-force, порог 5 неудачных попыток: вход без прохождения капчи не выполняется",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-30",
+        "local_id": "TC-BF-03",
+        "qase_id": "81",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Brute-force, порог 10 неудачных попыток: блокировка ключа «логин + IP» на 15 минут, 429 с Retry-After",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-31",
+        "local_id": "TC-BF-04",
+        "qase_id": "82",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Brute-force, порог 20 неудачных попыток с одного IP: блокировка IP на 15 минут",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-32",
+        "local_id": "TC-BF-05",
+        "qase_id": "83",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Успешный вход сбрасывает счётчик неудачных попыток «логин + IP»",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-33",
+        "local_id": "TC-RL-01",
+        "qase_id": "84",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Rate limiting: 60 запросов в минуту с IP проходят, 61-й возвращает 429 с Retry-After",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-34",
+        "local_id": "TC-RISK-04",
+        "qase_id": "85",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "RSK-02 (risk-based): параметры brute-force не блокируют легитимного пользователя",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-35",
+        "local_id": "TC-TLS-01",
+        "qase_id": "86",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "HTTP-запросы к странице и API входа редиректятся на HTTPS с кодом 308",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-36",
+        "local_id": "TC-TLS-02",
+        "qase_id": "87",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "HSTS (max-age=31536000; includeSubDomains) и минимальная версия TLS 1.2",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-37",
+        "local_id": "TC-CSRF-01",
+        "qase_id": "88",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "CSRF-защита: POST входа без токена или с невалидным токеном отклоняется с 403",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-38",
+        "local_id": "TC-XSS-01",
+        "qase_id": "89",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "XSS: пользовательский ввод экранируется при выводе и не исполняется",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-39",
+        "local_id": "TC-SQLI-01",
+        "qase_id": "90",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "SQL-инъекция в поле логина не исполняется, ошибки БД не раскрываются",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-40",
+        "local_id": "TC-PWD-01",
+        "qase_id": "91",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Хранение паролей: только хэш (Argon2id/bcrypt) с уникальной солью, без открытого пароля в API и логах",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-41",
+        "local_id": "TC-CSP-01",
+        "qase_id": "92",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "CSP: базовая политика запрещает inline-скрипты без явного разрешения",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-42",
+        "local_id": "TC-SESS-01",
+        "qase_id": "93",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Cookie сессии: HttpOnly, Secure, SameSite=Lax, Path=/, host-only и непрозрачный session ID",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-43",
+        "local_id": "TC-RISK-05",
+        "qase_id": "94",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "RSK-04 (risk-based): session ID недоступен из JavaScript и не хранится в web storage",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-44",
+        "local_id": "TC-SESS-02",
+        "qase_id": "95",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "TTL сессии без «Запомнить меня»: session cookie, idle 30 минут и absolute TTL 12 часов",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-45",
+        "local_id": "TC-SESS-03",
+        "qase_id": "96",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Logout: серверная инвалидация сессии — старый sid больше не принимается",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-46",
+        "local_id": "TC-LOG-01",
+        "qase_id": "97",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "Логирование и аудит входа: состав записи, отсутствие секретов и retention 90 дней",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-47",
+        "local_id": "TC-RISK-06",
+        "qase_id": "98",
+        "suite_id": "31",
+        "suite_name": "Обеспечение безопасности",
+        "title": "RSK-05 (risk-based): неуспешные попытки входа прослеживаются в аудите для разбора инцидента",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-48",
+        "local_id": "TC-A11Y-01",
+        "qase_id": "99",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Доступность ошибок: aria-describedby, aria-live=polite и фокус на первом невалидном поле",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-49",
+        "local_id": "TC-A11Y-02",
+        "qase_id": "100",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Клавиатурная доступность всех элементов формы и видимый focus ring",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-50",
+        "local_id": "TC-A11Y-03",
+        "qase_id": "101",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Контраст текста не ниже 4.5:1 для подписей, сообщений об ошибках и кнопки",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-51",
+        "local_id": "TC-RISK-07",
+        "qase_id": "102",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "RSK-03 (risk-based): поля и сообщения об ошибках доступны скрин-ридеру",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-52",
+        "local_id": "TC-RESP-01",
+        "qase_id": "103",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Mobile 320 px: одна колонка, элементы на всю ширину, tap-target ≥44 px, без горизонтальной прокрутки",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-53",
+        "local_id": "TC-RESP-02",
+        "qase_id": "104",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Desktop 1280 px: карточка формы не шире 420 px, центрирование, без горизонтальной прокрутки",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-54",
+        "local_id": "TC-AUTOFILL-01",
+        "qase_id": "105",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Автозаполнение: корректные name/autocomplete, paste и менеджер паролей работают",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-55",
+        "local_id": "TC-COMPAT-01",
+        "qase_id": "106",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Поддерживаемые браузеры: последние 2 версии Chrome, Firefox, Safari, Edge, iOS Safari и Android Chrome",
+        "status": "created"
+      },
+      {
+        "entity": "case",
+        "case_number": "TM-56",
+        "local_id": "TC-L10N-01",
+        "qase_id": "107",
+        "suite_id": "32",
+        "suite_name": "Доступность и адаптивность",
+        "title": "Локализация MVP: интерфейс страницы входа полностью на русском языке",
+        "status": "created"
+      }
+    ],
+    "reused_existing": [],
+    "failed": [],
+    "partial": [],
+    "read_back": {
+      "performed": true,
+      "method": "qase_list(entity=\"case\", filters={suite_id}) по 4 дочерним Suite + qase_get по каждому из 56 ТК + qase_project_context(дерево Suite)",
+      "suites": [
+        {
+          "qase_id": "28",
+          "title": "Страница авторизации пользователя",
+          "parent_id": null,
+          "cases_count": 0,
+          "children": [
+            "29",
+            "30",
+            "31",
+            "32"
+          ]
+        },
+        {
+          "qase_id": "29",
+          "title": "UI форма входа",
+          "parent_id": "28",
+          "cases_count": 12
+        },
+        {
+          "qase_id": "30",
+          "title": "Клиентская валидация и обработка ответов входа",
+          "parent_id": "28",
+          "cases_count": 14
+        },
+        {
+          "qase_id": "31",
+          "title": "Обеспечение безопасности",
+          "parent_id": "28",
+          "cases_count": 21
+        },
+        {
+          "qase_id": "32",
+          "title": "Доступность и адаптивность",
+          "parent_id": "28",
+          "cases_count": 9
+        }
+      ],
+      "cases_verified": 56,
+      "checks": [
+        "title (дословно)",
+        "tags (состав и порядок)",
+        "количество шагов",
+        "severity",
+        "priority",
+        "type",
+        "behavior",
+        "layer",
+        "status",
+        "to_be_automated",
+        "принадлежность к дочернему Suite"
+      ],
+      "mismatches": 0,
+      "result": "Все 56 ТК созданы и соответствуют Test Model Artifact: расхождений по Title/Tags/шагам/enum-полям/иерархии нет."
+    },
+    "field_mapping": {
+      "note": "Значения артефакта, не имеющие прямого аналога в Qase DEMO, приведены к допустимым значениям системных полей Qase (см. qase_list entity=\"system_field\").",
+      "severity": {
+        "blocker": "blocker(1)",
+        "critical": "critical(2)",
+        "major": "major(3)",
+        "normal": "normal(4)",
+        "minor": "minor(5)",
+        "trivial": "trivial(6)",
+        "mapping": "без изменений"
+      },
+      "priority": {
+        "HIGH": "high(1)",
+        "MEDIUM": "medium(2)",
+        "LOW": "low(3)"
+      },
+      "type": {
+        "positive": "functional(8)",
+        "negative": "functional(8)",
+        "boundary": "functional(8)",
+        "risk-based": "other(1)",
+        "note": "Базовые типы positive/negative/boundary в Qase не существуют; поведение различается полем Behavior, risk-based помечен как other (QA-проверка инварианта, не бизнес-требование)"
+      },
+      "behavior": {
+        "positive": "Positive(2)",
+        "negative": "Negative(3)"
+      },
+      "layer": {
+        "UI": "E2E(1)",
+        "API": "API(2)",
+        "UI+API": "E2E(1)",
+        "note": "Смешанные UI+API сценарии отнесены к E2E (сценарий выполняется через интерфейс)"
+      },
+      "status": {
+        "Actual": "Actual(0)"
+      },
+      "automation_status": {
+        "Not automated": "Automation status = Manual (isManual=true)"
+      },
+      "to_be_automated": {
+        "true": "isToBeAutomated=true (deprecated automation=1 «To be automated»)",
+        "false": "isToBeAutomated=false (automation=0 «Manual»)"
+      },
+      "tags": {
+        "mapping": "без изменений; SUB-xx — Local ID подзадачи Jira (Jira Issue Key отсутствуют)"
+      },
+      "preconditions": {
+        "mapping": "массив строк артефакта → нумерованный текст в поле Preconditions"
+      },
+      "not_transferred": [
+        "test_intent",
+        "risk_reference",
+        "open_question",
+        "blocker",
+        "source_requirement (кроме тегов FR-xx/SUB-xx)",
+        "acceptance_criteria — в Qase DEMO нет соответствующих полей; сохранены только в Test Model Artifact"
+      ]
+    },
+    "deviations": [
+      {
+        "id": "DEV-01",
+        "problem": "qase_case_bulk_create не применил suite_id: 54 ТК (id 54..107) были созданы без принадлежности к Suite.",
+        "detection": "read-back: qase_list(filters={suite_id}) вернул 2 ТК в Suite 29 и 0 в Suite 30/31/32; qase_get не содержал suite_id",
+        "resolution": "Выполнен qase_case_update(suite_id) для 54 ТК (id 54..107) в соответствии с иерархией Artifact; повторный read-back подтвердил 12/14/21/9 ТК в Suite 29/30/31/32",
+        "impact": "Устранено; дубликаты не создавались"
+      },
+      {
+        "id": "DEV-02",
+        "problem": "qase_case_bulk_create не применил isToBeAutomated: у 54 ТК флаг остался false.",
+        "detection": "read-back qase_get: isToBeAutomated=false при to_be_automated=true в Artifact",
+        "resolution": "Выполнен qase_case_update(automation=\"to-be-automated\") для 52 ТК (must have) и automation=\"is-not-automated\" для 4 ТК (TM-50, TM-51, TM-55, TM-56)",
+        "impact": "Устранено; итог: 52 ТК с isToBeAutomated=true, 4 — false (соответствует Artifact)"
+      },
+      {
+        "id": "DEV-03",
+        "problem": "TM-01 (id 52) создан одиночным qase_case_create без параметра isToBeAutomated (проверка допустимых enum-значений).",
+        "detection": "read-back: isToBeAutomated=false",
+        "resolution": "qase_case_update(id=52, automation=\"to-be-automated\") — подтверждено read-back (isToBeAutomated=true)",
+        "impact": "Устранено"
+      }
+    ],
+    "tool_errors": [],
+    "retries": 0,
+    "counts": {
+      "suites_created": 1,
+      "child_suites_created": 4,
+      "cases_created": 56,
+      "ready_total": 56,
+      "failed": 0,
+      "blocked": 0,
+      "reused_existing": 0,
+      "excluded_blocked_not_created": 13
+    },
+    "qase_gate_passed": true,
+    "completed_at": "2026-12-21T20:55:00+00:00"
+  },
+  "completion_status": {
+    "quality_gate_passed": true,
+    "self_refine_cycles": 2,
+    "refine_notes": [
+      "Self-Refine 1: устранён дубль по TTL/«Запомнить меня» — сценарий TTL без опции перенесён в дочерний Suite «Обеспечение безопасности» (TM-44), в Suite «UI форма входа» оставлен только ТК опции «Запомнить меня» (TM-11) без повторной проверки cookie TTL.",
+      "Self-Refine 1: сценарии с нерешёнными AMB/CNF/MI сформулированы только по подтверждённой части (TM-19, TM-20, TM-21, TM-22, TM-29, TM-30, TM-37, TM-41, TM-44, TM-45, TM-52, TM-53, TM-55); непроверяемые части вынесены в excluded_blocked[] (13 записей).",
+      "Self-Refine 1: добавлен traceability_matrix по требованиям, flows, VR, BND, рискам и подзадачам; проверено, что все 23 требования покрыты и все 16 подзадач имеют минимум один ТК с соответствующим тегом.",
+      "Self-Refine 1: проверено отсутствие пустых сущностей (4 дочерних Suite, в каждом ≥1 ТК) и отсутствие ТК без требования/подзадачи.",
+      "Self-Refine 2: убраны утверждения, не следующие из Requirement Review: из TM-55 удалена проверка перекрытия полей экранной клавиатурой (MI-07), из TM-56 — требование атрибута lang=\"ru\" (не задано в NFR-02); проверка локализации ограничена подтверждённой частью («только русский язык»).",
+      "Self-Refine 2: в корневой Suite добавлено пустое test_cases=[] (по схеме контракта), трассировка FR-01/FR-10 приведена в соответствие с source_requirement ТК (TM-12, TM-17); повторно пройдены JSON Schema и кросс-проверка scripts/validate_artifacts.py."
+    ],
+    "completion_criteria_checked": {
+      "qase_hierarchy_followed": true,
+      "no_empty_entities": true,
+      "coverage_traced": true,
+      "cases_only_for_jira_backed_requirements": true,
+      "critical_requirements_covered": true,
+      "positive_scenarios_covered": true,
+      "negative_scenarios_covered": true,
+      "validation_rules_covered": true,
+      "boundaries_covered": true,
+      "expected_results_defined": true,
+      "mandatory_attributes_filled": true,
+      "subtask_tags_present": true,
+      "priority_assigned": true,
+      "traceability_preserved": true,
+      "risk_based_separated": true,
+      "no_unjustified_duplicates": true,
+      "ambiguities_and_blockers_visible": true,
+      "ready_for_qase_tool": true
+    },
+    "counts": {
+      "test_suites": 1,
+      "child_suites": 4,
+      "test_cases": 56,
+      "excluded_blocked": 13,
+      "designed_not_created": 0
+    },
+    "qase_gate_passed": true,
+    "qase_gate_notes": [
+      "Qase Tool-операции выполнены после Test Design Gate и явной инструкции Orchestrator.",
+      "Создано: 1 Suite раздела + 4 дочерних Suite + 56 ТК; иерархия Suite → дочерний Suite → ТК подтверждена read-back.",
+      "Количество созданных ТК = 56 = количеству сценариев, готовых к созданию в Artifact; пропущенных и лишних нет.",
+      "13 сценариев/частей из excluded_blocked[] в Qase не создавались (ожидают решения владельца требований).",
+      "Поля ТК приведены к допустимым значениям Qase (field_mapping); содержательная часть (Title/Steps/Expected/Tags) не изменялась."
+    ]
+  },
+  "status": "READY",
+  "status_reason": "creation_status=CREATED: Test Model создана в Qase-проекте DEMO — 5 Suite (1 раздел + 4 подраздела) и 56 ТК; read-back подтвердил соответствие Artifact. Контрактное поле status оставлено READY, так как схема contracts/schemas/test_model.schema.json допускает только BLOCKED/INVALID/READY. 13 элементов excluded_blocked не создавались (требуют решения человека).",
+  "creation_status": "CREATED"
+}

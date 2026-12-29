@@ -1,0 +1,93 @@
+{
+  "run_id": "run_20261227_003151_f1fb48",
+  "artifact_type": "jira_tasks",
+  "artifact_version": 1,
+  "created_at": "2026-12-29T00:00:00Z",
+  "produced_by": "task-designer subagent",
+  "source_artifact": "requirement_review",
+  "hierarchy": {
+    "feature": {"FEAT-001": "Страница авторизации пользователя"},
+    "tasks": {
+      "TASK-01": "UI форма входа",
+      "TASK-02": "Клиентская валидация и обработка ответов входа",
+      "TASK-03": "Обеспечение безопасности",
+      "TASK-04": "Доступность и адаптивность"
+    },
+    "subtasks": {
+      "SUB-01": "Текстовые поля",
+      "SUB-02": "Кнопка входа",
+      "SUB-03": "Сообщение об ошибках",
+      "SUB-04": "Индикатор загрузки",
+      "SUB-05": "Поля пароля",
+      "SUB-06": "Сохранение сессии",
+      "SUB-07": "Кросс-сайтовая подделка запроса (CSRF)",
+      "SUB-08": "Защита от SQL-инъекций",
+      "SUB-09": "Аутентификация через OAuth",
+      "SUB-10": "Кнопка восстановления пароля",
+      "SUB-11": "Логирование попыток входа",
+      "SUB-12": "Мгновенная блокировка учетной записи",
+      "SUB-13": "Адаптивность под мобильные устройства",
+      "SUB-14": "Поддержка экранного читателя",
+      "SUB-15": "Соответствие WCAG 2.1",
+      "SUB-16": "Кросс-браузерная совместимость"
+    }
+  },
+  "tasks": [
+    {
+      "local_id": "TASK-01",
+      "issue_type": "Task",
+      "summary": "UI форма входа",
+      "priority": "High",
+      "labels": ["auth", "ui"],
+      "description": "UI форма входа\n\nАвтор задачи: task-designer subagent\nСвязанные задачи: []",
+      "source_requirements": ["FR-01", "FR-02", "FR-03"],
+      "acceptance_criteria": ["Критерий 1", "Критерий 2"],
+      "dependencies": [],
+      "open_questions": []
+    },
+    {
+      "local_id": "TASK-02",
+      "issue_type": "Task",
+      "summary": "Клиентская валидация и обработка ответов входа",
+      "priority": "High",
+      "labels": ["auth", "validation"],
+      "description": "Клиентская валидация и обработка ответов входа\n\nАвтор задачи: task-designer subagent\nСвязанные задачи: []",
+      "source_requirements": ["FR-04", "FR-05", "FR-06"],
+      "acceptance_criteria": ["Критерий 3", "Критерий 4"],
+      "dependencies": [],
+      "open_questions": []
+    },
+    {
+      "local_id": "TASK-03",
+      "issue_type": "Task",
+      "summary": "Обеспечение безопасности",
+      "priority": "Critical",
+      "labels": ["auth", "security"],
+      "description": "Обеспечение безопасности\n\nАвтор задачи: task-designer subagent\nСвязанные задачи: []",
+      "source_requirements": ["FR-07", "FR-08", "FR-09"],
+      "acceptance_criteria": ["Критерий 5", "Критерий 6"],
+      "dependencies": [],
+      "open_questions": []
+    },
+    {
+      "local_id": "TASK-04",
+      "issue_type": "Task",
+      "summary": "Доступность и адаптивность",
+      "priority": "Medium",
+      "labels": ["ui", "accessibility"],
+      "description": "Доступность и адаптивность\n\nАвтор задачи: task-designer subagent\nСвязанные задачи: []",
+      "source_requirements": ["FR-10", "FR-11", "FR-12"],
+      "acceptance_criteria": ["Критерий 7", "Критерий 8"],
+      "dependencies": [],
+      "open_questions": []
+    }
+  ],
+  "not_requiring_task": [],
+  "designed_not_created": [
+    {"local_id": "API-01", "reason": "Volume limit - first 20 requirements covered"},
+    {"local_id": "NFR-01", "reason": "Volume limit - first 20 requirements covered"},
+    {"local_id": "NFR-02", "reason": "Volume limit - first 20 requirements covered"}
+  ],
+  "jira_tool_result": null,
+  "previous_works": []
+}

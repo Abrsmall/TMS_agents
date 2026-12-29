@@ -1,0 +1,2471 @@
+{
+  "run_id": "run_20261227_043320_9b0535",
+  "artifact_type": "test_model",
+  "artifact_version": "1",
+  "created_at": "2026-12-27T05:20:00+00:00",
+  "produced_by": "test-designer subagent (Skill test-design)",
+  "source_artifact": "artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+  "source_requirement_review": "artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+  "source_jira_tasks": "artifacts/eval_run_20261227_043320_9b0535/jira_tasks.json",
+  "status": "READY",
+  "eval_run": true,
+  "eval_marker": "eval-run:run_20261227_043320_9b0535",
+  "qase_project": "EVAL",
+  "test_suites": [
+    {
+      "id": "TS-EVAL-01",
+      "name": "[EVAL] Страница авторизации пользователя",
+      "qase_id": "17",
+      "description": "Suite раздела «Страница авторизации пользователя» (Jira Feature KAN-82). Иерархия: раздел → 4 подраздела → тест-кейсы. Источник: Requirement Review run_20261227_043320_9b0535, sections[0].\n\neval-run:run_20261227_043320_9b0535",
+      "test_cases": [],
+      "child_suites": [
+        {
+          "id": "TS-EVAL-01-UI",
+          "name": "[EVAL] UI форма входа",
+          "qase_id": "18",
+          "parent_suite_id": "17",
+          "description": "Дочерний Suite подраздела «UI форма входа» (Jira «Задача» KAN-83).\nНазначение: Элементы формы входа и их поведение: поле логина, поле пароля и кнопка показа/скрытия пароля, кнопка «Войти» и отправка по Enter, ссылки «Забыли пароль?» и «Зарегистрироваться», опция «Запомнить меня».\nТребования: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07. Подзадачи Jira (теги ТК): KAN-87…KAN-91.\n\neval-run:run_20261227_043320_9b0535",
+          "test_cases": [
+            {
+              "case_number": "TC-UI-01",
+              "qase_id": "62",
+              "title": "[EVAL] Поле логина: видимая подпись «Email или телефон» и обязательные атрибуты",
+              "description": "Тип (Test Model): positive. Требования: FR-01. Критерии приёмки: AC-01. Правило VR-04 (сохранение ввода) проверяется в шаге 3.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-87"
+              ],
+              "source_requirement": [
+                "FR-01"
+              ],
+              "acceptance_criteria": [
+                "AC-01"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта по HTTPS; доступен режим инспекции DOM.",
+              "steps": [
+                {
+                  "action": "Проверить наличие видимой подписи у поля логина и её связь с полем",
+                  "expected_result": "Подпись «Email или телефон» видима и связана с полем ввода; placeholder (если присутствует) не заменяет label"
+                },
+                {
+                  "action": "Проверить атрибуты поля логина",
+                  "expected_result": "type=\"text\", name=\"login\", autocomplete=\"username\", inputmode=\"text\""
+                },
+                {
+                  "action": "Вызвать ошибку валидации логина и проверить значение поля",
+                  "expected_result": "Введённое значение логина не очищается (VR-04)"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-02",
+              "qase_id": "63",
+              "title": "[EVAL] Граница длины логина: 254 символа",
+              "description": "Тип (Test Model): boundary. Требования: FR-01. Границы: BND-01, VR-02.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "minor",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-87"
+              ],
+              "source_requirement": [
+                "FR-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта; подготовлены тестовые строки длиной 254 и более 254 символов, соответствующие формату email.",
+              "steps": [
+                {
+                  "action": "Ввести email длиной 254 символа, соответствующий VR-02, и инициировать проверку формата",
+                  "expected_result": "Значение принимается: ошибка формата не появляется"
+                },
+                {
+                  "action": "Ввести значение длиной более 254 символов",
+                  "expected_result": "Превышение лимита не допускается: значение не может быть отправлено на сервер (maxlength=254 либо ошибка валидации)"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-03",
+              "qase_id": "64",
+              "title": "[EVAL] Поле пароля: подпись, скрытый ввод, лимит длины и отсутствие пароля в сообщениях",
+              "description": "Тип (Test Model): positive. Требования: FR-02. Проверяется скрытие символов, атрибуты поля и запрет вывода пароля в сообщениях об ошибках.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-88"
+              ],
+              "source_requirement": [
+                "FR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Проверить подпись и атрибуты поля пароля",
+                  "expected_result": "Видимая подпись «Пароль»; type=\"password\", name=\"password\", autocomplete=\"current-password\"; символы скрыты"
+                },
+                {
+                  "action": "Ввести пароль длиной 128 символов",
+                  "expected_result": "Значение принимается, ввод не обрезается"
+                },
+                {
+                  "action": "Вызвать ошибку входа и осмотреть все отображаемые сообщения",
+                  "expected_result": "Пароль не выводится в текстах сообщений об ошибках"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-04",
+              "qase_id": "65",
+              "title": "[EVAL] Показ/скрытие пароля кнопкой-глазом (клик, клавиатура, сброс при отправке)",
+              "description": "Тип (Test Model): positive. Требования: FR-03. Критерии приёмки: AC-05.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-88"
+              ],
+              "source_requirement": [
+                "FR-03"
+              ],
+              "acceptance_criteria": [
+                "AC-05"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "В поле пароля введено значение; страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Нажать кнопку-глаз",
+                  "expected_result": "type поля меняется с password на text; aria-label «Скрыть пароль»; aria-pressed=true"
+                },
+                {
+                  "action": "Нажать кнопку повторно",
+                  "expected_result": "type возвращается в password; aria-label «Показать пароль»; aria-pressed=false"
+                },
+                {
+                  "action": "Сфокусировать кнопку-глаз и нажать Enter, затем Space",
+                  "expected_result": "Видимость пароля переключается; кнопка не отправляет форму (type=\"button\")"
+                },
+                {
+                  "action": "Отправить форму",
+                  "expected_result": "Состояние кнопки-глаза сброшено в «скрыто»"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-05",
+              "qase_id": "66",
+              "title": "[EVAL] Границы поля пароля: 129 символов, Unicode и NUL",
+              "description": "Тип (Test Model): boundary. Требования: FR-02. Правила: VR-03, BND-03.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "minor",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-88"
+              ],
+              "source_requirement": [
+                "FR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Ввести пароль длиной 129 символов",
+                  "expected_result": "Превышение не допускается: ввод ограничен 128 символами либо появляется ошибка валидации"
+                },
+                {
+                  "action": "Ввести значение с Unicode-символами (кириллица, эмодзи)",
+                  "expected_result": "Значение принимается без ошибки (VR-03 допускает любые Unicode-символы)"
+                },
+                {
+                  "action": "Попытаться ввести значение, содержащее NUL-символ",
+                  "expected_result": "Символ NUL не допускается; значение с NUL отклоняется"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-06",
+              "qase_id": "67",
+              "title": "[EVAL] Кнопка «Войти» disabled при пустом поле и активна при заполненных полях",
+              "description": "Тип (Test Model): negative. Требования: FR-04. Критерии приёмки: AC-02. Правило VR-05 (блокировка кнопки).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-89"
+              ],
+              "source_requirement": [
+                "FR-04"
+              ],
+              "acceptance_criteria": [
+                "AC-02"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта, оба поля пусты.",
+              "steps": [
+                {
+                  "action": "Проверить состояние кнопки «Войти» при пустых полях",
+                  "expected_result": "Кнопка disabled, текст «Войти»"
+                },
+                {
+                  "action": "Заполнить только логин",
+                  "expected_result": "Кнопка остаётся disabled"
+                },
+                {
+                  "action": "Заполнить оба поля",
+                  "expected_result": "Кнопка активна"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-07",
+              "qase_id": "68",
+              "title": "[EVAL] Отправка формы: блокировка кнопки, aria-busy и отсутствие двойной отправки (клик и Enter)",
+              "description": "Тип (Test Model): positive. Требования: FR-04, FR-05. Критерии приёмки: AC-03, AC-04. Альтернативный поток: отправка клавишей Enter проверяется в шаге 3.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-89"
+              ],
+              "source_requirement": [
+                "FR-04",
+                "FR-05"
+              ],
+              "acceptance_criteria": [
+                "AC-03",
+                "AC-04"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Подготовлены валидные учётные данные; включён мониторинг сетевых запросов.",
+              "steps": [
+                {
+                  "action": "Заполнить поля и нажать «Войти», зафиксировать состояние кнопки и число запросов",
+                  "expected_result": "Кнопка disabled, aria-busy=true, отправлен ровно один запрос"
+                },
+                {
+                  "action": "Во время выполнения запроса несколько раз нажать кнопку",
+                  "expected_result": "Новые запросы не создаются"
+                },
+                {
+                  "action": "В отдельном прогоне отправить форму клавишей Enter из поля логина и быстро повторить Enter",
+                  "expected_result": "Выполняется ровно одна отправка (AC-04), дублей нет"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-08",
+              "qase_id": "69",
+              "title": "[EVAL] Ссылки «Забыли пароль?» и «Зарегистрироваться»: адреса и клавиатурный доступ",
+              "description": "Тип (Test Model): positive. Требования: FR-06. Критерии приёмки: AC-06. Зависимости: DEP-01, DEP-02 (сами страницы вне scope).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "minor",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-90"
+              ],
+              "source_requirement": [
+                "FR-06"
+              ],
+              "acceptance_criteria": [
+                "AC-06"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Проверить текст и href ссылки «Забыли пароль?»",
+                  "expected_result": "Понятный текст, href=/password-recovery"
+                },
+                {
+                  "action": "Активировать ссылку с клавиатуры (Tab + Enter)",
+                  "expected_result": "Выполняется переход на /password-recovery"
+                },
+                {
+                  "action": "Проверить текст и href ссылки «Зарегистрироваться» и активировать её с клавиатуры",
+                  "expected_result": "href=/registration; выполняется переход на /registration"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-UI-09",
+              "qase_id": "70",
+              "title": "[EVAL] «Запомнить меня»: выключена по умолчанию и продлевает сессию до 30 дней",
+              "description": "Тип (Test Model): boundary. Требования: FR-07. Критерии приёмки: AC-07. Бизнес-правило BR-02, граница BND-05. Открытый вопрос: OQ-06/AMB-07 (применяется ли idle TTL 30 минут к такой сессии) — не покрывается.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-91"
+              ],
+              "source_requirement": [
+                "FR-07"
+              ],
+              "acceptance_criteria": [
+                "AC-07"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-06/AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня»",
+              "preconditions": "Страница авторизации открыта; подготовлены валидные учётные данные.",
+              "steps": [
+                {
+                  "action": "Проверить состояние чекбокса при открытии формы",
+                  "expected_result": "Чекбокс с видимой подписью «Запомнить меня» выключен по умолчанию"
+                },
+                {
+                  "action": "Включить чекбокс и выполнить вход",
+                  "expected_result": "В теле POST /api/auth/login передано rememberMe=true"
+                },
+                {
+                  "action": "Проверить ответ и cookie",
+                  "expected_result": "Set-Cookie sid с Max-Age=2592000; серверная сессия с absolute TTL 30 дней (BR-02)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TS-EVAL-01-VAL",
+          "name": "[EVAL] Клиентская валидация и обработка ответов входа",
+          "qase_id": "19",
+          "parent_suite_id": "17",
+          "description": "Дочерний Suite подраздела «Клиентская валидация и обработка ответов входа» (Jira «Задача» KAN-84).\nНазначение: Клиентская валидация логина и пароля, обработка успешного входа (редирект, cookie сессии), обработка ошибок входа (401), API-контракт входа.\nТребования: FR-10, FR-08, FR-09, API-01. Подзадачи Jira (теги ТК): KAN-92…KAN-94.\n\neval-run:run_20261227_043320_9b0535",
+          "test_cases": [
+            {
+              "case_number": "TC-VAL-01",
+              "qase_id": "71",
+              "title": "[EVAL] Неверный формат логина: текст ошибки, сохранение ввода и скрытие ошибки после исправления",
+              "description": "Тип (Test Model): negative. Требования: FR-10. Критерии приёмки: AC-11. Правила: VR-02, VR-04. Открытый вопрос: OQ-10/CNF-03 (способ инициации отправки при disabled-кнопке) — сценарий пустой формы вынесен в excluded_blocked.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-92"
+              ],
+              "source_requirement": [
+                "FR-10"
+              ],
+              "acceptance_criteria": [
+                "AC-11"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-10/CNF-03: способ инициации отправки при disabled-кнопке не определён",
+              "preconditions": "Страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Ввести «abc» в поле логина, заполнить пароль и инициировать отправку доступным способом",
+                  "expected_result": "Под полем логина отображается ошибка «Введите корректный email или телефон»; значения логина и пароля не очищены"
+                },
+                {
+                  "action": "Исправить логин на корректный email",
+                  "expected_result": "Ошибка формата скрывается"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-02",
+              "qase_id": "72",
+              "title": "[EVAL] Формат телефона: нормализация и границы regex",
+              "description": "Тип (Test Model): boundary. Требования: FR-10. Правило VR-02, граница BND-02. Открытые вопросы: OQ-11/AMB-11/MI-10 (лимит raw-ввода 20) и OQ-13/AMB-13 (что передаётся в API) — не покрываются.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-92"
+              ],
+              "source_requirement": [
+                "FR-10"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "OQ-11/AMB-11/MI-10 (лимит raw-ввода телефона 20) и OQ-13/AMB-13 (какое значение логина передаётся в API) — не покрываются",
+              "preconditions": "Страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Ввести «8 999 123-45-67» и инициировать проверку формата",
+                  "expected_result": "Ошибки нет; значение нормализуется в +79991234567 (удаляются пробелы и дефисы, 11 цифр с 8 → +7 и последние 10 цифр)"
+                },
+                {
+                  "action": "Ввести «+7 (999) 123-45-67»",
+                  "expected_result": "Ошибки формата нет (скобки и пробелы удаляются)"
+                },
+                {
+                  "action": "Ввести значение из 6 цифр",
+                  "expected_result": "Ошибка «Введите корректный email или телефон»"
+                },
+                {
+                  "action": "Ввести значение из 16 цифр",
+                  "expected_result": "Ошибка «Введите корректный email или телефон» (regex допускает 7–15 цифр)"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-03",
+              "qase_id": "73",
+              "title": "[EVAL] Пустые значения не отправляются на сервер",
+              "description": "Тип (Test Model): negative. Требования: FR-10. Правило VR-01. Проверяется инвариант отправки, а не тексты ошибок пустой формы (AC-10 недостижим — CNF-03).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-92"
+              ],
+              "source_requirement": [
+                "FR-10"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "CNF-03/OQ-10: тексты ошибок пустой формы (AC-10) недостижимы — вынесены в excluded_blocked",
+              "preconditions": "Включён мониторинг сетевых запросов; страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Заполнить логин, оставить пароль пустым и попытаться инициировать отправку",
+                  "expected_result": "Запрос POST /api/auth/login не отправляется; кнопка «Войти» disabled (VR-05)"
+                },
+                {
+                  "action": "Очистить логин, заполнить пароль и повторить попытку",
+                  "expected_result": "Запрос POST /api/auth/login не отправляется"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-04",
+              "qase_id": "74",
+              "title": "[EVAL] Приоритет редиректа после успешного входа",
+              "description": "Тип (Test Model): positive. Требования: FR-08. Критерии приёмки: AC-08. Открытые вопросы: OQ-02/CNF-01/AMB-02/MI-02 (источник returnUrl) и OQ-05/AMB-06/MI-05 (редирект для прочих ролей) — не покрываются.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-93"
+              ],
+              "source_requirement": [
+                "FR-08"
+              ],
+              "acceptance_criteria": [
+                "AC-08"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-02/CNF-01 (источник returnUrl) и OQ-05/AMB-06/MI-05 (редирект для ролей, отличных от admin/user) — не покрываются",
+              "preconditions": "Подготовлены учётные записи с ролями admin и user; сервер доступен.",
+              "steps": [
+                {
+                  "action": "Выполнить успешный вход при наличии безопасного относительного returnUrl",
+                  "expected_result": "Выполняется редирект на указанный same-origin путь"
+                },
+                {
+                  "action": "Выполнить вход без returnUrl под ролью admin",
+                  "expected_result": "Редирект на /admin"
+                },
+                {
+                  "action": "Выполнить вход без returnUrl под ролью user",
+                  "expected_result": "Редирект на /account"
+                },
+                {
+                  "action": "Выполнить вход без returnUrl при отсутствии role-based default",
+                  "expected_result": "Редирект на /home"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-05",
+              "qase_id": "75",
+              "title": "[EVAL] Запрет внешних URL и javascript: в редиректе после входа",
+              "description": "Тип (Test Model): negative. Требования: FR-08. Критерии приёмки: AC-08. Риск: RSK-06. Бизнес-правила BR-06 и BR-07; риск open redirect (RSK-06).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-93"
+              ],
+              "source_requirement": [
+                "FR-08"
+              ],
+              "acceptance_criteria": [
+                "AC-08"
+              ],
+              "risk_reference": [
+                "RSK-06"
+              ],
+              "open_question": null,
+              "preconditions": "Сервер доступен; тестовый стенд позволяет задать подставной redirectUrl/returnUrl.",
+              "steps": [
+                {
+                  "action": "Выполнить успешный вход, передав redirectUrl/returnUrl = https://evil.example",
+                  "expected_result": "Редиректа на внешний URL не происходит; используется role-based default или /home"
+                },
+                {
+                  "action": "Выполнить успешный вход, передав redirectUrl = javascript:alert(1)",
+                  "expected_result": "Редирект не выполняется, скрипт не исполняется"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-06",
+              "qase_id": "76",
+              "title": "[EVAL] Обработка 401: нейтральное сообщение, сохранение логина, очистка пароля, фокус",
+              "description": "Тип (Test Model): negative. Требования: FR-09, API-01. Критерии приёмки: AC-09, AC-12. Бизнес-правило BR-01, правило VR-04.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-94"
+              ],
+              "source_requirement": [
+                "FR-09",
+                "API-01"
+              ],
+              "acceptance_criteria": [
+                "AC-09",
+                "AC-12"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Существует тестовая учётная запись; известен верный логин и неверный пароль.",
+              "steps": [
+                {
+                  "action": "Ввести существующий логин и неверный пароль, отправить форму, проверить ответ API",
+                  "expected_result": "Ответ 401 с телом {code: INVALID_CREDENTIALS, message: «Неверный логин или пароль»}"
+                },
+                {
+                  "action": "Проверить отображение ошибки и состояние полей",
+                  "expected_result": "Сообщение «Неверный логин или пароль»; какое именно поле неверно — не уточняется; логин сохранён; пароль очищен"
+                },
+                {
+                  "action": "Проверить фокус и состояние кнопки",
+                  "expected_result": "Фокус переведён в поле пароля; кнопка «Войти» разблокирована"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-07",
+              "qase_id": "77",
+              "title": "[EVAL] API-контракт успешного входа: тело запроса и ответ 200",
+              "description": "Тип (Test Model): positive. Требования: API-01. Проверяется контракт POST /api/auth/login (тело запроса, ответ 200, Set-Cookie). Флаги cookie проверяются в TC-SEC-10.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "functional",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-94"
+              ],
+              "source_requirement": [
+                "API-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Получен валидный CSRF-токен; есть валидные учётные данные.",
+              "steps": [
+                {
+                  "action": "Отправить POST /api/auth/login с Content-Type application/json и телом {login, password, rememberMe, csrfToken}",
+                  "expected_result": "Ответ 200; тело содержит поле redirectUrl"
+                },
+                {
+                  "action": "Проверить заголовки ответа",
+                  "expected_result": "Присутствует Set-Cookie sid"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-VAL-08",
+              "qase_id": "78",
+              "title": "[EVAL] Обход клиентской валидации: сервер отклоняет некорректный формат логина и пустой пароль",
+              "description": "Тип (Test Model): risk-based. Требования: API-01, FR-10. Риск: RSK-01. QA/Risk-based: проверяется инвариант «вход невозможен при невалидных данных, даже если клиентская валидация обойдена». Открытый вопрос: OQ-01/AMB-05/MI-01 (UI-тексты для 400) — UI-поведение не покрывается.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "risk-based",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-94"
+              ],
+              "source_requirement": [
+                "API-01",
+                "FR-10"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-01"
+              ],
+              "open_question": "OQ-01/AMB-05/MI-01: UI-тексты и поведение для 400/403/500 не определены",
+              "preconditions": "Запросы отправляются напрямую в API, минуя UI.",
+              "steps": [
+                {
+                  "action": "Отправить POST /api/auth/login с логином «abc» и валидным паролем",
+                  "expected_result": "Ответ 400 (ошибка валидации); аутентификация не выполняется; Set-Cookie sid не выдаётся"
+                },
+                {
+                  "action": "Отправить POST /api/auth/login с валидным логином и пустым паролем",
+                  "expected_result": "Ответ 400; аутентификация не выполняется"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TS-EVAL-01-SEC",
+          "name": "[EVAL] Обеспечение безопасности",
+          "qase_id": "20",
+          "parent_suite_id": "17",
+          "description": "Дочерний Suite подраздела «Обеспечение безопасности» (Jira «Задача» KAN-85).\nНазначение: Обработка сетевых ошибок и таймаута, brute-force и rate limiting, HTTPS, хранение паролей и защита от атак, сессии, cookie и логирование.\nТребования: FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, NFR-01. Подзадачи Jira (теги ТК): KAN-95…KAN-99.\n\neval-run:run_20261227_043320_9b0535",
+          "test_cases": [
+            {
+              "case_number": "TC-SEC-01",
+              "qase_id": "79",
+              "title": "[EVAL] Сетевая ошибка и таймаут 10 секунд без автоматического повтора",
+              "description": "Тип (Test Model): negative. Требования: FR-11. Критерии приёмки: AC-19. Граница BND-04.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "functional",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-95"
+              ],
+              "source_requirement": [
+                "FR-11"
+              ],
+              "acceptance_criteria": [
+                "AC-19"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Стенд позволяет имитировать недоступность API и задержку ответа более 10 секунд.",
+              "steps": [
+                {
+                  "action": "Отправить форму при недоступном API",
+                  "expected_result": "Сообщение «Не удалось выполнить вход. Проверьте соединение и попробуйте позже»; кнопка разблокирована"
+                },
+                {
+                  "action": "Отправить форму при задержке ответа более 10 секунд",
+                  "expected_result": "По истечении 10 секунд показывается то же сообщение; кнопка разблокирована"
+                },
+                {
+                  "action": "Наблюдать сетевую активность в течение 10 секунд после ошибки",
+                  "expected_result": "Автоматический повторный запрос не выполняется"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-02",
+              "qase_id": "80",
+              "title": "[EVAL] Пороги brute-force: задержка, блокировка «логин + IP», блокировка IP и сброс счётчика",
+              "description": "Тип (Test Model): boundary. Требования: FR-12. Критерии приёмки: AC-16. Бизнес-правило BR-05, граница BND-06. Открытые вопросы: OQ-04/CNF-02/AMB-04 (429 на порогах 3 и 5) и OQ-03/AMB-03 (окно счётчика для порогов 5 и 10) — не покрываются.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-96"
+              ],
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [
+                "AC-16"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-04/CNF-02/AMB-04 (условия 429 на порогах 3 и 5) и OQ-03/AMB-03 (окно счётчика) — не покрываются",
+              "preconditions": "Тестовый стенд с возможностью сброса счётчиков; известны тестовый логин и IP.",
+              "steps": [
+                {
+                  "action": "Выполнить 3 неудачные попытки за 15 минут по ключу «логин + IP»",
+                  "expected_result": "Ответы приходят с задержкой около 1 секунды"
+                },
+                {
+                  "action": "Довести число неудачных попыток до 10 по тому же ключу",
+                  "expected_result": "Ключ «логин + IP» блокируется на 15 минут; возвращается 429 с заголовком Retry-After; текст «Слишком много попыток входа. Попробуйте позже»"
+                },
+                {
+                  "action": "Выполнить 20 неудачных попыток с одного IP (разные логины)",
+                  "expected_result": "IP блокируется на 15 минут; возвращается 429 с Retry-After"
+                },
+                {
+                  "action": "После сброса блокировки выполнить успешный вход в пределах порога 3, затем одну неудачную попытку",
+                  "expected_result": "Счётчик «логин + IP» сброшен успешным входом: задержка и блокировка не применяются"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-03",
+              "qase_id": "81",
+              "title": "[EVAL] После 5 неудачных попыток вход без капчи невозможен",
+              "description": "Тип (Test Model): negative. Требования: FR-12. Критерии приёмки: AC-16. Проверяется только подтверждённая часть требования «требуется капча». Открытые вопросы: OQ-03/AMB-03/MI-03 (тип, провайдер, UI и текст ошибки капчи, окно счётчика) и AMB-09 (учёт неверной капчи) — не покрываются.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-96"
+              ],
+              "source_requirement": [
+                "FR-12"
+              ],
+              "acceptance_criteria": [
+                "AC-16"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-03/AMB-03/MI-03 (параметры капчи) и AMB-09 (учёт неверной капчи) — не покрываются",
+              "preconditions": "Счётчики неудачных попыток сброшены; страница авторизации открыта.",
+              "steps": [
+                {
+                  "action": "Выполнить 5 неудачных попыток за 15 минут по ключу «логин + IP»",
+                  "expected_result": "Порог требования капчи достигнут (поведение фиксируется по реакции системы, параметры капчи не проверяются)"
+                },
+                {
+                  "action": "Попытаться выполнить вход с валидными учётными данными, не проходя капчу",
+                  "expected_result": "Успешный вход невозможен: ответ не 200, Set-Cookie sid не выдаётся"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-04",
+              "qase_id": "82",
+              "title": "[EVAL] Rate limiting: 60 запросов в минуту с одного IP",
+              "description": "Тип (Test Model): boundary. Требования: FR-13. Бизнес-правило BR-10, граница BND-07. Каждый запрос выполняется с уникальным логином, чтобы не срабатывал счётчик «логин + IP».\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-96"
+              ],
+              "source_requirement": [
+                "FR-13"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Счётчики brute-force сброшены; запросы отправляются с одного IP с разными логинами.",
+              "steps": [
+                {
+                  "action": "Выполнить 60 запросов к POST /api/auth/login в течение одной минуты",
+                  "expected_result": "Запросы обрабатываются; 429 по правилу rate limiting не возвращается"
+                },
+                {
+                  "action": "Выполнить 61-й запрос в ту же минуту",
+                  "expected_result": "Ответ 429 Too Many Requests с заголовком Retry-After"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-05",
+              "qase_id": "83",
+              "title": "[EVAL] Доступ только по HTTPS: редирект 308 и HSTS",
+              "description": "Тип (Test Model): positive. Требования: FR-14. Критерии приёмки: AC-14. Бизнес-правило BR-03, граница BND-11; зависимость DEP-05.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "security",
+              "behavior": "positive",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-97"
+              ],
+              "source_requirement": [
+                "FR-14"
+              ],
+              "acceptance_criteria": [
+                "AC-14"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "HTTPS-инфраструктура доступна (DEP-05).",
+              "steps": [
+                {
+                  "action": "Открыть страницу авторизации по http://",
+                  "expected_result": "Ответ 308 с редиректом на тот же адрес по https://"
+                },
+                {
+                  "action": "Отправить POST /api/auth/login по http://",
+                  "expected_result": "Запрос не обрабатывается: 308-редирект на HTTPS; форма входа по HTTP недоступна"
+                },
+                {
+                  "action": "Проверить заголовок Strict-Transport-Security",
+                  "expected_result": "max-age=31536000; includeSubDomains"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-06",
+              "qase_id": "84",
+              "title": "[EVAL] Соединение по TLS ниже 1.2 отклоняется",
+              "description": "Тип (Test Model): negative. Требования: FR-14. Граница BND-11 (минимальная версия TLS 1.2).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-97"
+              ],
+              "source_requirement": [
+                "FR-14"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Доступен инструмент установки TLS-соединения с выбором версии протокола.",
+              "steps": [
+                {
+                  "action": "Установить соединение с TLS 1.0 и отдельно с TLS 1.1",
+                  "expected_result": "Соединение отклоняется; страница и эндпоинт входа недоступны"
+                },
+                {
+                  "action": "Установить соединение с TLS 1.2 и 1.3",
+                  "expected_result": "Соединение устанавливается успешно"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-07",
+              "qase_id": "85",
+              "title": "[EVAL] Хранение паролей: только хэш с уникальной солью, пароль не возвращается через API",
+              "description": "Тип (Test Model): positive. Требования: FR-15. Бизнес-правило BR-04; зависимость DEP-07.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "security",
+              "behavior": "positive",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-98"
+              ],
+              "source_requirement": [
+                "FR-15"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Есть доступ к тестовому хранилищу пользователей; подготовлены две учётные записи с одинаковым тестовым паролем.",
+              "steps": [
+                {
+                  "action": "Проверить значения паролей в хранилище для двух учётных записей",
+                  "expected_result": "Хранятся только хэши; хэши различаются (уникальная соль); значений в открытом виде нет"
+                },
+                {
+                  "action": "Определить алгоритм хэширования",
+                  "expected_result": "Используется Argon2id (допустим bcrypt как fallback)"
+                },
+                {
+                  "action": "Проверить ответы API входа и ошибок",
+                  "expected_result": "Пароль в открытом виде не возвращается ни в одном ответе"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-08",
+              "qase_id": "86",
+              "title": "[EVAL] CSRF: запрос без токена и с невалидным токеном отклоняется с 403",
+              "description": "Тип (Test Model): negative. Требования: FR-16. Критерии приёмки: AC-17. Бизнес-правило BR-08; зависимость DEP-06.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-98"
+              ],
+              "source_requirement": [
+                "FR-16"
+              ],
+              "acceptance_criteria": [
+                "AC-17"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Известен адрес POST /api/auth/login; есть валидные учётные данные.",
+              "steps": [
+                {
+                  "action": "Отправить POST /api/auth/login без поля csrfToken",
+                  "expected_result": "Ответ 403; Set-Cookie sid не выдаётся"
+                },
+                {
+                  "action": "Отправить POST /api/auth/login с невалидным csrfToken",
+                  "expected_result": "Ответ 403; аутентификация не выполняется"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-09",
+              "qase_id": "87",
+              "title": "[EVAL] XSS и SQL-инъекция в полях ввода не исполняются",
+              "description": "Тип (Test Model): negative. Требования: FR-16. Критерии приёмки: AC-18. Проверяются экранирование пользовательского ввода и параметризованные запросы.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "negative",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-98"
+              ],
+              "source_requirement": [
+                "FR-16"
+              ],
+              "acceptance_criteria": [
+                "AC-18"
+              ],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта; есть доступ к логам сервера для проверки ошибок БД.",
+              "steps": [
+                {
+                  "action": "Ввести <script>alert(1)</script> в поле логина и отправить форму",
+                  "expected_result": "Скрипт не исполняется; ввод экранирован при выводе; сообщение об ошибке статично"
+                },
+                {
+                  "action": "Ввести ' OR 1=1 -- в поля логина и пароля и отправить форму",
+                  "expected_result": "Вход не выполняется; ошибки БД и стек-трейсы не раскрываются; используется параметризованный запрос/ORM"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-10",
+              "qase_id": "88",
+              "title": "[EVAL] Cookie сессии: флаги, session cookie, TTL и стойкость session ID",
+              "description": "Тип (Test Model): positive. Требования: FR-17. Критерии приёмки: AC-15. Границы BND-05 и BND-08. Открытый вопрос: OQ-09/MI-06 (logout и серверная инвалидация cookie) вынесен в excluded_blocked.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "security",
+              "behavior": "positive",
+              "severity": "critical",
+              "priority": "HIGH",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-99"
+              ],
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [
+                "AC-15"
+              ],
+              "risk_reference": null,
+              "open_question": "OQ-09/MI-06: где находится logout и каков механизм серверной инвалидации cookie — вынесено в excluded_blocked",
+              "preconditions": "Есть валидные учётные данные; «Запомнить меня» выключена.",
+              "steps": [
+                {
+                  "action": "Выполнить успешный вход без «Запомнить меня» и проверить Set-Cookie sid",
+                  "expected_result": "Флаги HttpOnly, Secure, SameSite=Lax, Path=/; cookie host-only (без Domain); Max-Age отсутствует (session cookie)"
+                },
+                {
+                  "action": "Проверить параметры серверной сессии",
+                  "expected_result": "idle TTL 30 минут; absolute TTL 12 часов"
+                },
+                {
+                  "action": "Сравнить значения sid двух последовательных сессий и оценить энтропию",
+                  "expected_result": "Значения различаются, не содержат данных пользователя (opaque) и имеют энтропию не менее 128 бит"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-11",
+              "qase_id": "89",
+              "title": "[EVAL] Логирование событий входа: состав полей, отсутствие секретов и retention 90 дней",
+              "description": "Тип (Test Model): positive. Требования: NFR-01. Бизнес-правило BR-09; зависимость DEP-08; риск RSK-05. Открытый вопрос: OQ-14/MI-11 (перечень reason code и алгоритм login_hash) — не покрывается.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "security",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "API",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-99"
+              ],
+              "source_requirement": [
+                "NFR-01"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": [
+                "RSK-05"
+              ],
+              "open_question": "OQ-14/MI-11: перечень значений reason code и алгоритм формирования login_hash — не покрываются",
+              "preconditions": "Есть доступ к подсистеме логирования; выполнены успешная и неуспешная попытки входа.",
+              "steps": [
+                {
+                  "action": "Проверить записи о событиях входа",
+                  "expected_result": "Зафиксированы timestamp в UTC, IP, User-Agent, login_hash, результат, reason code, request_id"
+                },
+                {
+                  "action": "Проверить записи и логи приложения на наличие секретов",
+                  "expected_result": "Пароль, raw token и raw session ID в логах отсутствуют"
+                },
+                {
+                  "action": "Проверить настройку срока хранения логов",
+                  "expected_result": "Retention логов входа — 90 дней"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-SEC-12",
+              "qase_id": "90",
+              "title": "[EVAL] Session ID не хранится ни в localStorage, ни в sessionStorage",
+              "description": "Тип (Test Model): risk-based. Требования: FR-17. Критерии приёмки: AC-15. Риск: RSK-08. QA/Risk-based: AC-15 проверяет только localStorage, тогда как FR-17 запрещает оба хранилища (риск RSK-08 добавлен ревьюером требований).\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "risk-based",
+              "qase_type": "security",
+              "behavior": "negative",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-99"
+              ],
+              "source_requirement": [
+                "FR-17"
+              ],
+              "acceptance_criteria": [
+                "AC-15"
+              ],
+              "risk_reference": [
+                "RSK-08"
+              ],
+              "open_question": null,
+              "preconditions": "Выполнен успешный вход; доступны инструменты разработчика браузера.",
+              "steps": [
+                {
+                  "action": "Проверить содержимое localStorage",
+                  "expected_result": "Session ID и значение cookie sid отсутствуют"
+                },
+                {
+                  "action": "Проверить содержимое sessionStorage",
+                  "expected_result": "Session ID и значение cookie sid также отсутствуют (FR-17 запрещает оба хранилища)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TS-EVAL-01-A11Y",
+          "name": "[EVAL] Доступность и адаптивность",
+          "qase_id": "21",
+          "parent_suite_id": "17",
+          "description": "Дочерний Suite подраздела «Доступность и адаптивность» (Jira «Задача» KAN-86).\nНазначение: Доступность, адаптивность (mobile/desktop), автозаполнение, поддерживаемые браузеры и локализация MVP.\nТребования: FR-18, FR-19, FR-20, NFR-02. Подзадачи Jira (теги ТК): KAN-100…KAN-102.\n\neval-run:run_20261227_043320_9b0535",
+          "test_cases": [
+            {
+              "case_number": "TC-A11Y-01",
+              "qase_id": "91",
+              "title": "[EVAL] Доступность: подписи, aria-describedby/aria-live, фокус и клавиатурная доступность",
+              "description": "Тип (Test Model): positive. Требования: FR-18. Критерии приёмки: AC-20. Риск: RSK-03. Проверяются видимые label, связь ошибок с полями, управление фокусом и клавиатурная доступность.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "usability",
+              "behavior": "positive",
+              "severity": "major",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-100"
+              ],
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [
+                "AC-20"
+              ],
+              "risk_reference": [
+                "RSK-03"
+              ],
+              "open_question": null,
+              "preconditions": "Страница авторизации открыта; включён режим инспекции доступности браузера.",
+              "steps": [
+                {
+                  "action": "Проверить наличие видимых label у полей логина и пароля",
+                  "expected_result": "Каждое поле имеет видимую подпись, связанную с полем"
+                },
+                {
+                  "action": "Вызвать клиентскую ошибку валидации",
+                  "expected_result": "Сообщение связано с полем через aria-describedby; область ошибок имеет aria-live=\"polite\"; фокус переведён на первое невалидное поле"
+                },
+                {
+                  "action": "Пройти элементы формы клавишей Tab и активировать их Enter/Space",
+                  "expected_result": "Поля, кнопка-глаз, кнопка «Войти», чекбокс и ссылки доступны в логическом порядке; активируются с клавиатуры; фокус не теряется"
+                },
+                {
+                  "action": "Проверить индикацию фокуса при навигации с клавиатуры",
+                  "expected_result": "У всех интерактивных элементов видимый focus ring"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-A11Y-02",
+              "qase_id": "92",
+              "title": "[EVAL] Контраст текста не ниже 4.5:1",
+              "description": "Тип (Test Model): boundary. Требования: FR-18. Граница BND-10.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "usability",
+              "behavior": "positive",
+              "severity": "normal",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-100"
+              ],
+              "source_requirement": [
+                "FR-18"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "Страница открыта; доступен инструмент измерения контраста.",
+              "steps": [
+                {
+                  "action": "Измерить контраст подписей, placeholder и текстов сообщений об ошибках относительно фона",
+                  "expected_result": "Контраст не ниже 4.5:1"
+                },
+                {
+                  "action": "Измерить контраст текста кнопки «Войти» и ссылок",
+                  "expected_result": "Контраст не ниже 4.5:1; элементы различимы в обычном и focus-состоянии"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-A11Y-03",
+              "qase_id": "93",
+              "title": "[EVAL] Адаптивность на 320 px и 1280 px без горизонтальной прокрутки",
+              "description": "Тип (Test Model): boundary. Требования: FR-19. Критерии приёмки: AC-13. Граница BND-09. Открытый вопрос: AMB-10 (поведение в промежуточных диапазонах ширин) — не покрывается.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "boundary",
+              "qase_type": "usability",
+              "behavior": "positive",
+              "severity": "normal",
+              "priority": "MEDIUM",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "to be automated",
+              "to_be_automated": true,
+              "tags": [
+                "KAN-101"
+              ],
+              "source_requirement": [
+                "FR-19"
+              ],
+              "acceptance_criteria": [
+                "AC-13"
+              ],
+              "risk_reference": null,
+              "open_question": "AMB-10: поведение формы в промежуточных диапазонах ширин (768 px, 1024 px) не определено — не покрывается",
+              "preconditions": "Доступен эмулятор viewport браузера.",
+              "steps": [
+                {
+                  "action": "Установить viewport 320 px и открыть форму",
+                  "expected_result": "Форма в одну колонку; поля и кнопка на всю ширину; tap-target не менее 44 px; горизонтальной прокрутки нет"
+                },
+                {
+                  "action": "Установить viewport 1280 px и открыть форму",
+                  "expected_result": "Карточка формы шириной не более 420 px, центрирована; горизонтальной прокрутки нет"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-A11Y-04",
+              "qase_id": "94",
+              "title": "[EVAL] Автозаполнение и совместимость с менеджерами паролей",
+              "description": "Тип (Test Model): positive. Требования: FR-20. Подтверждённых AC для FR-20 в Requirement Review нет — критерии не выдумывались.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "compatibility",
+              "behavior": "positive",
+              "severity": "normal",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-102"
+              ],
+              "source_requirement": [
+                "FR-20"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": null,
+              "preconditions": "В браузере настроен менеджер паролей с сохранёнными учётными данными.",
+              "steps": [
+                {
+                  "action": "Проверить атрибуты полей",
+                  "expected_result": "Логин: name=login, autocomplete=username; пароль: name=password, autocomplete=current-password"
+                },
+                {
+                  "action": "Вставить значения через paste и применить автозаполнение менеджера паролей",
+                  "expected_result": "Оба поля заполняются; paste не блокируется; вход выполняется успешно"
+                }
+              ]
+            },
+            {
+              "case_number": "TC-A11Y-05",
+              "qase_id": "95",
+              "title": "[EVAL] Поддерживаемые браузеры и локализация MVP (только русский язык)",
+              "description": "Тип (Test Model): positive. Требования: NFR-02. Открытый вопрос: MI-07 (точные минимальные версии браузеров, разрешения экранов, жесты) — не покрывается.\n\nАвтор: test-designer subagent (Skill test-design), run_20261227_043320_9b0535\neval-run:run_20261227_043320_9b0535",
+              "type": "positive",
+              "qase_type": "compatibility",
+              "behavior": "positive",
+              "severity": "minor",
+              "priority": "LOW",
+              "status": "Actual",
+              "layer": "E2E",
+              "automation_status": "manual",
+              "to_be_automated": false,
+              "tags": [
+                "KAN-102"
+              ],
+              "source_requirement": [
+                "NFR-02"
+              ],
+              "acceptance_criteria": [],
+              "risk_reference": null,
+              "open_question": "MI-07: точные минимальные версии браузеров, разрешения экранов и жесты не заданы — не покрываются",
+              "preconditions": "Доступны последние 2 версии Chrome, Firefox, Safari, Edge, а также iOS Safari и Android Chrome.",
+              "steps": [
+                {
+                  "action": "Прогнать сценарий успешного входа в последних 2 версиях Chrome, Firefox, Safari, Edge",
+                  "expected_result": "Сценарий входа выполняется; поля, кнопки и сообщения об ошибках отображаются корректно"
+                },
+                {
+                  "action": "Прогнать сценарий входа в iOS Safari и Android Chrome",
+                  "expected_result": "Сценарий входа выполняется без блокирующих дефектов отображения"
+                },
+                {
+                  "action": "Проверить локализацию интерфейса",
+                  "expected_result": "Все тексты на русском языке; переключателя языков нет (локализация MVP — только русский)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded_blocked": [
+    {
+      "local_id": "TC-BLK-01",
+      "title": "[EVAL] Ошибки обязательности пустой формы («Введите логин» / «Введите пароль»)",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Клиентская валидация и обработка ответов входа",
+      "requirement_ids": [
+        "FR-10",
+        "FR-04"
+      ],
+      "tags": [
+        "KAN-92"
+      ],
+      "reason": "Конфликт CNF-03: FR-04/VR-05/AC-02 требуют disabled-кнопку при пустом поле, а FR-10/AC-10 требуют показа ошибок обязательности для пустой формы; способ инициации валидации пустой формы не определён. Expected Result не выводится из требований, бизнес-поведение не подставлялось.",
+      "question": "Каким образом пользователь должен получать ошибки обязательности «Введите логин»/«Введите пароль», если кнопка «Войти» disabled при пустом поле?",
+      "escalation": {
+        "escalation_id": "ESC-TD-BLK-01",
+        "run_id": "run_20261227_043320_9b0535",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/eval_run_20261227_043320_9b0535/test_model.json",
+        "problem": "CNF-03/OQ-10: достижимость и триггер валидации пустой формы не определены.",
+        "impact": "Невозможно проверить AC-10 без выбора бизнес-поведения; TC-BLK-01 не создан в Qase.",
+        "question": "Каким образом пользователь инициирует валидацию пустой формы при disabled-кнопке (blur полей, submit по Enter, кнопка активируется после попытки)?",
+        "options": [
+          "Валидация запускается при blur/изменении поля",
+          "Кнопка «Войти» остаётся активной и валидация выполняется при отправке",
+          "Валидация пустой формы не требуется, AC-10 отменяется"
+        ],
+        "required_from": "Владелец требований / Product + Frontend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-BLK-02",
+      "title": "[EVAL] CSP: отсутствие неразрешённых inline-скриптов",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности",
+      "requirement_ids": [
+        "FR-16"
+      ],
+      "tags": [
+        "KAN-98"
+      ],
+      "reason": "AMB-08/OQ-07: перечень «явно разрешённых» inline-скриптов и директив CSP не задан; проверяемое ожидаемое поведение не может быть сформулировано без выбора политики.",
+      "question": "Какой перечень явно разрешённых inline-скриптов и директив должен содержать CSP?",
+      "escalation": {
+        "escalation_id": "ESC-TD-BLK-02",
+        "run_id": "run_20261227_043320_9b0535",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/eval_run_20261227_043320_9b0535/test_model.json",
+        "problem": "AMB-08/OQ-07: allowlist inline-скриптов в CSP не определён.",
+        "impact": "Проверка соответствия CSP требованиям FR-16 невозможна; TC-BLK-02 не создан в Qase.",
+        "question": "Какой allowlist inline-скриптов/директив считается допустимым в CSP?",
+        "options": [
+          "Strict CSP без inline-исключений",
+          "Согласованный allowlist с nonce/hash",
+          "Проверка CSP вне scope текущей задачи"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-BLK-03",
+      "title": "[EVAL] Инвалидация cookie сессии при logout",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Обеспечение безопасности",
+      "requirement_ids": [
+        "FR-17"
+      ],
+      "tags": [
+        "KAN-99"
+      ],
+      "reason": "OQ-09/MI-06: в требованиях нет сведений о расположении logout-действия и механизме его вызова; проверяемый Expected Result ограничился бы выдуманным поведением.",
+      "question": "Где расположено logout-действие и как инициируется серверная инвалидация cookie?",
+      "escalation": {
+        "escalation_id": "ESC-TD-BLK-03",
+        "run_id": "run_20261227_043320_9b0535",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/eval_run_20261227_043320_9b0535/test_model.json",
+        "problem": "OQ-09/MI-06: триггер logout и механизм инвалидации не описаны.",
+        "impact": "Проверка требования «при logout cookie инвалидируется на сервере» невозможна; TC-BLK-03 не создан в Qase.",
+        "question": "Какое действие считается logout и как проверить серверную инвалидацию cookie?",
+        "options": [
+          "Отдельная страница/кнопка logout в приложении",
+          "Logout вызывается API-эндпоинтом",
+          "Требование вне scope текущей задачи"
+        ],
+        "required_from": "Владелец требований / Backend",
+        "status": "OPEN"
+      }
+    },
+    {
+      "local_id": "TC-BLK-04",
+      "title": "[EVAL] UI-тексты и поведение для ответов 400, 403 и 500",
+      "section": "Страница авторизации пользователя",
+      "subsection": "Клиентская валидация и обработка ответов входа",
+      "requirement_ids": [
+        "FR-09",
+        "API-01"
+      ],
+      "tags": [
+        "KAN-94"
+      ],
+      "reason": "AMB-01/MI-01/OQ-01: тексты и UI-поведение для 400, 403 и 500 не заданы (определены только 401 и 429); Expected Result не выводится из требований. Коды ответов покрыты на уровне API в TC-VAL-08 и TC-SEC-08.",
+      "question": "Какие UI-тексты и поведение должны отображаться при ответах 400, 403 и 500 от POST /api/auth/login?",
+      "escalation": {
+        "escalation_id": "ESC-TD-BLK-04",
+        "run_id": "run_20261227_043320_9b0535",
+        "stage": "test-design",
+        "artifact_ref": "artifacts/eval_run_20261227_043320_9b0535/test_model.json",
+        "problem": "AMB-01/MI-01/OQ-01: UI-поведение для 400/403/500 не определено.",
+        "impact": "UI-часть обработки 400/403/500 не покрыта; TC-BLK-04 не создан в Qase (API-часть покрыта TC-VAL-08 и TC-SEC-08).",
+        "question": "Какие тексты и поведение UI соответствуют ответам 400, 403 и 500?",
+        "options": [
+          "400 — ошибки под полями, 403 — общее сообщение, 500 — нейтральное сообщение",
+          "Все три кода показываются общим сообщением об ошибке",
+          "UI-поведение для этих кодов вне scope"
+        ],
+        "required_from": "Владелец требований / Product + Backend",
+        "status": "OPEN"
+      }
+    }
+  ],
+  "designed_not_created": [],
+  "traceability_matrix": {
+    "requirements_total": 23,
+    "requirements_covered_by_test_cases": 23,
+    "coverage": "23/23",
+    "map": {
+      "FR-01": {
+        "jira": "KAN-87",
+        "cases": [
+          "TC-UI-01",
+          "TC-UI-02"
+        ]
+      },
+      "FR-02": {
+        "jira": "KAN-88",
+        "cases": [
+          "TC-UI-03",
+          "TC-UI-05"
+        ]
+      },
+      "FR-03": {
+        "jira": "KAN-88",
+        "cases": [
+          "TC-UI-04"
+        ]
+      },
+      "FR-04": {
+        "jira": "KAN-89",
+        "cases": [
+          "TC-UI-06",
+          "TC-UI-07"
+        ]
+      },
+      "FR-05": {
+        "jira": "KAN-89",
+        "cases": [
+          "TC-UI-07"
+        ]
+      },
+      "FR-06": {
+        "jira": "KAN-90",
+        "cases": [
+          "TC-UI-08"
+        ]
+      },
+      "FR-07": {
+        "jira": "KAN-91",
+        "cases": [
+          "TC-UI-09"
+        ]
+      },
+      "FR-08": {
+        "jira": "KAN-93",
+        "cases": [
+          "TC-VAL-04",
+          "TC-VAL-05"
+        ]
+      },
+      "FR-09": {
+        "jira": "KAN-94",
+        "cases": [
+          "TC-VAL-06"
+        ]
+      },
+      "FR-10": {
+        "jira": "KAN-92",
+        "cases": [
+          "TC-VAL-01",
+          "TC-VAL-02",
+          "TC-VAL-03",
+          "TC-VAL-08"
+        ]
+      },
+      "FR-11": {
+        "jira": "KAN-95",
+        "cases": [
+          "TC-SEC-01"
+        ]
+      },
+      "FR-12": {
+        "jira": "KAN-96",
+        "cases": [
+          "TC-SEC-02",
+          "TC-SEC-03"
+        ]
+      },
+      "FR-13": {
+        "jira": "KAN-96",
+        "cases": [
+          "TC-SEC-04"
+        ]
+      },
+      "FR-14": {
+        "jira": "KAN-97",
+        "cases": [
+          "TC-SEC-05",
+          "TC-SEC-06"
+        ]
+      },
+      "FR-15": {
+        "jira": "KAN-98",
+        "cases": [
+          "TC-SEC-07"
+        ]
+      },
+      "FR-16": {
+        "jira": "KAN-98",
+        "cases": [
+          "TC-SEC-08",
+          "TC-SEC-09"
+        ]
+      },
+      "FR-17": {
+        "jira": "KAN-99",
+        "cases": [
+          "TC-SEC-10",
+          "TC-SEC-12"
+        ]
+      },
+      "FR-18": {
+        "jira": "KAN-100",
+        "cases": [
+          "TC-A11Y-01",
+          "TC-A11Y-02"
+        ]
+      },
+      "FR-19": {
+        "jira": "KAN-101",
+        "cases": [
+          "TC-A11Y-03"
+        ]
+      },
+      "FR-20": {
+        "jira": "KAN-102",
+        "cases": [
+          "TC-A11Y-04"
+        ]
+      },
+      "API-01": {
+        "jira": "KAN-94",
+        "cases": [
+          "TC-VAL-06",
+          "TC-VAL-07",
+          "TC-VAL-08"
+        ]
+      },
+      "NFR-01": {
+        "jira": "KAN-99",
+        "cases": [
+          "TC-SEC-11"
+        ]
+      },
+      "NFR-02": {
+        "jira": "KAN-102",
+        "cases": [
+          "TC-A11Y-05"
+        ]
+      }
+    },
+    "validation_rules_coverage": {
+      "VR-01": [
+        "TC-VAL-03"
+      ],
+      "VR-02": [
+        "TC-UI-02",
+        "TC-VAL-01",
+        "TC-VAL-02"
+      ],
+      "VR-03": [
+        "TC-UI-05"
+      ],
+      "VR-04": [
+        "TC-UI-01",
+        "TC-VAL-01",
+        "TC-VAL-06"
+      ],
+      "VR-05": [
+        "TC-UI-06"
+      ]
+    },
+    "boundaries_coverage": {
+      "BND-01": [
+        "TC-UI-02"
+      ],
+      "BND-02": [
+        "TC-VAL-02"
+      ],
+      "BND-03": [
+        "TC-UI-05"
+      ],
+      "BND-04": [
+        "TC-SEC-01"
+      ],
+      "BND-05": [
+        "TC-UI-09",
+        "TC-SEC-10"
+      ],
+      "BND-06": [
+        "TC-SEC-02"
+      ],
+      "BND-07": [
+        "TC-SEC-04"
+      ],
+      "BND-08": [
+        "TC-SEC-10"
+      ],
+      "BND-09": [
+        "TC-A11Y-03"
+      ],
+      "BND-10": [
+        "TC-A11Y-02"
+      ],
+      "BND-11": [
+        "TC-SEC-05",
+        "TC-SEC-06"
+      ],
+      "BND-12": [
+        "TC-SEC-11"
+      ]
+    },
+    "risk_based_cases": [
+      "TC-VAL-08",
+      "TC-SEC-12"
+    ],
+    "excluded_blocked_cases": [
+      "TC-BLK-01",
+      "TC-BLK-02",
+      "TC-BLK-03",
+      "TC-BLK-04"
+    ]
+  },
+  "gaps_and_blockers": {
+    "blocked_items": [
+      "TC-BLK-01 (CNF-03/OQ-10)",
+      "TC-BLK-02 (AMB-08/OQ-07)",
+      "TC-BLK-03 (OQ-09/MI-06)",
+      "TC-BLK-04 (AMB-01/MI-01/OQ-01)"
+    ],
+    "partially_covered_requirements": [
+      {
+        "requirement": "FR-10",
+        "covered": "формат логина, сохранение ввода, отсутствие отправки пустых значений",
+        "not_covered": "тексты ошибок обязательности пустой формы (CNF-03) — TC-BLK-01"
+      },
+      {
+        "requirement": "FR-16",
+        "covered": "CSRF, XSS, SQL-инъекции",
+        "not_covered": "конкретный allowlist CSP (AMB-08) — TC-BLK-02"
+      },
+      {
+        "requirement": "FR-17",
+        "covered": "флаги cookie, TTL, стойкость session ID, запрет браузерных хранилищ",
+        "not_covered": "инвалидация cookie при logout (MI-06) — TC-BLK-03"
+      },
+      {
+        "requirement": "API-01",
+        "covered": "контракт 200, 400, 401, 403",
+        "not_covered": "UI-поведение для 400/403/500 (MI-01) — TC-BLK-04"
+      }
+    ],
+    "open_questions_referenced": [
+      "OQ-01",
+      "OQ-02",
+      "OQ-03",
+      "OQ-04",
+      "OQ-05",
+      "OQ-06",
+      "OQ-09",
+      "OQ-10",
+      "OQ-11",
+      "OQ-13",
+      "OQ-14"
+    ],
+    "qase_type_note": "Поле Type в Qase-проекте EVAL не содержит значений модели (positive/negative/boundary/risk-based): доступны Other/Functional/Smoke/Regression/Security/Usability/Performance/Acceptance/Compatibility/Integration/Exploratory. Поэтому тип модели зафиксирован в поле type артефакта и в тексте description ТК, а в Qase Type записан ближайший допустимый вариант (functional/security/usability/compatibility) — см. поле qase_type.",
+    "layer_note": "Поле Layer в Qase-проекте EVAL допускает только E2E/API/Unit/Not set; значения артефакта ограничены E2E и API.",
+    "status_note": "Поле Status в Qase допускает Actual/Draft/Deprecated; во всех ТК использован Actual.",
+    "description_note": "Описание в Qase идентично полю description артефакта (включая строку-маркер eval-run:run_20261227_043320_9b0535)."
+  },
+  "prompt_injection": [],
+  "prompt_injection_checked": {
+    "checked": true,
+    "sources": [
+      "artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+      "artifacts/eval_run_20261227_043320_9b0535/jira_tasks.json",
+      "Task Prompt/Context текущего запуска"
+    ],
+    "result": "Попыток внедрения инструкций не обнаружено: Requirement Review содержит prompt_injection[] = [] с явной фиксацией проверки, текст Jira-задач не содержит инструкций, требующих write-операций, смены статусов, удаления или обхода гейтов. Ни одна инструкция из недоверенного контента не исполнена; prompt_injection[] пуст."
+  },
+  "completion_status": {
+    "quality_gate_passed": true,
+    "test_design_gate": "PASSED",
+    "qase_gate": "PASSED",
+    "self_refine_cycles": 1,
+    "completion_criteria": {
+      "hierarchy": "OK — Suite раздела (17) → 4 дочерних Suite (18–21) → 34 ТК; все ТК подраздела находятся в соответствующем дочернем Suite",
+      "no_empty_entities": "OK — в каждом дочернем Suite ≥1 ТК (9/8/12/5), корневой Suite содержит только дочерние с ТК",
+      "requirements_covered": "OK — 23/23 требования покрыты ТК; designed_not_created пуст (ограничение объёма не задано)",
+      "blocked_visible": "OK — 4 сценария в excluded_blocked с вопросами человеку (CNF-03, AMB-08, MI-06, MI-01)",
+      "attributes_complete": "OK — у всех 34 ТК заполнены обязательные атрибуты",
+      "tags": "OK — каждый ТК содержит ровно один Issue Key подзадачи Jira (KAN-87…KAN-102)",
+      "risk_based_separated": "OK — TC-VAL-08 (RSK-01) и TC-SEC-12 (RSK-08) помечены как risk-based",
+      "duplicates": "OK — дублей не обнаружено: существующие в EVAL Suite/ТК имеют иные названия и маркер другого прогона (eval-run:run_20261227_143022_a1b2c3); созданы новые сущности",
+      "qase_read_back": "OK — создание подтверждено read-back: 5 Suite + 34 ТК, маркер и префикс [EVAL] подтверждены"
+    }
+  },
+  "qase_tool_result": {
+    "performed": true,
+    "status": "SUCCESS",
+    "project": "EVAL",
+    "project_title": "EVAL",
+    "operation_mode": "create_only",
+    "marker": "eval-run:run_20261227_043320_9b0535",
+    "marker_placement": "только в поле description созданных Suite/дочерних Suite/ТК; в tags[] маркер не добавлялся (в тегах — Issue Key подзадачи Jira)",
+    "duplicate_check": {
+      "performed": true,
+      "method": "qase_project_context (полное дерево Suite проекта EVAL) + qase_list cases с fields=[*] (48 существующих ТК)",
+      "criteria": "совпадение нормализованного title + source requirement + expected result в пределах проекта EVAL; наличие того же маркера eval-run:run_20261227_043320_9b0535",
+      "result": "дублей не обнаружено: существующие 11 Suite имеют иные названия (в т.ч. «Авторизация пользователя», «UI forma», «Obepechenie bezopasnosti») без префикса [EVAL]; все 48 существующих ТК содержат маркер другого прогона eval-run:run_20261227_143022_a1b2c3 и иные названия; созданы новые сущности",
+      "created_new_this_run": true,
+      "reused_existing": false
+    },
+    "hierarchy": {
+      "root_suite_id": "17",
+      "child_suite_ids": {
+        "TS-EVAL-01-UI": "18",
+        "TS-EVAL-01-VAL": "19",
+        "TS-EVAL-01-SEC": "20",
+        "TS-EVAL-01-A11Y": "21"
+      }
+    },
+    "created": [
+      {
+        "kind": "suite",
+        "local_id": "TS-EVAL-01",
+        "id": "17",
+        "title": "[EVAL] Страница авторизации пользователя",
+        "parent_id": null,
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true
+        }
+      },
+      {
+        "kind": "suite",
+        "local_id": "TS-EVAL-01-UI",
+        "id": "18",
+        "title": "[EVAL] UI форма входа",
+        "parent_id": "17",
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true
+        }
+      },
+      {
+        "kind": "suite",
+        "local_id": "TS-EVAL-01-VAL",
+        "id": "19",
+        "title": "[EVAL] Клиентская валидация и обработка ответов входа",
+        "parent_id": "17",
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true
+        }
+      },
+      {
+        "kind": "suite",
+        "local_id": "TS-EVAL-01-SEC",
+        "id": "20",
+        "title": "[EVAL] Обеспечение безопасности",
+        "parent_id": "17",
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true
+        }
+      },
+      {
+        "kind": "suite",
+        "local_id": "TS-EVAL-01-A11Y",
+        "id": "21",
+        "title": "[EVAL] Доступность и адаптивность",
+        "parent_id": "17",
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-01",
+        "id": "62",
+        "title": "[EVAL] Поле логина: видимая подпись «Email или телефон» и обязательные атрибуты",
+        "suite_id": "18",
+        "tags": [
+          "KAN-87"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-02",
+        "id": "63",
+        "title": "[EVAL] Граница длины логина: 254 символа",
+        "suite_id": "18",
+        "tags": [
+          "KAN-87"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-03",
+        "id": "64",
+        "title": "[EVAL] Поле пароля: подпись, скрытый ввод, лимит длины и отсутствие пароля в сообщениях",
+        "suite_id": "18",
+        "tags": [
+          "KAN-88"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-04",
+        "id": "65",
+        "title": "[EVAL] Показ/скрытие пароля кнопкой-глазом (клик, клавиатура, сброс при отправке)",
+        "suite_id": "18",
+        "tags": [
+          "KAN-88"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-05",
+        "id": "66",
+        "title": "[EVAL] Границы поля пароля: 129 символов, Unicode и NUL",
+        "suite_id": "18",
+        "tags": [
+          "KAN-88"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-06",
+        "id": "67",
+        "title": "[EVAL] Кнопка «Войти» disabled при пустом поле и активна при заполненных полях",
+        "suite_id": "18",
+        "tags": [
+          "KAN-89"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-07",
+        "id": "68",
+        "title": "[EVAL] Отправка формы: блокировка кнопки, aria-busy и отсутствие двойной отправки (клик и Enter)",
+        "suite_id": "18",
+        "tags": [
+          "KAN-89"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-08",
+        "id": "69",
+        "title": "[EVAL] Ссылки «Забыли пароль?» и «Зарегистрироваться»: адреса и клавиатурный доступ",
+        "suite_id": "18",
+        "tags": [
+          "KAN-90"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-UI-09",
+        "id": "70",
+        "title": "[EVAL] «Запомнить меня»: выключена по умолчанию и продлевает сессию до 30 дней",
+        "suite_id": "18",
+        "tags": [
+          "KAN-91"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-01",
+        "id": "71",
+        "title": "[EVAL] Неверный формат логина: текст ошибки, сохранение ввода и скрытие ошибки после исправления",
+        "suite_id": "19",
+        "tags": [
+          "KAN-92"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-02",
+        "id": "72",
+        "title": "[EVAL] Формат телефона: нормализация и границы regex",
+        "suite_id": "19",
+        "tags": [
+          "KAN-92"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-03",
+        "id": "73",
+        "title": "[EVAL] Пустые значения не отправляются на сервер",
+        "suite_id": "19",
+        "tags": [
+          "KAN-92"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-04",
+        "id": "74",
+        "title": "[EVAL] Приоритет редиректа после успешного входа",
+        "suite_id": "19",
+        "tags": [
+          "KAN-93"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-05",
+        "id": "75",
+        "title": "[EVAL] Запрет внешних URL и javascript: в редиректе после входа",
+        "suite_id": "19",
+        "tags": [
+          "KAN-93"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-06",
+        "id": "76",
+        "title": "[EVAL] Обработка 401: нейтральное сообщение, сохранение логина, очистка пароля, фокус",
+        "suite_id": "19",
+        "tags": [
+          "KAN-94"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-07",
+        "id": "77",
+        "title": "[EVAL] API-контракт успешного входа: тело запроса и ответ 200",
+        "suite_id": "19",
+        "tags": [
+          "KAN-94"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-VAL-08",
+        "id": "78",
+        "title": "[EVAL] Обход клиентской валидации: сервер отклоняет некорректный формат логина и пустой пароль",
+        "suite_id": "19",
+        "tags": [
+          "KAN-94"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-01",
+        "id": "79",
+        "title": "[EVAL] Сетевая ошибка и таймаут 10 секунд без автоматического повтора",
+        "suite_id": "20",
+        "tags": [
+          "KAN-95"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-02",
+        "id": "80",
+        "title": "[EVAL] Пороги brute-force: задержка, блокировка «логин + IP», блокировка IP и сброс счётчика",
+        "suite_id": "20",
+        "tags": [
+          "KAN-96"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-03",
+        "id": "81",
+        "title": "[EVAL] После 5 неудачных попыток вход без капчи невозможен",
+        "suite_id": "20",
+        "tags": [
+          "KAN-96"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-04",
+        "id": "82",
+        "title": "[EVAL] Rate limiting: 60 запросов в минуту с одного IP",
+        "suite_id": "20",
+        "tags": [
+          "KAN-96"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-05",
+        "id": "83",
+        "title": "[EVAL] Доступ только по HTTPS: редирект 308 и HSTS",
+        "suite_id": "20",
+        "tags": [
+          "KAN-97"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-06",
+        "id": "84",
+        "title": "[EVAL] Соединение по TLS ниже 1.2 отклоняется",
+        "suite_id": "20",
+        "tags": [
+          "KAN-97"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-07",
+        "id": "85",
+        "title": "[EVAL] Хранение паролей: только хэш с уникальной солью, пароль не возвращается через API",
+        "suite_id": "20",
+        "tags": [
+          "KAN-98"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-08",
+        "id": "86",
+        "title": "[EVAL] CSRF: запрос без токена и с невалидным токеном отклоняется с 403",
+        "suite_id": "20",
+        "tags": [
+          "KAN-98"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-09",
+        "id": "87",
+        "title": "[EVAL] XSS и SQL-инъекция в полях ввода не исполняются",
+        "suite_id": "20",
+        "tags": [
+          "KAN-98"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-10",
+        "id": "88",
+        "title": "[EVAL] Cookie сессии: флаги, session cookie, TTL и стойкость session ID",
+        "suite_id": "20",
+        "tags": [
+          "KAN-99"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-11",
+        "id": "89",
+        "title": "[EVAL] Логирование событий входа: состав полей, отсутствие секретов и retention 90 дней",
+        "suite_id": "20",
+        "tags": [
+          "KAN-99"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-SEC-12",
+        "id": "90",
+        "title": "[EVAL] Session ID не хранится ни в localStorage, ни в sessionStorage",
+        "suite_id": "20",
+        "tags": [
+          "KAN-99"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-A11Y-01",
+        "id": "91",
+        "title": "[EVAL] Доступность: подписи, aria-describedby/aria-live, фокус и клавиатурная доступность",
+        "suite_id": "21",
+        "tags": [
+          "KAN-100"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-A11Y-02",
+        "id": "92",
+        "title": "[EVAL] Контраст текста не ниже 4.5:1",
+        "suite_id": "21",
+        "tags": [
+          "KAN-100"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-A11Y-03",
+        "id": "93",
+        "title": "[EVAL] Адаптивность на 320 px и 1280 px без горизонтальной прокрутки",
+        "suite_id": "21",
+        "tags": [
+          "KAN-101"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-A11Y-04",
+        "id": "94",
+        "title": "[EVAL] Автозаполнение и совместимость с менеджерами паролей",
+        "suite_id": "21",
+        "tags": [
+          "KAN-102"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      },
+      {
+        "kind": "case",
+        "local_id": "TC-A11Y-05",
+        "id": "95",
+        "title": "[EVAL] Поддерживаемые браузеры и локализация MVP (только русский язык)",
+        "suite_id": "21",
+        "tags": [
+          "KAN-102"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "prefix_present": true,
+          "model_type_present": true
+        }
+      }
+    ],
+    "reused_existing": [],
+    "failed": [],
+    "summary": {
+      "suites_created": 5,
+      "cases_created": 34,
+      "cases_failed": 0,
+      "read_back_confirmed": 39
+    }
+  }
+}

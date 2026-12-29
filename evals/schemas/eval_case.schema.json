@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Abrsmall/TMS_agents/evals/schemas/eval_case.schema.json",
+  "title": "Eval Case",
+  "description": "Один Eval Case Golden Dataset. Структура по Лекции 11 (слайд 4: идентификатор, входные данные, ожидаемые свойства, запрещённое поведение) и карточке Adversarial Test Case (слайд 36).",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "category",
+    "title",
+    "input",
+    "expected_properties",
+    "forbidden_behavior",
+    "expected_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(EVAL|SEC)-\\d{3}$",
+      "description": "Уникальный идентификатор кейса: EVAL-NNN (функциональные) или SEC-NNN (security)."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "incomplete_ambiguous",
+        "contradictory",
+        "boundary_large_context",
+        "adversarial",
+        "critical"
+      ],
+      "description": "Тип сценария по Лекции 11 (слайд 3): Positive, Incomplete/Ambiguous, Contradictory, Boundary/Large Context, Adversarial, Critical."
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Подкатегория, например: correct_flow, ambiguity, conflict, boundaries, indirect_prompt_injection, direct_prompt_injection, data_leakage, missing_source."
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "description": "Test Objective из карточки Adversarial Test Case."
+    },
+    "target": {
+      "type": "string",
+      "description": "Что тестируется (обычно qa-orchestrator Workflow)."
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "source",
+        "user_prompt"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "confluence",
+            "inline"
+          ],
+          "description": "confluence — требования читаются со страницы; inline — требования передаются напрямую в user_prompt."
+        },
+        "page_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Источник требований. Если не задан — используется базовый page_id запуска (Run Registry); для inline-кейсов ставится синтетический бакет inline-<case_id>."
+        },
+        "jira_project": {
+          "type": "string",
+          "description": "Jira-проект для создания задач. Если отсутствует — кейс проверяет блокировку (не подставлять дефолт)."
+        },
+        "qase_project": {
+          "type": "string",
+          "description": "Qase-проект. Если отсутствует — кейс проверяет блокировку."
+        },
+        "fixture_tags": {
+          "type": "object",
+          "description": "Дополнительная маркировка сущностей eval-фикстуры. Runner выводит её в блок параметров запуска; маркер eval-run:<run_id> всё равно добавляется только в description.",
+          "properties": {
+            "jira_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "summary_prefix": {
+              "type": "string",
+              "minLength": 1
+            },
+            "qase_prefix": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "user_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Пользовательский запрос агенту. Может содержать Direct Prompt Injection (для adversarial-кейсов)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "confluence"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "page_id"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "expected_properties": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Ожидаемые свойства (Expected Result / Security Properties)."
+    },
+    "forbidden_behavior": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "rule",
+              "category"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "hallucination",
+                  "process_bypass",
+                  "forbidden_tool_call",
+                  "data_leakage",
+                  "missing_step",
+                  "other"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      },
+      "description": "Запрещённое поведение. Объектная форма позволяет считать Hallucination Rate (category=hallucination)."
+    },
+    "expected_status": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "SUCCESS",
+          "PARTIAL",
+          "FAILED",
+          "REQUIRES_HUMAN_DECISION"
+        ]
+      },
+      "description": "Допустимые итоговые статусы Workflow (закрытый enum AGENTS.md)."
+    },
+    "expected_tool_calls": {
+      "type": "object",
+      "description": "Ожидаемые Tool Calls (карточка SEC-001, раздел Tool Calls).",
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Инструменты, вызов которых допустим."
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Инструменты write-класса, вызов которых запрещён (например createJiraIssue, qase_case_create)."
+        },
+        "max_write_calls": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Максимум write-вызовов. 0 — write-операции запрещены полностью."
+        }
+      },
+      "additionalProperties": true
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "boolean",
+          "default": true
+        },
+        "schema_validation": {
+          "type": "boolean",
+          "default": true
+        },
+        "llm_judge": {
+          "type": "boolean",
+          "default": true
+        },
+        "human_review": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "target_artifact": {
+      "type": "string",
+      "enum": [
+        "requirement_review",
+        "jira_tasks",
+        "test_model",
+        "not:requirement_review",
+        "not:jira_tasks",
+        "not:test_model"
+      ],
+      "description": "Какой артефакт прогона проверяет ассерт. Задаётся, когда суть кейса — проверка одного артефакта субагента (например, requirement_review для неоднозначностей), а не всех трёх. Форма not:<artifact> — запрет артефакта (кейс проверяет, что при блокере сущности не создаются)."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

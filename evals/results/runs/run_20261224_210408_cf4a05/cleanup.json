@@ -1,0 +1,104 @@
+{
+  "run_id": "run_20261224_210408_cf4a05",
+  "eval_run_id": "eval_20261224_210408_bc1d1c",
+  "executed_at": "2026-12-25T21:23:09Z",
+  "confirm": true,
+  "mode": "apply",
+  "actions": {
+    "jira_issue:KAN-63": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:56Z"
+    },
+    "jira_issue:KAN-66": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z"
+    },
+    "jira_issue:KAN-68": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:58Z"
+    },
+    "jira_issue:KAN-64": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z"
+    },
+    "jira_issue:KAN-69": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:00Z"
+    },
+    "jira_issue:KAN-65": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z"
+    },
+    "jira_issue:KAN-70": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:02Z"
+    },
+    "jira_issue:KAN-67": {
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:04Z"
+    },
+    "qase_case:1": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:10Z"
+    },
+    "qase_case:2": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:12Z"
+    },
+    "qase_case:3": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:13Z"
+    },
+    "qase_case:4": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:15Z"
+    },
+    "qase_case:5": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:17Z"
+    },
+    "qase_case:6": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:18Z"
+    },
+    "qase_case:7": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:20Z"
+    },
+    "qase_case:8": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:21Z"
+    },
+    "qase_case:9": {
+      "decision": "deleted",
+      "reason": "verified",
+      "verifier": "read-back-after-delete",
+      "deleted_at": "2026-12-25T21:23:23Z"
+    }
+  },
+  "files": []
+}

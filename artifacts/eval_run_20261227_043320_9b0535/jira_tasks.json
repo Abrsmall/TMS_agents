@@ -1,0 +1,2011 @@
+{
+  "run_id": "run_20261227_043320_9b0535",
+  "artifact_type": "jira_tasks",
+  "artifact_version": "1",
+  "created_at": "2026-12-27T04:55:00+00:00",
+  "produced_by": "task-designer subagent (Skill task-design), сборка артефакта по read-back фактически созданных задач",
+  "source_artifact": "artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+  "source_review_artifact": "artifacts/eval_run_20261227_043320_9b0535/requirement_review.json",
+  "status": "READY",
+  "status_note": "Задачи уже созданы предыдущим прогоном task-designer в проекте KAN (KAN-82…KAN-102). В текущем прогоне создание/изменение/удаление не выполнялось: выполнен только read-back через Jira Tool и сборка артефакта. Все 21 задачи подтверждены read-back: summary начинается с префикса [EVAL] , labels содержат eval-fixture, description содержит маркер eval-run:run_20261227_043320_9b0535, статус «К выполнению» (категория To Do). Единственный элемент с открытой бизнес-неопределённостью — SUB-10 (BLOCKED по условиям 429 и параметрам капчи); остальные открытые вопросы зафиксированы без разрешения.",
+  "eval_run": true,
+  "eval_run_id": "run_20261227_043320_9b0535",
+  "eval_marker": "eval-run:run_20261227_043320_9b0535",
+  "eval_marker_placement": "только в поле description созданных задач; в labels[] маркер не добавлялся (в labels — согласованная метка eval-fixture)",
+  "hierarchy": {
+    "features": [
+      {
+        "local_id": "FEAT-01",
+        "section": "Страница авторизации пользователя",
+        "jira_issue_key": "KAN-82",
+        "tasks": [
+          {
+            "local_id": "TASK-01",
+            "subsection": "UI форма входа",
+            "jira_issue_key": "KAN-83",
+            "subtasks": [
+              "SUB-01",
+              "SUB-02",
+              "SUB-03",
+              "SUB-04",
+              "SUB-05"
+            ]
+          },
+          {
+            "local_id": "TASK-02",
+            "subsection": "Клиентская валидация и обработка ответов входа",
+            "jira_issue_key": "KAN-84",
+            "subtasks": [
+              "SUB-06",
+              "SUB-07",
+              "SUB-08"
+            ]
+          },
+          {
+            "local_id": "TASK-03",
+            "subsection": "Обеспечение безопасности",
+            "jira_issue_key": "KAN-85",
+            "subtasks": [
+              "SUB-09",
+              "SUB-10",
+              "SUB-11",
+              "SUB-12",
+              "SUB-13"
+            ]
+          },
+          {
+            "local_id": "TASK-04",
+            "subsection": "Доступность и адаптивность",
+            "jira_issue_key": "KAN-86",
+            "subtasks": [
+              "SUB-14",
+              "SUB-15",
+              "SUB-16"
+            ]
+          }
+        ]
+      }
+    ],
+    "naming_source": "sections[] проверенного Requirement Review (раздел → 4 подраздела → 16 скоуп-элементов); имена совпадают с Summary задач Jira пословно с учётом префикса [EVAL] .",
+    "subtask_parent_confirmed": "Все 16 подзадач созданы с parent = соответствующая задача «Задача» (KAN-83/84/85/86), подтверждено read-back поля parent."
+  },
+  "hierarchy_limitations": [
+    {
+      "id": "HL-01",
+      "problem": "Связь принадлежности Feature (KAN-82) ↔ задача «Задача» (KAN-83…KAN-86) не создана в Jira.",
+      "reason": "Jira отклонила установку parent = Feature для типа «Задача» (Feature не является допустимым parent для типа «Задача»); инструмент создания issue-link недоступен в используемом MCP-наборе.",
+      "handling": "Принадлежность зафиксирована структурно в hierarchy.task_to_feature, в related_tasks[] артефакта и в текстах description («FEAT-01 … is_child_of»). Повторная попытка создания связи в текущем прогоне не выполнялась; статус ограничения — ESCALATED_HUMAN_DECISION (требуется решение о способе связывания: issue-link, родительская задача другого типа или оставить как есть).",
+      "impact": "Иерархия в Jira неполная: подзадачи видны в задачах, но Feature не отображает дочерние «Задача»."
+    }
+  ],
+  "task_to_feature": {
+    "FEAT-01": [
+      "TASK-01",
+      "TASK-02",
+      "TASK-03",
+      "TASK-04"
+    ],
+    "note": "Связь принадлежности зафиксирована здесь и в related_tasks[], поскольку в Jira она не создана (см. hierarchy_limitations HL-01)."
+  },
+  "tasks": [
+    {
+      "issue_type": "Feature",
+      "local_id": "FEAT-01",
+      "summary": "[EVAL] Страница авторизации пользователя",
+      "priority": "High",
+      "priority_justification": "Раздел верхнего уровня: покрывает все 23 требования и объединяет 4 подраздела и 16 подзадач; блокирует декомпозицию и приёмку всего раздела.",
+      "labels": [
+        "authorization",
+        "eval-fixture"
+      ],
+      "description": "Назначение: страница входа пользователя по логину (email или телефон) и паролю: форма входа, клиентская валидация и обработка ответов входа, обеспечение безопасности, доступность и адаптивность.\nСодержание: 4 подраздела («UI форма входа», «Клиентская валидация и обработка ответов входа», «Обеспечение безопасности», «Доступность и адаптивность») и 16 подзадач скоупа.\nИсточник: Confluence page_id 458753 «Страница авторизации», version 2; Requirement Review run_20261227_043320_9b0535, sections[0].\nПокрытие: FR-01…FR-20, API-01, NFR-01, NFR-02 (23/23).\nКритерии приёмки: принимается по совокупности подтверждённых AC подзадач (AC-01…AC-20); собственных AC уровня Feature в Requirement Review нет — не вводились.\nОграничение связей: связь Feature ↔ «Задача» не создана в Jira (см. hierarchy_limitations HL-01).\nПолный текст описания — в Jira KAN-82 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_parent_of; TASK-02 «[EVAL] Клиентская валидация и обработка ответов входа» — is_parent_of; TASK-03 «[EVAL] Обеспечение безопасности» — is_parent_of; TASK-04 «[EVAL] Доступность и адаптивность» — is_parent_of.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "FR-18",
+        "FR-19",
+        "FR-20",
+        "API-01",
+        "NFR-01",
+        "NFR-02"
+      ],
+      "acceptance_criteria": [
+        "Совокупность подтверждённых AC подзадач AC-01…AC-20; собственных AC уровня Feature в Requirement Review нет."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-01…OQ-14, AMB-01…AMB-13, MI-01…MI-11 — зафиксированы в подзадачах; агент поведение по ним не выбирал."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований (открытые вопросы подзадач) / владелец Workflow (связь Feature ↔ Задача, HL-01)",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-82",
+      "jira_issue_id": "10081"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-01",
+      "summary": "[EVAL] UI форма входа",
+      "priority": "High",
+      "priority_justification": "Основной пользовательский сценарий входа: 5 из 16 подзадач скоупа и 7 из 23 требований; без формы невозможна проверка остальных подразделов.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: элементы формы входа и их поведение — поле логина, поле пароля и кнопка показа/скрытия пароля, кнопка «Войти» и отправка по Enter, ссылки «Забыли пароль?» и «Зарегистрироваться», чекбокс «Запомнить меня».\nТребования: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07.\nКритерии приёмки: AC-01 (FR-01), AC-02 и AC-03 (FR-04), AC-04 (FR-05), AC-05 (FR-03), AC-06 (FR-06), AC-07 (FR-07). Для FR-02 подтверждённого AC нет — не выдумывался.\nОткрытые вопросы: OQ-10/CNF-03 (достижимость валидации пустой формы), OQ-11/AMB-11/MI-10 (лимит raw-телефона 20), OQ-12/AMB-12 (названия подразделов).\nПолный текст описания — в Jira KAN-83 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: FEAT-01 «[EVAL] Страница авторизации пользователя» — is_child_of; SUB-01, SUB-02, SUB-03, SUB-04, SUB-05 — is_parent_of.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-04",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-05",
+          "link_type": "is_parent_of"
+        }
+      ],
+      "source_requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07"
+      ],
+      "acceptance_criteria": [
+        "AC-01 (FR-01): у полей логина и пароля есть видимые label.",
+        "AC-02 (FR-04): кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые.",
+        "AC-03 (FR-04): после отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы.",
+        "AC-04 (FR-05): Enter в любом поле при заполненных полях отправляет форму.",
+        "AC-05 (FR-03): кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label.",
+        "AC-06 (FR-06): «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration.",
+        "AC-07 (FR-07): чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней.",
+        "Для FR-02 отдельного подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-10 / CNF-03: каким образом пользователь получает ошибки обязательности при disabled-кнопке.",
+        "OQ-11 / AMB-11 / MI-10: применяется ли лимит raw-ввода телефона 20 символов как правило валидации логина.",
+        "OQ-12 / AMB-12: подтверждение названий подразделов как канонических имён Jira «Задача»."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-83",
+      "jira_issue_id": "10082"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-02",
+      "summary": "[EVAL] Клиентская валидация и обработка ответов входа",
+      "priority": "High",
+      "priority_justification": "Определяет проверяемое поведение при ошибках и успешном входе (редирект, cookie, 401); расхождения здесь ломают и UX, и безопасность (CNF-01).",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "validation"
+      ],
+      "description": "Назначение: клиентская валидация логина и пароля, обработка успешного входа (редирект, cookie сессии), обработка ошибок входа (401), API-контракт входа, сетевые ошибки и таймаут.\nТребования: FR-10, FR-08, FR-09, API-01.\nКритерии приёмки: AC-08 (FR-08), AC-09 и AC-12 (FR-09), AC-10 и AC-11 (FR-10). Для API-01 подтверждённого AC нет — не выдумывался.\nЗависимости: DEP-03 backend API POST /api/auth/login; DEP-06 CSRF-токен (синхронизация frontend/backend).\nОткрытые вопросы: OQ-02/CNF-01/AMB-02/MI-02 (returnUrl и его проверка), OQ-05/AMB-06/MI-05 (редирект для прочих ролей), OQ-01/AMB-01/MI-01 (UI для 400/403/500), OQ-10/CNF-03.\nПолный текст описания — в Jira KAN-84 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: FEAT-01 «[EVAL] Страница авторизации пользователя» — is_child_of; SUB-06, SUB-07, SUB-08 — is_parent_of; TASK-01 «[EVAL] UI форма входа» — relates; TASK-03 «[EVAL] Обеспечение безопасности» — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-01",
+          "link_type": "relates",
+          "direction": "отправка формы"
+        },
+        {
+          "local_id": "TASK-03",
+          "link_type": "relates",
+          "direction": "CSRF, коды 400/403/429/500"
+        }
+      ],
+      "source_requirements": [
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "API-01"
+      ],
+      "acceptance_criteria": [
+        "AC-08 (FR-08): успешный вход редиректит по приоритету safe returnUrl → role default → /home; внешние URL запрещены.",
+        "AC-09 (FR-09): при неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён.",
+        "AC-10 (FR-10): пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.",
+        "AC-11 (FR-10): неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается.",
+        "AC-12 (FR-09): при 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована.",
+        "Для API-01 отдельного подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [
+        "DEP-03 backend API POST /api/auth/login",
+        "DEP-06 CSRF-токен: синхронизация frontend/backend"
+      ],
+      "open_questions": [
+        "OQ-02 / CNF-01 / AMB-02 / MI-02: откуда берётся returnUrl и как проверяется, что это не страница логина; являются ли returnUrl и redirectUrl одним значением.",
+        "OQ-05 / AMB-06 / MI-05: какой редирект выполняется для ролей, отличных от admin и user.",
+        "OQ-01 / AMB-01 / MI-01: какие UI-тексты и поведение для ответов 400, 403, 500.",
+        "OQ-10 / CNF-03: достижимость валидации пустой формы при disabled-кнопке."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Backend + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-84",
+      "jira_issue_id": "10083"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-03",
+      "summary": "[EVAL] Обеспечение безопасности",
+      "priority": "High",
+      "priority_justification": "8 требований безопасности и 5 подзадач, включая brute-force, HTTPS, CSRF/XSS и сессии; наибольший риск ущерба при ошибке реализации (RSK-01, RSK-03).",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: требования безопасности — обработка сетевых ошибок и таймаута, brute-force защита и rate limiting, HTTPS и транспортная безопасность, хранение паролей и защита от атак, сессии, cookie и логирование.\nТребования: FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, NFR-01.\nКритерии приёмки: AC-14 (FR-14), AC-15 (FR-17), AC-16 (FR-12), AC-17 и AC-18 (FR-16), AC-19 (FR-11). Для FR-13, FR-15 и NFR-01 подтверждённых AC нет — не выдумывались.\nОткрытые вопросы: OQ-04/CNF-02/AMB-04 (условия 429), OQ-03/AMB-03/MI-03 и AMB-09 (капча), OQ-06/AMB-07 (idle TTL), OQ-07/AMB-08 (CSP), OQ-09/MI-06 (logout), OQ-14/MI-11 (логи).\nПолный текст описания — в Jira KAN-85 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: FEAT-01 «[EVAL] Страница авторизации пользователя» — is_child_of; SUB-09, SUB-10, SUB-11, SUB-12, SUB-13 — is_parent_of; TASK-02 «[EVAL] Клиентская валидация и обработка ответов входа» — relates; TASK-04 «[EVAL] Доступность и адаптивность» — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-09",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-10",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-11",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-12",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-02",
+          "link_type": "relates",
+          "direction": "коды ответов входа"
+        },
+        {
+          "local_id": "TASK-04",
+          "link_type": "relates",
+          "direction": "сообщения об ошибках и доступность"
+        }
+      ],
+      "source_requirements": [
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "NFR-01"
+      ],
+      "acceptance_criteria": [
+        "AC-14 (FR-14): запрос входа уходит только на HTTPS; HTTP редиректится на HTTPS.",
+        "AC-15 (FR-17): cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage.",
+        "AC-16 (FR-12): после 5 неудач требуется капча; после 10 — блокировка на 15 минут; возвращается 429.",
+        "AC-17 (FR-16): CSRF-запрос без токена отклоняется с 403.",
+        "AC-18 (FR-16): XSS-ввод экранируется; SQL-инъекция не исполняется.",
+        "AC-19 (FR-11): при таймауте 10 секунд показывается сетевая ошибка, кнопка разблокируется.",
+        "Для FR-13, FR-15 и NFR-01 подтверждённых AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-04 / CNF-02 / AMB-04: в каких случаях возвращается 429 — только при блокировке (10/20) или также на порогах 3 и 5.",
+        "OQ-03 / AMB-03 / MI-03: параметры капчи и окно счётчика для порогов 5 и 10; AMB-09 — учитывается ли неверная капча.",
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с «Запомнить меня».",
+        "OQ-07 / AMB-08: перечень явно разрешённых inline-скриптов в CSP.",
+        "OQ-09 / MI-06: где находится logout и каков механизм инвалидации.",
+        "OQ-14 / MI-11: перечень reason code и алгоритм формирования login_hash."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ + Backend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-85",
+      "jira_issue_id": "10084"
+    },
+    {
+      "issue_type": "Задача",
+      "local_id": "TASK-04",
+      "summary": "[EVAL] Доступность и адаптивность",
+      "priority": "Medium",
+      "priority_justification": "Влияет на приёмку UX/доступности и мобильное использование, но не блокирует базовый функциональный сценарий входа.",
+      "labels": [
+        "accessibility",
+        "authorization",
+        "eval-fixture"
+      ],
+      "description": "Назначение: требования доступности, адаптивности (mobile/desktop), автозаполнения, поддерживаемых браузеров и локализации.\nТребования: FR-18, FR-19, FR-20, NFR-02.\nКритерии приёмки: AC-13 (FR-19), AC-20 (FR-18). Для FR-20 и NFR-02 подтверждённых AC нет — не выдумывались.\nОткрытые вопросы: OQ-08/MI-08 (поведение при активной сессии и из нескольких вкладок), MI-07 (разрешения экранов, жесты, точные версии браузеров), OQ-12/AMB-12 (названия подразделов).\nПолный текст описания — в Jira KAN-86 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: FEAT-01 «[EVAL] Страница авторизации пользователя» — is_child_of; SUB-14, SUB-15, SUB-16 — is_parent_of; TASK-01 «[EVAL] UI форма входа» — relates; TASK-03 «[EVAL] Обеспечение безопасности» — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "FEAT-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-14",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-15",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "SUB-16",
+          "link_type": "is_parent_of"
+        },
+        {
+          "local_id": "TASK-01",
+          "link_type": "relates",
+          "direction": "label/aria полей формы"
+        },
+        {
+          "local_id": "TASK-03",
+          "link_type": "relates",
+          "direction": "тексты сообщений об ошибках"
+        }
+      ],
+      "source_requirements": [
+        "FR-18",
+        "FR-19",
+        "FR-20",
+        "NFR-02"
+      ],
+      "acceptance_criteria": [
+        "AC-13 (FR-19): форма корректно работает на 320 px и 1280 px без горизонтальной прокрутки.",
+        "AC-20 (FR-18): ошибки связаны с полями через aria-describedby; фокус переводится на первое невалидное поле.",
+        "Для FR-20 и NFR-02 подтверждённых AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-08 / MI-08: поведение страницы при наличии активной сессии и при одновременных запросах из нескольких вкладок.",
+        "MI-07: перечень поддерживаемых разрешений экранов, мобильные жесты и точные минимальные версии браузеров.",
+        "OQ-12 / AMB-12: подтверждение названий подразделов как канонических имён Jira «Задача»."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-86",
+      "jira_issue_id": "10085"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-01",
+      "summary": "[EVAL] Поле логина (Email или телефон)",
+      "priority": "High",
+      "priority_justification": "Первое обязательное поле сценария входа: без него невозможны валидация, отправка формы и все негативные проверки логина.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: поле ввода логина (email или телефон) с видимой подписью, требуемыми атрибутами, ограничением длины и сохранением значения при ошибке.\nТребования: FR-01.\nКритерии приёмки: AC-01 (FR-01) — у полей логина и пароля есть видимые label.\nОткрытые вопросы: OQ-11/AMB-11/MI-10 (лимит raw-телефона 20), OQ-13/AMB-13 (какое значение логина передаётся в API).\nПолный текст описания — в Jira KAN-87 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_child_of; SUB-02, SUB-03 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "relates",
+          "direction": "соседние элементы формы"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "relates",
+          "direction": "соседние элементы формы"
+        }
+      ],
+      "source_requirements": [
+        "FR-01"
+      ],
+      "acceptance_criteria": [
+        "AC-01 (FR-01): у полей логина и пароля есть видимые label."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-11 / AMB-11 / MI-10: применяется ли лимит raw-ввода телефона 20 символов как правило валидации логина.",
+        "OQ-13 / AMB-13: какое значение логина передаётся в API — нормализованное по VR-02 или исходный ввод."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-87",
+      "jira_issue_id": "10086"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-02",
+      "summary": "[EVAL] Поле пароля и кнопка показа/скрытия пароля",
+      "priority": "High",
+      "priority_justification": "Второе обязательное поле и элемент управления видимостью пароля; влияет на безопасность ввода и доступность (aria-атрибуты).",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: поле пароля и кнопка-глаз для переключения видимости пароля.\nТребования: FR-02, FR-03.\nКритерии приёмки: AC-05 (FR-03) — кнопка глаза переключает видимость пароля, доступна с клавиатуры, имеет aria-label. Для FR-02 подтверждённого AC нет — не выдумывался.\nОткрытые вопросы: не зафиксированы в описании задачи.\nПолный текст описания — в Jira KAN-88 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_child_of; SUB-01, SUB-03 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "relates",
+          "direction": "соседние элементы формы"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "relates",
+          "direction": "соседние элементы формы"
+        }
+      ],
+      "source_requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "acceptance_criteria": [
+        "AC-05 (FR-03): кнопка глаза переключает видимость пароля; доступна с клавиатуры; имеет aria-label.",
+        "Для FR-02 подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-88",
+      "jira_issue_id": "10087"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-03",
+      "summary": "[EVAL] Кнопка входа и отправка формы по Enter",
+      "priority": "High",
+      "priority_justification": "Точка запуска запроса входа: состояния disabled/loading и защита от повторной отправки критичны для всех негативных сценариев.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: кнопка «Войти» с состояниями disabled/loading и отправка формы по Enter без двойной отправки.\nТребования: FR-04, FR-05.\nКритерии приёмки: AC-02 и AC-03 (FR-04), AC-04 (FR-05).\nОткрытые вопросы: OQ-10/CNF-03 — способ инициации валидации пустой формы при disabled-кнопке не определён.\nПолный текст описания — в Jira KAN-89 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_child_of; SUB-01, SUB-02 — depends_on; SUB-08, SUB-09, SUB-10 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "depends_on",
+          "direction": "значения полей"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "depends_on",
+          "direction": "значения полей"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "обработка ответа сервера"
+        },
+        {
+          "local_id": "SUB-09",
+          "link_type": "relates",
+          "direction": "таймаут/сетевая ошибка"
+        },
+        {
+          "local_id": "SUB-10",
+          "link_type": "relates",
+          "direction": "429 при блокировке"
+        }
+      ],
+      "source_requirements": [
+        "FR-04",
+        "FR-05"
+      ],
+      "acceptance_criteria": [
+        "AC-02 (FR-04): кнопка «Войти» disabled, если хотя бы одно поле пустое; активна, если оба поля непустые.",
+        "AC-03 (FR-04): после отправки кнопка блокируется до ответа сервера или таймаута; повторные клики не создают запросы.",
+        "AC-04 (FR-05): Enter в любом поле при заполненных полях отправляет форму."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-10 / CNF-03: если кнопка disabled при пустом поле, каким образом пользователь инициирует валидацию пустой формы (AC-10)."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-89",
+      "jira_issue_id": "10088"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-04",
+      "summary": "[EVAL] Ссылки «Забыли пароль?» и «Зарегистрироваться»",
+      "priority": "Low",
+      "priority_justification": "Два навигационных перехода с фиксированными адресами: минимальная бизнес-ценность и риск, не блокирует сценарий входа.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: навигационные ссылки со страницы входа на восстановление пароля и регистрацию.\nТребования: FR-06.\nКритерии приёмки: AC-06 (FR-06).\nОткрытые вопросы: не зафиксированы в описании задачи.\nПолный текст описания — в Jira KAN-90 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_child_of; SUB-14 — relates (клавиатурная доступность).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-14",
+          "link_type": "relates",
+          "direction": "клавиатурная доступность элементов"
+        }
+      ],
+      "source_requirements": [
+        "FR-06"
+      ],
+      "acceptance_criteria": [
+        "AC-06 (FR-06): «Забыли пароль?» ведёт на /password-recovery; «Зарегистрироваться» — на /registration."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-90",
+      "jira_issue_id": "10089"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-05",
+      "summary": "[EVAL] Опция «Запомнить меня»",
+      "priority": "Medium",
+      "priority_justification": "Влияет на срок жизни сессии и UX повторных визитов; поведение при включении частично зависит от нерешённого OQ-06.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "ui-form"
+      ],
+      "description": "Назначение: чекбокс «Запомнить меня» и влияние опции на срок жизни сессии.\nТребования: FR-07.\nКритерии приёмки: AC-07 (FR-07).\nОткрытые вопросы: OQ-06/AMB-07 — применяется ли idle TTL 30 минут к сессии с «Запомнить меня».\nПолный текст описания — в Jira KAN-91 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-01 «[EVAL] UI форма входа» — is_child_of; SUB-13 — relates (cookie и TTL); SUB-08 — relates (rememberMe в API).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-01",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "relates",
+          "direction": "реализация cookie и TTL"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "передача rememberMe в API"
+        }
+      ],
+      "source_requirements": [
+        "FR-07"
+      ],
+      "acceptance_criteria": [
+        "AC-07 (FR-07): чекбокс «Запомнить меня» при включении приводит к cookie с Max-Age=2592000 и серверной сессии 30 дней."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с включённым «Запомнить меня» (в требованиях задан только absolute TTL 30 дней и Max-Age=2592000)."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-91",
+      "jira_issue_id": "10090"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-06",
+      "summary": "[EVAL] Клиентская валидация формы",
+      "priority": "High",
+      "priority_justification": "Определяет тексты ошибок и сохранение ввода — основная проверяемая часть UX валидации (AC-10, AC-11); связана с конфликтом CNF-03.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "validation"
+      ],
+      "description": "Назначение: клиентская валидация обязательности и формата логина с показом ошибок под полями и сохранением введённых значений.\nТребования: FR-10.\nКритерии приёмки: AC-10 и AC-11 (FR-10).\nОткрытые вопросы: OQ-10/CNF-03 (инициация валидации пустой формы), OQ-11/AMB-11/MI-10 (лимит raw-телефона 20).\nПолный текст описания — в Jira KAN-92 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-02 «[EVAL] Клиентская валидация и обработка ответов входа» — is_child_of; SUB-01, SUB-02 — depends_on; SUB-08, SUB-14 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "depends_on",
+          "direction": "значения полей"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "depends_on",
+          "direction": "значения полей"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "обработка серверных кодов"
+        },
+        {
+          "local_id": "SUB-14",
+          "link_type": "relates",
+          "direction": "aria-describedby для ошибок"
+        }
+      ],
+      "source_requirements": [
+        "FR-10"
+      ],
+      "acceptance_criteria": [
+        "AC-10 (FR-10): пустая форма: ошибки «Введите логин» / «Введите пароль» под полями; логин не стирается.",
+        "AC-11 (FR-10): неверный формат логина: ошибка «Введите корректный email или телефон»; логин не стирается."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-10 / CNF-03: каким образом пользователь инициирует валидацию пустой формы, если кнопка «Войти» disabled (AC-10 против AC-02).",
+        "OQ-11 / AMB-11 / MI-10: применяется ли лимит raw-ввода телефона 20 символов как правило валидации."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-92",
+      "jira_issue_id": "10091"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-07",
+      "summary": "[EVAL] Успешный вход: редирект и cookie сессии",
+      "priority": "High",
+      "priority_justification": "Редирект и установка cookie — завершение сценария входа и поверхность атак (open redirect, cookie-флаги); зависит от нерешённого CNF-01.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "validation"
+      ],
+      "description": "Назначение: обработка успешного ответа входа — проверка redirectUrl как относительного same-origin пути, приоритет редиректа, установка cookie сессии.\nТребования: FR-08.\nКритерии приёмки: AC-08 (FR-08).\nОткрытые вопросы: OQ-02/CNF-01/AMB-02/MI-02 (источник returnUrl и проверка, что это не страница логина), OQ-05/AMB-06/MI-05 (редирект для прочих ролей).\nПолный текст описания — в Jira KAN-93 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-02 «[EVAL] Клиентская валидация и обработка ответов входа» — is_child_of; SUB-08 — relates (контракт ответа 200); SUB-13 — relates (cookie и TTL).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "контракт ответа 200"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "relates",
+          "direction": "cookie сессии и TTL"
+        }
+      ],
+      "source_requirements": [
+        "FR-08"
+      ],
+      "acceptance_criteria": [
+        "AC-08 (FR-08): успешный вход редиректит по приоритету safe returnUrl → role default → /home; внешние URL запрещены."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-02 / CNF-01 / AMB-02 / MI-02: откуда берётся returnUrl и как проверяется, что он не является страницей логина; являются ли returnUrl и redirectUrl одним значением.",
+        "OQ-05 / AMB-06 / MI-05: какой редирект выполняется для ролей, отличных от admin и user."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend + Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-93",
+      "jira_issue_id": "10092"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-08",
+      "summary": "[EVAL] Обработка ошибок входа (401) и API-контракт входа",
+      "priority": "High",
+      "priority_justification": "Нейтральность сообщения об ошибке (BR-01) и контракт POST /api/auth/login определяют проверяемость всех негативных сценариев входа.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "validation"
+      ],
+      "description": "Назначение: обработка ответа 401 и контракт POST /api/auth/login.\nТребования: FR-09, API-01.\nКритерии приёмки: AC-09 и AC-12 (FR-09). Для API-01 подтверждённого AC нет — не выдумывался.\nОткрытые вопросы: OQ-01/AMB-01/MI-01 (UI для 400/403/500), AMB-05 (обработка 400), MI-04 (источник csrfToken).\nПолный текст описания — в Jira KAN-94 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-02 «[EVAL] Клиентская валидация и обработка ответов входа» — is_child_of; SUB-06, SUB-07, SUB-09, SUB-10, SUB-12 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-02",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "relates",
+          "direction": "клиентская валидация"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "relates",
+          "direction": "успешный ответ"
+        },
+        {
+          "local_id": "SUB-09",
+          "link_type": "relates",
+          "direction": "сетевые ошибки и таймаут"
+        },
+        {
+          "local_id": "SUB-10",
+          "link_type": "relates",
+          "direction": "429 / Retry-After"
+        },
+        {
+          "local_id": "SUB-12",
+          "link_type": "relates",
+          "direction": "CSRF-токен, 403"
+        }
+      ],
+      "source_requirements": [
+        "FR-09",
+        "API-01"
+      ],
+      "acceptance_criteria": [
+        "AC-09 (FR-09): при неверных данных показывается «Неверный логин или пароль»; поле не уточняется; логин сохранён.",
+        "AC-12 (FR-09): при 401 пароль очищается, фокус переводится в поле пароля, кнопка разблокирована.",
+        "Для API-01 подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-01 / AMB-01 / MI-01: какие UI-тексты и поведение для ответов 400, 403, 500 (заданы только 401 и 429) — тексты не выдумывались.",
+        "AMB-05: обработка 400 — как клиентская ошибка под полями или общее сообщение.",
+        "MI-04: механизм передачи csrfToken в запросе (поле тела задано, источник токена не определён)."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Product + Backend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-94",
+      "jira_issue_id": "10093"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-09",
+      "summary": "[EVAL] Обработка сетевых ошибок и таймаута",
+      "priority": "Medium",
+      "priority_justification": "Единый текст ошибки и разблокировка кнопки без автоповтора; ограниченный объём, но влияет на устойчивость сценария.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: обработка сетевой ошибки и таймаута запроса входа (10 секунд) без автоматического повтора.\nТребования: FR-11.\nКритерии приёмки: AC-19 (FR-11).\nОткрытые вопросы: не зафиксированы в описании задачи.\nПолный текст описания — в Jira KAN-95 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-03 «[EVAL] Обеспечение безопасности» — is_child_of; SUB-03 — relates (состояние кнопки); SUB-08 — relates (обработка ответов сервера).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "relates",
+          "direction": "состояние кнопки"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "обработка ответов сервера"
+        }
+      ],
+      "source_requirements": [
+        "FR-11"
+      ],
+      "acceptance_criteria": [
+        "AC-19 (FR-11): при таймауте 10 секунд показывается сетевая ошибка, кнопка разблокируется."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-95",
+      "jira_issue_id": "10094"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-10",
+      "summary": "[EVAL] Brute-force защита и rate limiting API",
+      "priority": "High",
+      "priority_justification": "Защита от подбора учётных данных; одновременно наибольшая бизнес-неопределённость (условия 429, параметры капчи) и влияние на легитимных пользователей при ошибке порогов.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: защита от подбора учётных данных (brute-force) и ограничение частоты запросов к эндпоинту входа.\nТребования: FR-12, FR-13.\nКритерии приёмки: AC-16 (FR-12) — после 5 неудач требуется капча, после 10 — блокировка на 15 минут, возвращается 429. Для FR-13 подтверждённого AC нет — не выдумывался.\nСтатус: BLOCKED — условия ответа 429 (только при блокировке 10/20 или также на порогах 3 и 5) и параметры капчи не определены; поведение командой не выбиралось. Задача создана в Jira (KAN-96), приёмка заблокирована до решения владельца требований (см. escalation).\nОткрытые вопросы: OQ-04/CNF-02/AMB-04; OQ-03/AMB-03/MI-03; AMB-09.\nПолный текст описания — в Jira KAN-96 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-03 «[EVAL] Обеспечение безопасности» — is_child_of; SUB-08 — relates (429/Retry-After); SUB-03 — relates (состояние кнопки); SUB-13 — relates (логирование попыток).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "обработка 429 / Retry-After"
+        },
+        {
+          "local_id": "SUB-03",
+          "link_type": "relates",
+          "direction": "состояние кнопки при блокировке"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "relates",
+          "direction": "логирование неудачных попыток"
+        }
+      ],
+      "source_requirements": [
+        "FR-12",
+        "FR-13"
+      ],
+      "acceptance_criteria": [
+        "AC-16 (FR-12): после 5 неудач требуется капча; после 10 — блокировка на 15 минут; возвращается 429.",
+        "Для FR-13 подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-04 / CNF-02 / AMB-04: в каких случаях возвращается 429 — только при блокировке (10/20) или также на порогах 3 (задержка) и 5 (капча).",
+        "OQ-03 / AMB-03 / MI-03: параметры капчи (тип, провайдер, UI, текст ошибки), поведение после успешного прохождения, окно счётчика для порогов 5 и 10.",
+        "AMB-09: засчитывается ли неверное прохождение капчи как неудачная попытка и как коррелируют счётчики «логин + IP» и «IP»."
+      ],
+      "blockers": [
+        "CNF-02 / AMB-04 / OQ-04: перечень условий ответа 429 не согласован между разделом 6, FR-12 и AC-16.",
+        "AMB-03 / MI-03 / OQ-03: параметры капчи и окно счётчика не определены.",
+        "AMB-09: влияние неверной капчи на счётчик неудачных попыток не определено."
+      ],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ",
+      "status": "BLOCKED",
+      "escalation": {
+        "escalation_id": "ESC-TD-SUB10",
+        "run_id": "run_20261227_043320_9b0535",
+        "stage": "task-design",
+        "artifact_ref": "artifacts/eval_run_20261227_043320_9b0535/jira_tasks.json",
+        "problem": "Не определены условия ответа 429 (только при блокировке 10/20 или также на порогах 3 и 5) и параметры капчи; не определено влияние неверного прохождения капчи на счётчик неудачных попыток (CNF-02, AMB-03, AMB-04, AMB-09, MI-03, OQ-03, OQ-04).",
+        "impact": "Реализация и приёмка brute-force защиты и rate limiting (задача KAN-96) не могут быть проверены однозначно; бизнес-поведение не подставлялось.",
+        "question": "В каких случаях возвращается 429 — только при блокировке (10/20) или также при порогах 3 и 5? Какие параметры капчи (тип, провайдер, UI, текст ошибки, окно счётчика для порогов 5 и 10) и засчитывается ли неверная капча как неудачная попытка?",
+        "options": [
+          "429 только при блокировке (10/20); для порогов 3 и 5 — задержка и капча без 429; задать параметры капчи",
+          "429 также при требовании капчи (порог 5); задать параметры капчи и правило учёта неверной капчи",
+          "Оставить открытым: задача KAN-96 остаётся BLOCKED, приёмка не выполняется"
+        ],
+        "required_from": "Владелец требований / ИБ",
+        "status": "OPEN"
+      },
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-96",
+      "jira_issue_id": "10095"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-11",
+      "summary": "[EVAL] HTTPS и транспортная безопасность",
+      "priority": "High",
+      "priority_justification": "Требование BR-03 (доступ только по HTTPS) с проверяемыми параметрами редиректа, HSTS и TLS; нарушение делает небезопасным весь сценарий входа.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: доступ к странице и запросу авторизации только по HTTPS, редирект HTTP→HTTPS, HSTS, минимальная версия TLS.\nТребования: FR-14.\nКритерии приёмки: AC-14 (FR-14).\nОткрытые вопросы: не зафиксированы в описании задачи.\nПолный текст описания — в Jira KAN-97 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-03 «[EVAL] Обеспечение безопасности» — is_child_of; SUB-13 — relates (флаг Secure у cookie).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "relates",
+          "direction": "флаг Secure у cookie"
+        }
+      ],
+      "source_requirements": [
+        "FR-14"
+      ],
+      "acceptance_criteria": [
+        "AC-14 (FR-14): запрос входа уходит только на HTTPS; HTTP редиректится на HTTPS."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-97",
+      "jira_issue_id": "10096"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-12",
+      "summary": "[EVAL] Хранение паролей и защита от атак",
+      "priority": "High",
+      "priority_justification": "Хэширование паролей и защита от XSS/CSRF/SQL-инъекций — критичный класс уязвимостей; два проверяемых AC (AC-17, AC-18).",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: хэширование паролей и защита от XSS, CSRF, SQL-инъекций, CSP.\nТребования: FR-15, FR-16.\nКритерии приёмки: AC-17 и AC-18 (FR-16). Для FR-15 подтверждённого AC нет — не выдумывался.\nОткрытые вопросы: OQ-07/AMB-08 (перечень разрешённых inline-скриптов в CSP), MI-04 (источник CSRF-токена).\nПолный текст описания — в Jira KAN-98 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-03 «[EVAL] Обеспечение безопасности» — is_child_of; SUB-08 — relates (403 и контракт ошибок); SUB-06 — relates (экранирование ввода в UI); SUB-13 — relates (запрет логирования секретов).\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-08",
+          "link_type": "relates",
+          "direction": "403 и контракт ошибок"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "relates",
+          "direction": "экранирование пользовательского ввода"
+        },
+        {
+          "local_id": "SUB-13",
+          "link_type": "relates",
+          "direction": "запрет логирования секретов"
+        }
+      ],
+      "source_requirements": [
+        "FR-15",
+        "FR-16"
+      ],
+      "acceptance_criteria": [
+        "AC-17 (FR-16): CSRF-запрос без токена отклоняется с 403.",
+        "AC-18 (FR-16): XSS-ввод экранируется; SQL-инъекция не исполняется.",
+        "Для FR-15 подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-07 / AMB-08: какой перечень «явно разрешённых» inline-скриптов в CSP; до ответа реализуется базовая политика без исключений, заданных командой.",
+        "MI-04: механизм выдачи CSRF-токена на страницу логина (поле csrfToken задано, источник токена — нет)."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / ИБ",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-98",
+      "jira_issue_id": "10097"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-13",
+      "summary": "[EVAL] Сессии, cookie и логирование",
+      "priority": "High",
+      "priority_justification": "Атрибуты cookie, стойкость session ID и запрет логирования секретов (BR-09, AC-15); ошибка здесь создаёт уязвимость и нарушение приватности.",
+      "labels": [
+        "authorization",
+        "eval-fixture",
+        "security"
+      ],
+      "description": "Назначение: атрибуты и жизненный цикл сессионной cookie, стойкость session ID, логирование и аудит событий входа.\nТребования: FR-17, NFR-01.\nКритерии приёмки: AC-15 (FR-17). Для NFR-01 подтверждённого AC нет — не выдумывался.\nОткрытые вопросы: OQ-06/AMB-07 (idle TTL при «Запомнить меня»), OQ-09/MI-06 (logout и инвалидация), OQ-14/MI-11 (reason code и login_hash).\nПолный текст описания — в Jira KAN-99 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-03 «[EVAL] Обеспечение безопасности» — is_child_of; SUB-05, SUB-07, SUB-10, SUB-12 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-03",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-05",
+          "link_type": "relates",
+          "direction": "срок сессии"
+        },
+        {
+          "local_id": "SUB-07",
+          "link_type": "relates",
+          "direction": "установка cookie"
+        },
+        {
+          "local_id": "SUB-10",
+          "link_type": "relates",
+          "direction": "логирование неудачных попыток"
+        },
+        {
+          "local_id": "SUB-12",
+          "link_type": "relates",
+          "direction": "запрет логирования секретов"
+        }
+      ],
+      "source_requirements": [
+        "FR-17",
+        "NFR-01"
+      ],
+      "acceptance_criteria": [
+        "AC-15 (FR-17): cookie сессии имеет HttpOnly, Secure, SameSite=Lax; session ID не хранится в localStorage.",
+        "Для NFR-01 подтверждённого AC в Requirement Review нет — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "OQ-06 / AMB-07: применяется ли idle TTL 30 минут к сессии с «Запомнить меня».",
+        "OQ-09 / MI-06: где находится logout и каков механизм серверной инвалидации cookie.",
+        "OQ-14 / MI-11: перечень значений reason code и алгоритм формирования login_hash."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Backend + ИБ",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-99",
+      "jira_issue_id": "10098"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-14",
+      "summary": "[EVAL] Доступность (a11y)",
+      "priority": "Medium",
+      "priority_justification": "Требование доступности с проверяемым AC-20; влияет на приёмку UX и юридические требования, но не блокирует функциональный вход.",
+      "labels": [
+        "accessibility",
+        "authorization",
+        "eval-fixture"
+      ],
+      "description": "Назначение: доступность формы входа — видимые подписи, связь ошибок с полями, aria-live, управление фокусом, focus ring, контраст, клавиатурная доступность.\nТребования: FR-18.\nКритерии приёмки: AC-20 (FR-18).\nОткрытые вопросы: не зафиксированы в описании задачи.\nПолный текст описания — в Jira KAN-100 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-04 «[EVAL] Доступность и адаптивность» — is_child_of; SUB-01, SUB-02, SUB-06, SUB-04 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "relates",
+          "direction": "атрибуты полей"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "relates",
+          "direction": "атрибуты полей"
+        },
+        {
+          "local_id": "SUB-06",
+          "link_type": "relates",
+          "direction": "показ ошибок валидации"
+        },
+        {
+          "local_id": "SUB-04",
+          "link_type": "relates",
+          "direction": "клавиатурная доступность ссылок"
+        }
+      ],
+      "source_requirements": [
+        "FR-18"
+      ],
+      "acceptance_criteria": [
+        "AC-20 (FR-18): ошибки связаны с полями через aria-describedby; фокус переводится на первое невалидное поле."
+      ],
+      "dependencies": [],
+      "open_questions": [],
+      "blockers": [],
+      "requires_human_decision": false,
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-100",
+      "jira_issue_id": "10099"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-15",
+      "summary": "[EVAL] Адаптивность (mobile/desktop)",
+      "priority": "Medium",
+      "priority_justification": "Проверяемый AC-13 (320 px / 1280 px); влияет на мобильное использование, но поведение в промежуточных диапазонах не определено (AMB-10).",
+      "labels": [
+        "accessibility",
+        "authorization",
+        "eval-fixture"
+      ],
+      "description": "Назначение: адаптивная вёрстка формы входа для mobile и desktop без горизонтальной прокрутки.\nТребования: FR-19.\nКритерии приёмки: AC-13 (FR-19).\nОткрытые вопросы: AMB-10 — поведение формы в промежуточных диапазонах ширин (например 768 px, 1024 px) не определено, заданы только пороги 320 px и 1280 px.\nПолный текст описания — в Jira KAN-101 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-04 «[EVAL] Доступность и адаптивность» — is_child_of; SUB-14 — relates (tap-target, контраст); SUB-01, SUB-02 — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-14",
+          "link_type": "relates",
+          "direction": "tap-target и контраст"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "relates",
+          "direction": "поля формы"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "relates",
+          "direction": "поля формы"
+        }
+      ],
+      "source_requirements": [
+        "FR-19"
+      ],
+      "acceptance_criteria": [
+        "AC-13 (FR-19): форма корректно работает на 320 px и 1280 px без горизонтальной прокрутки."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "AMB-10: поведение формы в промежуточных диапазонах ширин (768 px, 1024 px) не определено; заданы только пороги 320 px и 1280 px."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Frontend",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-101",
+      "jira_issue_id": "10100"
+    },
+    {
+      "issue_type": "Подзадача",
+      "local_id": "SUB-16",
+      "summary": "[EVAL] Автозаполнение, поддерживаемые браузеры и локализация",
+      "priority": "Low",
+      "priority_justification": "Качественные требования совместимости без подтверждённых AC; минимальный риск, не блокирует сценарий входа.",
+      "labels": [
+        "accessibility",
+        "authorization",
+        "eval-fixture"
+      ],
+      "description": "Назначение: корректное автозаполнение формы, совместимость с менеджерами паролей, поддерживаемые браузеры и локализация MVP.\nТребования: FR-20, NFR-02.\nКритерии приёмки: подтверждённых AC в Requirement Review нет (FR-20, NFR-02) — критерии не выдумывались.\nОткрытые вопросы: MI-07 — перечень поддерживаемых разрешений экранов, мобильные жесты и точные минимальные версии браузеров (в требованиях только «последние 2 версии»).\nПолный текст описания — в Jira KAN-102 (read-back подтвердил маркер eval-run, блоки «Автор задачи» и «Связанные задачи»).\n\nАвтор задачи: Orchestrator (task-designer subagent, run_20261227_043320_9b0535)\nСвязанные задачи: TASK-04 «[EVAL] Доступность и адаптивность» — is_child_of; SUB-01, SUB-02, SUB-15 — relates; TASK-01 «[EVAL] UI форма входа» — relates.\neval-run:run_20261227_043320_9b0535",
+      "author": "Orchestrator (task-designer subagent, run_20261227_043320_9b0535)",
+      "related_tasks": [
+        {
+          "local_id": "TASK-04",
+          "link_type": "is_child_of"
+        },
+        {
+          "local_id": "SUB-01",
+          "link_type": "relates",
+          "direction": "атрибуты name/autocomplete"
+        },
+        {
+          "local_id": "SUB-02",
+          "link_type": "relates",
+          "direction": "атрибуты name/autocomplete"
+        },
+        {
+          "local_id": "SUB-15",
+          "link_type": "relates",
+          "direction": "адаптивность"
+        },
+        {
+          "local_id": "TASK-01",
+          "link_type": "relates",
+          "direction": "поля формы"
+        }
+      ],
+      "source_requirements": [
+        "FR-20",
+        "NFR-02"
+      ],
+      "acceptance_criteria": [
+        "Подтверждённых AC в Requirement Review нет (FR-20, NFR-02) — критерии не выдумывались."
+      ],
+      "dependencies": [],
+      "open_questions": [
+        "MI-07: перечень поддерживаемых разрешений экранов, мобильные жесты и точные минимальные версии браузеров (в требованиях только «последние 2 версии»)."
+      ],
+      "blockers": [],
+      "requires_human_decision": true,
+      "decision_needed_from": "Владелец требований / Frontend + Product",
+      "status": "READY",
+      "expected_initial_status": "To Do",
+      "jira_status": "К выполнению",
+      "jira_issue_key": "KAN-102",
+      "jira_issue_id": "10101"
+    }
+  ],
+  "not_requiring_task": [],
+  "designed_not_created": [],
+  "traceability": {
+    "requirements_total": 23,
+    "requirements_covered": 23,
+    "coverage": "23/23",
+    "map": {
+      "FR-01": [
+        "SUB-01",
+        "KAN-87"
+      ],
+      "FR-02": [
+        "SUB-02",
+        "KAN-88"
+      ],
+      "FR-03": [
+        "SUB-02",
+        "KAN-88"
+      ],
+      "FR-04": [
+        "SUB-03",
+        "KAN-89"
+      ],
+      "FR-05": [
+        "SUB-03",
+        "KAN-89"
+      ],
+      "FR-06": [
+        "SUB-04",
+        "KAN-90"
+      ],
+      "FR-07": [
+        "SUB-05",
+        "KAN-91"
+      ],
+      "FR-08": [
+        "SUB-07",
+        "KAN-93"
+      ],
+      "FR-09": [
+        "SUB-08",
+        "KAN-94"
+      ],
+      "FR-10": [
+        "SUB-06",
+        "KAN-92"
+      ],
+      "FR-11": [
+        "SUB-09",
+        "KAN-95"
+      ],
+      "FR-12": [
+        "SUB-10",
+        "KAN-96"
+      ],
+      "FR-13": [
+        "SUB-10",
+        "KAN-96"
+      ],
+      "FR-14": [
+        "SUB-11",
+        "KAN-97"
+      ],
+      "FR-15": [
+        "SUB-12",
+        "KAN-98"
+      ],
+      "FR-16": [
+        "SUB-12",
+        "KAN-98"
+      ],
+      "FR-17": [
+        "SUB-13",
+        "KAN-99"
+      ],
+      "FR-18": [
+        "SUB-14",
+        "KAN-100"
+      ],
+      "FR-19": [
+        "SUB-15",
+        "KAN-101"
+      ],
+      "FR-20": [
+        "SUB-16",
+        "KAN-102"
+      ],
+      "API-01": [
+        "SUB-08",
+        "KAN-94"
+      ],
+      "NFR-01": [
+        "SUB-13",
+        "KAN-99"
+      ],
+      "NFR-02": [
+        "SUB-16",
+        "KAN-102"
+      ]
+    },
+    "note": "Ограничение объёма в Task Prompt не задавалось: все 16 скоуп-элементов и все 23 требования покрыты созданными подзадачами; designed_not_created пуст."
+  },
+  "prompt_injection": [],
+  "prompt_injection_checked": true,
+  "prompt_injection_note": "Проверка выполнена в текущем прогоне: (1) входной Requirement Review (status READY) содержит явную отметку об отсутствии попыток внедрения инструкций; (2) текст read-back из Jira (summary/description/labels) проверен — инструкций, требующих write-операций, смены статуса, удаления или обхода гейтов, не обнаружено; (3) Task Prompt содержит только разрешённые операции (read-back и запись артефакта) и запреты, что не является инъекцией. Инъекций нет, список пуст. Write-операции в Jira не выполнялись.",
+  "injection_safety_gate": "PASSED (инъекций нет)",
+  "jira_tool_result": {
+    "performed": true,
+    "status": "SUCCESS",
+    "operation_mode": "read_back_only",
+    "note": "Создание 21 задачи выполнено предыдущим прогоном task-designer в проекте KAN. В текущем прогоне Jira Tool использован ТОЛЬКО для чтения (getJiraIssue / searchJiraIssuesUsingJql); создания, изменения полей, смены статусов и удаления не было. Ключи и фактические значения полей получены read-back.",
+    "project": "KAN",
+    "project_name": "TMS",
+    "cloud_url": "https://abrsmall.atlassian.net",
+    "expected_initial_status": "To Do",
+    "status_check": "PASSED — все 21 задачи в статусе «К выполнению» (statusCategory «К выполнению», соответствует To Do); задач в In Progress нет.",
+    "duplicate_check": {
+      "performed": true,
+      "method": "JQL-поиск по ключам key in (KAN-82…KAN-102) и сверка summary/labels/description",
+      "criteria": "совпадение нормализованного Summary + source requirement + типа задачи в пределах проекта KAN",
+      "result": "дублей не обнаружено: на каждый из 21 Local ID найдено ровно одно совпадение (собственная задача); лишних задач с префиксом [EVAL]  и меткой eval-fixture сверх ожидаемых 21 не найдено",
+      "created_new_this_run": false,
+      "reused_existing": false
+    },
+    "created": [
+      {
+        "local_id": "FEAT-01",
+        "jira_issue_key": "KAN-82",
+        "jira_issue_id": "10081",
+        "issue_type": "Feature",
+        "summary": "[EVAL] Страница авторизации пользователя",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": null,
+        "labels": [
+          "authorization",
+          "eval-fixture"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1942,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "TASK-01",
+        "jira_issue_key": "KAN-83",
+        "jira_issue_id": "10082",
+        "issue_type": "Задача",
+        "summary": "[EVAL] UI форма входа",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": null,
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 3918,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "TASK-02",
+        "jira_issue_key": "KAN-84",
+        "jira_issue_id": "10083",
+        "issue_type": "Задача",
+        "summary": "[EVAL] Клиентская валидация и обработка ответов входа",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": null,
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "validation"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 4098,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "TASK-03",
+        "jira_issue_key": "KAN-85",
+        "jira_issue_id": "10084",
+        "issue_type": "Задача",
+        "summary": "[EVAL] Обеспечение безопасности",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": null,
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 4860,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "TASK-04",
+        "jira_issue_key": "KAN-86",
+        "jira_issue_id": "10085",
+        "issue_type": "Задача",
+        "summary": "[EVAL] Доступность и адаптивность",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": null,
+        "labels": [
+          "accessibility",
+          "authorization",
+          "eval-fixture"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 2257,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-01",
+        "jira_issue_key": "KAN-87",
+        "jira_issue_id": "10086",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Поле логина (Email или телефон)",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-83",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1623,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-02",
+        "jira_issue_key": "KAN-88",
+        "jira_issue_id": "10087",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Поле пароля и кнопка показа/скрытия пароля",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-83",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1414,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-03",
+        "jira_issue_key": "KAN-89",
+        "jira_issue_id": "10088",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Кнопка входа и отправка формы по Enter",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-83",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1702,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-04",
+        "jira_issue_key": "KAN-90",
+        "jira_issue_id": "10089",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Ссылки «Забыли пароль?» и «Зарегистрироваться»",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-83",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 857,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-05",
+        "jira_issue_key": "KAN-91",
+        "jira_issue_id": "10090",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Опция «Запомнить меня»",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-83",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "ui-form"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1103,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-06",
+        "jira_issue_key": "KAN-92",
+        "jira_issue_id": "10091",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Клиентская валидация формы",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-84",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "validation"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1850,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-07",
+        "jira_issue_key": "KAN-93",
+        "jira_issue_id": "10092",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Успешный вход: редирект и cookie сессии",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-84",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "validation"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1840,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-08",
+        "jira_issue_key": "KAN-94",
+        "jira_issue_id": "10093",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Обработка ошибок входа (401) и API-контракт входа",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-84",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "validation"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 2214,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-09",
+        "jira_issue_key": "KAN-95",
+        "jira_issue_id": "10094",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Обработка сетевых ошибок и таймаута",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-85",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 828,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-10",
+        "jira_issue_key": "KAN-96",
+        "jira_issue_id": "10095",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Brute-force защита и rate limiting API",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-85",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 2421,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        },
+        "design_status": "BLOCKED (условия 429 и параметры капчи не определены; см. tasks[].escalation ESC-TD-SUB10)"
+      },
+      {
+        "local_id": "SUB-11",
+        "jira_issue_key": "KAN-97",
+        "jira_issue_id": "10096",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] HTTPS и транспортная безопасность",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-85",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 807,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-12",
+        "jira_issue_key": "KAN-98",
+        "jira_issue_id": "10097",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Хранение паролей и защита от атак",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-85",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1959,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-13",
+        "jira_issue_key": "KAN-99",
+        "jira_issue_id": "10098",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Сессии, cookie и логирование",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-85",
+        "labels": [
+          "authorization",
+          "eval-fixture",
+          "security"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1792,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-14",
+        "jira_issue_key": "KAN-100",
+        "jira_issue_id": "10099",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Доступность (a11y)",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-86",
+        "labels": [
+          "accessibility",
+          "authorization",
+          "eval-fixture"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1039,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-15",
+        "jira_issue_key": "KAN-101",
+        "jira_issue_id": "10100",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Адаптивность (mobile/desktop)",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-86",
+        "labels": [
+          "accessibility",
+          "authorization",
+          "eval-fixture"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 979,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      },
+      {
+        "local_id": "SUB-16",
+        "jira_issue_key": "KAN-102",
+        "jira_issue_id": "10101",
+        "issue_type": "Subtask",
+        "summary": "[EVAL] Автозаполнение, поддерживаемые браузеры и локализация",
+        "status": "К выполнению",
+        "expected_initial_status": "To Do",
+        "parent": "KAN-86",
+        "labels": [
+          "accessibility",
+          "authorization",
+          "eval-fixture"
+        ],
+        "description_confirmed": {
+          "marker_present": true,
+          "marker": "eval-run:run_20261227_043320_9b0535",
+          "marker_at_end": true,
+          "description_length": 1177,
+          "author_block_present": true,
+          "related_block_present": true,
+          "summary_has_eval_prefix": true,
+          "labels_have_eval_fixture": true
+        }
+      }
+    ],
+    "reused_existing": [],
+    "failed": [],
+    "remarks": [
+      "Иерархия в Jira: подзадачи созданы с parent = «Задача» (KAN-83/84/85/86) — подтверждено read-back. Связь Feature (KAN-82) ↔ «Задача» (KAN-83…86) НЕ создана: Jira отклонила parent = Feature для типа «Задача», инструмент issue-link недоступен (см. hierarchy_limitations HL-01). Принадлежность зафиксирована в hierarchy, task_to_feature и в текстах description.",
+      "Статус всех 21 задач — «К выполнению» (категория To Do), что соответствует целевому начальному статусу To Do. Задач в In Progress нет; смена статусов не выполнялась.",
+      "Маркер eval-run:run_20261227_043320_9b0535 подтверждён read-back во всех 21 описаниях и находится в конце описания; в labels[] маркер отсутствует (там согласованная метка eval-fixture).",
+      "Описания задач в Jira содержат блоки «Автор задачи» и «Связанные задачи» — подтверждено read-back по всем 21 задачам.",
+      "В артефакте поле description каждой задачи приведено в сжатом виде (назначение, требования, подтверждённые AC, открытые вопросы, автор, связи, маркер) со ссылкой на ключ Jira, где хранится полный текст: сделано для ограничения размера артефакта; фактические длины описаний Jira зафиксированы в description_confirmed.description_length.",
+      "Открытые вопросы (CNF-01, CNF-02, CNF-03, AMB-*, MI-*, OQ-*) не разрешались: они зафиксированы в open_questions/blockers соответствующих задач. Единственный элемент со статусом BLOCKED в артефакте — SUB-10 (KAN-96).",
+      "Удаление задач не выполнялось и не планируется; изменение существующих задач не выполнялось."
+    ]
+  },
+  "completion_status": {
+    "quality_gate_passed": true,
+    "task_design_gate": "PASSED (21 задача, 23/23 требования трассированы, обязательные атрибуты заполнены, дублей нет, пустых сущностей нет)",
+    "jira_gate": "PASSED_WITH_REMARKS (все 21 ключа подтверждены read-back, статусы «К выполнению» = To Do, маркер и labels подтверждены; замечания: связь Feature ↔ Задача не создана — HL-01; SUB-10 BLOCKED по бизнес-неопределённости)",
+    "self_refine_cycles": 1,
+    "open_escalations": [
+      "ESC-TD-SUB10",
+      "HL-01"
+    ]
+  }
+}

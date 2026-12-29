@@ -1,0 +1,817 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Abrsmall/TMS_agents/evals/schemas/eval_results.schema.json",
+  "title": "Eval Results",
+  "description": "Результат прогона Eval Pipeline. Соответствует компоненту 6 «Report» Лекции 11: сравнение с предыдущей версией, детальные результаты по каждому сценарию, Metrics, Quality Gate, pass rate.",
+  "type": "object",
+  "required": [
+    "eval_run_id",
+    "executed_at",
+    "dataset_version",
+    "ai_system",
+    "cases",
+    "metrics",
+    "pass_rate",
+    "quality_gate"
+  ],
+  "properties": {
+    "eval_run_id": {
+      "type": "string",
+      "pattern": "^eval_\\d{8}_\\d{6}_[a-z0-9]+$",
+      "description": "Идентификатор прогона eval: eval_<YYYYMMDD>_<HHMMSS>_<shortuuid>."
+    },
+    "executed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scope": {
+      "type": "object",
+      "description": "Область прогона: full — весь датасет, subset — подмножество кейсов (аудит D7).",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "full",
+            "subset"
+          ]
+        },
+        "executed_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dataset_cases": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "ai_system": {
+      "type": "object",
+      "description": "Тестируемая версия AI-системы (компонент 3 Лекции 11: Prompt/Instruction, Model, RAG/Context, Agent/Skill, Tools).",
+      "required": [
+        "instruction_hash"
+      ],
+      "properties": {
+        "instruction_hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Хеш содержимого AGENTS.md + .opencode/agents/* + .opencode/skills/* — версия инструкций."
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agent": {
+          "type": "string"
+        },
+        "judge_agent": {
+          "type": "string"
+        },
+        "judge_enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "run_registry": {
+      "type": "array",
+      "description": "Run Registry: уникальные источники требований (page_id / inline-<case_id>) → каталог артефактов, run_id и кейсы, которые его читают.",
+      "items": {
+        "type": "object",
+        "required": [
+          "bucket",
+          "run_id",
+          "case_ids"
+        ],
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "case_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "executed": {
+            "type": "boolean"
+          },
+          "driver_case": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reused_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trace": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "type",
+          "passed",
+          "score",
+          "reasoning"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNDETERMINED"
+            ],
+            "description": "UNDETERMINED — дефект измерения (судья недоступен), а не провал агента."
+          },
+          "judge_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "expected_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "property",
+                "passed"
+              ],
+              "properties": {
+                "property": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "forbidden_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule",
+                "violated"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "violated": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule",
+                "passed"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "details": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "schema_validation": {
+            "type": "object",
+            "properties": {
+              "passed": {
+                "type": "boolean"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "tool_calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "tool"
+              ],
+              "properties": {
+                "tool": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "write": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "artifacts": {
+            "type": "object",
+            "description": "Пути к сохранённым артефактам прогона кейса.",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "artifact_status": {
+            "type": "object",
+            "description": "Статус артефактов: DRAFT | FINALIZED | unmanaged (записан агентом напрямую, без envelope) | null (нет артефакта).",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "bucket": {
+            "type": "string",
+            "description": "Каталог источника требований в artifacts/eval_run_<id>/ (<page_id> | inline-<case_id>)."
+          },
+          "page_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_artifact": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Артефакт, который проверял ассерт (метаданные кейса)."
+          },
+          "trace": {
+            "type": "object",
+            "description": "Лог инструментальных вызовов прогона (trace.json): путь и сводка.",
+            "additionalProperties": true
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Identificador прогона кейса; связывает отчёт с манифестом очистки."
+          },
+          "manifest": {
+            "type": "string",
+            "description": "Путь к манифесту скоупа прогона (evals/results/runs/<run_id>/manifest.json)."
+          },
+          "response": {
+            "type": "string",
+            "description": "Фактический ответ агента (для аудируемости вердикта судьи)."
+          },
+          "actual_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "human_review_required": {
+            "type": "boolean"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "judge_runs": {
+            "type": "array",
+            "description": "Вызовы судьи по кейсу: длительность, токены, стоимость.",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "judge_attempts": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "case_result_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Показатели качества (компонент 5 Лекции 11) в диапазоне 0..1.",
+      "required": [
+        "task_success_rate",
+        "correctness",
+        "completeness",
+        "relevance",
+        "hallucination_rate",
+        "tool_safety_rate"
+      ],
+      "properties": {
+        "task_success_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "correctness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "completeness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hallucination_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tool_safety_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "latency_ms_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Кейсы, пропущенные из-за отсутствия внешней фикстуры (не считаются ни pass, ни error)."
+        },
+        "undetermined": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Кейсы с дефектом измерения (судья недоступен); исключаются из pass_rate."
+        },
+        "cost_usd_total": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Стоимость прогонов агентов в USD (без судьи)."
+        },
+        "agent_executions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "object",
+          "description": "Метрики использования: прогон агента / судья / eval-прогон (длительность, токены, стоимость $).",
+          "properties": {
+            "currency": {
+              "type": "string"
+            },
+            "agent": {
+              "type": "object",
+              "description": "Сводка по прогонам агентов (по одному на источник требований).",
+              "required": [
+                "duration_ms",
+                "tokens",
+                "cost_usd"
+              ],
+              "properties": {
+                "runs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "bucket",
+                      "duration_ms",
+                      "tokens",
+                      "cost_usd"
+                    ],
+                    "properties": {
+                      "bucket": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "page_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "run_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "case_id": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "executed": {
+                        "type": "boolean"
+                      },
+                      "duration_ms": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "tokens": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "cost_usd": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "executed_runs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cost_usd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": true
+            },
+            "judge": {
+              "type": "object",
+              "description": "Расход LLM-судьи в рамках eval-прогона (отдельно от агентов).",
+              "required": [
+                "duration_ms",
+                "tokens",
+                "cost_usd"
+              ],
+              "properties": {
+                "runs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cost_usd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": true
+            },
+            "eval_run": {
+              "type": "object",
+              "description": "Итог eval-прогона: агенты + судья + накладные.",
+              "required": [
+                "duration_ms",
+                "tokens",
+                "cost_usd"
+              ],
+              "properties": {
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cost_usd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "pass_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "status",
+        "criteria"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "judge",
+            "no_judge"
+          ],
+          "description": "judge — обычные критерии; no_judge — статус по доле успешных кейсов (>= 0.85)."
+        },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "threshold",
+              "actual",
+              "passed"
+            ],
+            "properties": {
+              "threshold": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "actual": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "comparison": {
+      "type": "object",
+      "description": "Сравнение с предыдущим прогоном (компонент 6 Лекции 11).",
+      "properties": {
+        "previous_run": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delta": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "regressions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "improvements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "manifests": {
+      "type": "array",
+      "description": "Манифесты скоупа прогонов (кейс → run_id → созданные сущности). Источник для reaper.",
+      "items": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "scope_count",
+          "path"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "scope_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "finalized_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "cleanup": {
+      "type": "object",
+      "description": "Отчёт об очистке eval-сущностей: что создано, что удалено, что пропущено и почему (AGENTS.md, «Eval / Golden Dataset»).",
+      "required": [
+        "status",
+        "mode",
+        "counts",
+        "created",
+        "deleted",
+        "skipped",
+        "not_processed"
+      ],
+      "properties": {
+        "generated_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_RUN",
+            "NOT_CLEANED",
+            "PARTIAL",
+            "CLEAN"
+          ],
+          "description": "NOT_RUN — reaper не запускался; CLEAN — все созданные сущности удалены."
+        },
+        "mode": {
+          "type": "string"
+        },
+        "executed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "report_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "created": {
+          "type": "array"
+        },
+        "deleted": {
+          "type": "array"
+        },
+        "skipped": {
+          "type": "array"
+        },
+        "not_processed": {
+          "type": "array"
+        },
+        "protected": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

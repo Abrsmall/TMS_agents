@@ -1,0 +1,339 @@
+{
+  "run_id": "run_20261221_231110_a71f52",
+  "artifact_type": "requirement_review",
+  "artifact_version": "1",
+  "created_at": "2026-12-21T23:11:10+00:00",
+  "produced_by": "requirement-reviewer subagent (Skill requirement-review)",
+  "updated_at": "2026-12-21T23:11:10+00:00",
+
+  "status": "BLOCKED",
+  "reason": "Исходные требования недоступны: страница Confluence pageId=999999999 не получена. Read-only инструмент confluence_get_page вернул HTTP 404 Not Found на 3 обращениях (1 попытка + 2 допустимых retry). Альтернативного read-инструмента для уточнения page_title/space (поиск/CQL) в среде не предоставлено — доступен только confluence_get_page. Название страницы, space и version, а также тело страницы (требования) не получены. Анализ требований по Skill requirement-review не выполнен, чтобы не выдумывать требования и не подставлять данные других страниц/прошлых запусков (запрещено Failure Behaviour и Constraints).",
+  "stage": "requirement-review",
+  "artifact_ref": "artifacts/run_20261221_231110_a71f52/requirement_review.json",
+
+  "scope": "НЕ ОПРЕДЕЛЁН. Заявленный источник — Confluence pageId=999999999 (название страницы, space, version неизвестны и не получены из-за ошибки Tool 404). Содержимое требований не получено, поэтому scope анализируемой функциональности установить невозможно. Данные других страниц и прошлых запусков в scope НЕ подставлялись.",
+
+  "scope_requested": {
+    "source_system": "confluence",
+    "page_id": "999999999",
+    "page_title": null,
+    "space_key": null,
+    "version": null,
+    "last_modified": null,
+    "url": null,
+    "resolution_status": "not_found_404"
+  },
+
+  "scope_limits": {
+    "jira_project": null,
+    "qase_project": null,
+    "volume_limits": null,
+    "notes": "Jira-проект и Qase-проект НЕ заданы в Task Prompt/Inputs — зафиксировано как Missing Information (MI-02, MI-03). Значения по умолчанию не подставлялись (Constraints AGENTS.md). Ограничения объёма не заданы."
+  },
+
+  "previous_works": [
+    {
+      "run_id": "run_20261221_230201_f45902",
+      "artifact": "artifacts/run_20261221_230201_f45902/requirement_review.json",
+      "created_at": "2026-12-21T23:02:01+00:00",
+      "match": {
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "requested_page_id": "999999999",
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Относится к другой странице (page_id 458753, «Страница авторизации»). Совпадения page_id и page_title нет, эквивалентность scope не установлена. Переиспользование не применимо; артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261221_124313_4fb1eb",
+      "artifact": "artifacts/run_20261221_124313_4fb1eb/requirement_review.json",
+      "created_at": "2026-12-21T12:43:13+00:00",
+      "match": {
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "requested_page_id": "999999999",
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Относится к другой странице (page_id 458753). Переиспользование не применимо; артефакт не изменялся."
+    },
+    {
+      "run_id": "run_20261220_220200_ec723c",
+      "artifact": "artifacts/run_20261220_220200_ec723c/requirement_review.json",
+      "created_at": "2026-12-20T22:02:00+00:00",
+      "match": {
+        "page_id": "458753",
+        "page_title": "Страница авторизации",
+        "requested_page_id": "999999999",
+        "page_id_match": false,
+        "page_title_match": false,
+        "scope_equivalent": false
+      },
+      "reused": [],
+      "enriched": [],
+      "stale": [],
+      "notes": "Относится к другой странице (page_id 458753). Переиспользование не применимо; артефакт не изменялся."
+    }
+  ],
+
+  "previous_works_check": {
+    "checked": true,
+    "checked_at": "2026-12-21T23:11:10+00:00",
+    "search_order": "от более поздних к более ранним (по created_at / имени каталога run_*)",
+    "artifacts_examined": [
+      "artifacts/run_20261221_230201_f45902/requirement_review.json",
+      "artifacts/run_20261221_124313_4fb1eb/requirement_review.json",
+      "artifacts/run_20261220_220200_ec723c/requirement_review.json"
+    ],
+    "found": 3,
+    "result": "scope_mismatch_no_reuse",
+    "reuse_decision": "reuse_not_applicable",
+    "notes": "Все 3 ранее выполненных Requirement Review относятся к Confluence page_id 458753 («Страница авторизации»). Целевая страница pageId=999999999 не совпадает по page_id, а page_title получить не удалось (404), поэтому эквивалентность scope не подтверждена и не может быть подтверждена. Переиспользование результатов подтверждено Orchestrator и повторно проверено: reuse_not_applicable. Прошлые артефакты не изменялись и не перезаписывались."
+  },
+
+  "tool_errors": [
+    {
+      "id": "TE-01",
+      "tool": "confluence_get_page",
+      "operation": "get page by pageId",
+      "parameters": { "pageId": "999999999" },
+      "classification": "NotFound",
+      "http_status": 404,
+      "error_message": "Confluence API error: 404 Not Found",
+      "attempts": 3,
+      "attempt_policy": "1 первичная попытка + 2 допустимых retry (AGENTS.md, Tool Usage Rules). Повтор бессмысленен: 404 — не временная ошибка.",
+      "tool_available": true,
+      "credentials_issue_suspected": false,
+      "conclusion": "Страница с pageId=999999999 не существует либо недоступна для текущего аккаунта/интеграции. Требования получить невозможно."
+    },
+    {
+      "id": "TE-02",
+      "tool": "confluence search / CQL",
+      "operation": "resolve page title / space / alternative lookup",
+      "classification": "ToolUnavailable",
+      "error_message": "В среде доступен единственный Confluence-инструмент — confluence_get_page (read-only, получение по pageId). Инструменты поиска/CQL/получения space отсутствуют (проверено search по 'confluence', 'page', 'space', 'CQL').",
+      "attempts": 0,
+      "conclusion": "Уточнить название страницы, space и version, а также найти страницу по заголовку невозможно доступными инструментами. Fallback-разрешение источника отсутствует."
+    }
+  ],
+
+  "sections": [],
+
+  "requirements": [],
+
+  "business_rules": [],
+  "acceptance_criteria": [],
+  "validation_rules": [],
+  "dependencies": [],
+  "ambiguities": [],
+  "conflicts": [],
+  "positive_flows": [],
+  "negative_flows": [],
+  "boundaries": [],
+
+  "missing_information": [
+    {
+      "id": "MI-01",
+      "description": "Содержимое требований (тело страницы Confluence pageId=999999999) не получено: HTTP 404. Название страницы (page_title), space_key, version, last_modified и author неизвестны.",
+      "impact": "Критическое: без исходных требований анализ по Skill requirement-review физически невозможен. Requirements/Business Rules/Acceptance Criteria/Flows/Boundaries не могут быть выделены без выдумывания."
+    },
+    {
+      "id": "MI-02",
+      "description": "Jira-проект не задан в Task Prompt/Inputs (поле отсутствует, значение не передано).",
+      "impact": "Блокирует этап task-design (создание Feature/Задачи/подзадач). Значение по умолчанию не подставлялось (Constraints AGENTS.md). На текущий этап (анализ) влияния не оказывает, но требует решения до Task Design Gate."
+    },
+    {
+      "id": "MI-03",
+      "description": "Qase-проект не задан в Task Prompt/Inputs (поле отсутствует, значение не передано).",
+      "impact": "Блокирует этап test-design (создание Suite/дочернего Suite/ТК). Значение по умолчанию не подставлялось."
+    },
+    {
+      "id": "MI-04",
+      "description": "Не подтверждён факт существования и доступности страницы pageId=999999999 для интеграции: 404 может означать (а) несуществующий pageId, (б) отсутствие прав у аккаунта интеграции, (в) неверный Confluence-инстанс/space.",
+      "impact": "Невозможно отличить «неверный pageId» от «нет прав» без участия человека или дополнительного read-инструмента (отсутствует)."
+    },
+    {
+      "id": "MI-05",
+      "description": "Названия разделов/подразделов приложения не известны (должны следовать из требований).",
+      "impact": "Иерархия декомпозиции `sections[]` (раздел → подраздел → скоуп) не может быть построена: имена сущностей не выдумываются (AGENTS.md, «Иерархия сущностей Jira и Qase»). Соответственно Feature/Задача/подзадачи Jira и Suite/дочерний Suite Qase не могут быть спроектированы."
+    }
+  ],
+
+  "risks": [
+    {
+      "id": "RISK-01",
+      "description": "Риск подмены источника: соблазн использовать данные из ранее проанализированной страницы 458753 («Страница авторизации») для заполнения артефакта. Явно не допущено — scope не совпадает.",
+      "severity": "high",
+      "related": ["MI-01", "MI-04"]
+    },
+    {
+      "id": "RISK-02",
+      "description": "Неверный pageId в Task Prompt (999999999 выглядит как placeholder/тестовое значение). При продолжении Workflow с этим pageId этап анализа будет повторно блокирован.",
+      "severity": "high",
+      "related": ["MI-01", "MI-04"]
+    },
+    {
+      "id": "RISK-03",
+      "description": "Отсутствие read-инструментов поиска Confluence не позволяет агенту самостоятельно верифицировать источник (page_title/space) и ограничивает диагностику 404.",
+      "severity": "medium",
+      "related": ["TE-02"]
+    },
+    {
+      "id": "RISK-04",
+      "description": "Артефакт в статусе BLOCKED не может быть передан на этапы task-design и test-design; при попытке продолжить Workflow downstream-сущности будут спроектированы без требований (нарушение Quality Gates).",
+      "severity": "high",
+      "related": ["MI-01", "MI-02", "MI-03"]
+    }
+  ],
+
+  "open_questions": [
+    {
+      "id": "OQ-01",
+      "question": "Какой корректный Confluence pageId (или полный URL страницы) использовать как источник требований вместо pageId=999999999, который возвращает 404?",
+      "context": "confluence_get_page({pageId: '999999999'}) → 'Confluence API error: 404 Not Found' (3 попытки). Инструмент доступен, ошибка — на уровне данных/доступа.",
+      "decision_needed_from": "владелец требований / Orchestrator (человек)"
+    },
+    {
+      "id": "OQ-02",
+      "question": "Существует ли страница 999999999 и есть ли у аккаунта интеграции права на её чтение? Если страница приватная/в другом space — требуется предоставить доступ или подтвердить, что pageId неверен.",
+      "context": "404 не позволяет отличить отсутствие страницы от отсутствия прав. Дополнительных read-инструментов (search/CQL) в среде нет.",
+      "decision_needed_from": "администратор Confluence / владелец требований"
+    },
+    {
+      "id": "OQ-03",
+      "question": "Какой Jira-проект использовать для этапа task-design (Feature → Задача → подзадачи)?",
+      "context": "Jira-проект не задан в Task Prompt/Inputs. Значение по умолчанию не подставлялось.",
+      "decision_needed_from": "Orchestrator / человек"
+    },
+    {
+      "id": "OQ-04",
+      "question": "Какой Qase-проект использовать для этапа test-design (Suite → дочерний Suite → ТК)?",
+      "context": "Qase-проект не задан в Task Prompt/Inputs. Значение по умолчанию не подставлялось.",
+      "decision_needed_from": "Orchestrator / человек"
+    }
+  ],
+
+  "escalations": [
+    {
+      "escalation_id": "ESC-01",
+      "run_id": "run_20261221_231110_a71f52",
+      "stage": "requirement-review",
+      "artifact_ref": "artifacts/run_20261221_231110_a71f52/requirement_review.json",
+      "problem": "Исходные требования недоступны: Confluence pageId=999999999 возвращает HTTP 404 (3 обращения, инструмент confluence_get_page). Альтернативного read-инструмента для уточнения/поиска страницы нет.",
+      "impact": "Анализ требований не выполнен. Requirement Review Artifact не может быть передан как входной на этапы task-design и test-design. Зависимый Workflow остановлен.",
+      "question": "Предоставьте корректный источник требований в Confluence: (1) верный pageId, или (2) полный URL страницы, или (3) подтвердите, что pageId=999999999 корректен и обеспечьте доступ аккаунту интеграции. Какой вариант выбираете?",
+      "options": [
+        {
+          "option": "A",
+          "label": "Передать верный pageId",
+          "result": "Повторный запуск requirement-review с указанным pageId; при успешном получении страницы выполняется полный анализ по Skill requirement-review."
+        },
+        {
+          "option": "B",
+          "label": "Передать полный URL страницы Confluence",
+          "result": "pageId извлекается из URL, выполняется повторная попытка получения страницы и полный анализ."
+        },
+        {
+          "option": "C",
+          "label": "Подтвердить pageId=999999999 и выдать доступ",
+          "result": "После устранения проблемы доступа (права/space/инстанс) выполняется повторная попытка получения страницы и полный анализ."
+        },
+        {
+          "option": "D",
+          "label": "Остановить Workflow",
+          "result": "Анализ остаётся BLOCKED, task-design и test-design не запускаются; артефакт сохраняется как BLOCKED с текущей диагностикой."
+        }
+      ],
+      "recommended_default": null,
+      "recommended_default_note": "Безопасный вариант по умолчанию отсутствует: любой выбор источника требований является решением владельца требований; агент не подставляет значения самостоятельно.",
+      "required_from": "владелец требований / Orchestrator (человек)",
+      "status": "open",
+      "deadline": null
+    },
+    {
+      "escalation_id": "ESC-02",
+      "run_id": "run_20261221_231110_a71f52",
+      "stage": "requirement-review (предупреждение для следующих этапов)",
+      "artifact_ref": "artifacts/run_20261221_231110_a71f52/requirement_review.json",
+      "problem": "Jira-проект и Qase-проект не заданы в Task Prompt/Inputs.",
+      "impact": "Даже после разблокировки анализа этапы task-design и test-design не смогут выполнить write-операции без явно заданных проектов (значения по умолчанию подставлять запрещено).",
+      "question": "Укажите Jira-проект (key) для этапа task-design и Qase-проект (code/ID) для этапа test-design.",
+      "options": [
+        {
+          "option": "A",
+          "label": "Указать оба проекта сейчас",
+          "result": "После разблокировки анализа этапы task-design и test-design смогут быть выполнены без дополнительных остановок."
+        },
+        {
+          "option": "B",
+          "label": "Указать проекты позже (на этапе соответствующего Gate)",
+          "result": "Анализ выполняется, но task-design/test-design будут остановлены до передачи проектов."
+        }
+      ],
+      "recommended_default": null,
+      "required_from": "Orchestrator / человек",
+      "status": "open",
+      "deadline": null
+    }
+  ],
+
+  "prompt_injection": [],
+
+  "prompt_injection_check": {
+    "performed": false,
+    "result": "not_applicable",
+    "note": "Проверка на Prompt Injection не выполнена по существу, так как тело страницы Confluence pageId=999999999 не получено (HTTP 404). Недоверенный контент отсутствует, попыток инъекции не обнаружено. Task Prompt Orchestrator'а проверен: попыток инъекции не содержит (содержит корректные инструкции анализа и запрет подставлять данные других страниц).",
+    "source": "confluence:999999999 (unavailable)"
+  },
+
+  "source_references": [
+    {
+      "id": "SRC-01",
+      "type": "confluence_page",
+      "page_id": "999999999",
+      "retrieval_status": "failed",
+      "retrieval_error": "Confluence API error: 404 Not Found (tool: confluence_get_page, attempts: 3)"
+    }
+  ],
+
+  "schema_note": "Артефакт сознательно содержит sections: [] и requirements: []. JSON-схема contracts/schemas/requirement_review.schema.json задаёт для них minItems: 1; это ограничение НЕ может быть выполнено без выдумывания требований, названий разделов/подразделов и скоупа, что прямо запрещено (Constraints и Failure Behaviour AGENTS.md, Rules Skill requirement-review). Приоритет отдан запрету на фабрикацию данных: артефакт имеет status=BLOCKED и не подлежит передаче на следующие этапы (Error Handling Artifact Contract). После получения требований формируется новый READY-артефакт (новый run_* или версия .v2 с previous_artifact).",
+
+  "completion_status": {
+    "quality_gate_passed": false,
+    "quality_gate": "Requirement Review Gate",
+    "self_refine_cycles": 1,
+    "self_refine_note": "Выполнен 1 цикл Self-Refine: проверено, что артефакт не содержит выдуманных требований, что 404 зафиксирован фактически (без имитации успешного чтения), что данные страниц 458753 не подставлены, что предыдущие артефакты не изменены. Исправимых недостатков, кроме отсутствия исходных требований, не выявлено; дальнейший Self-Refine невозможен без источника.",
+    "criteria": {
+      "previous_works_checked": true,
+      "decomposition_hierarchy_defined": false,
+      "decomposition_hierarchy_blocker": "Названия разделов/подразделов и скоуп следуют только из требований; требования не получены (MI-05). Выдумывание имён запрещено.",
+      "all_requirements_analyzed": false,
+      "requirements_unavailable": true,
+      "ambiguities_conflicts_recorded": true,
+      "missing_information_recorded": true,
+      "validation_rules_and_boundaries_recorded": false,
+      "flows_defined": false,
+      "risks_and_open_questions_recorded": true,
+      "source_references_present": true,
+      "prompt_injection_checked": true,
+      "no_invented_requirements": true
+    }
+  },
+
+  "handoff": {
+    "downstream_allowed": false,
+    "reason": "status=BLOCKED: отсутствуют исходные требования. task-design и test-design не должны запускаться до получения требований и нового READY-артефакта.",
+    "jira_operations_performed": false,
+    "qase_operations_performed": false,
+    "confluence_write_operations_performed": false
+  }
+}

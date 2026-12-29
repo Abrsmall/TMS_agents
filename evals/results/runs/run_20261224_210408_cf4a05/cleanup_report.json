@@ -1,0 +1,400 @@
+{
+  "generated_at": "2026-12-24T19:03:58Z",
+  "status": "PARTIAL",
+  "mode": "apply",
+  "executed_at": "2026-12-24T19:02:54Z",
+  "report_path": null,
+  "counts": {
+    "created": 8,
+    "created_jira": 8,
+    "created_qase": 0,
+    "deleted": 8,
+    "deleted_jira": 8,
+    "deleted_qase": 0,
+    "skipped": 0,
+    "not_processed": 3,
+    "files": 3,
+    "protected": 14
+  },
+  "created": [
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-63",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:56Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-66",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-68",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:58Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-64",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-69",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-65",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-70",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:02Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-67",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:04Z",
+      "verifier": "read-back-after-delete"
+    }
+  ],
+  "deleted": [
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-63",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:56Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-66",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-68",
+      "source": "created",
+      "marker": "authentication",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:02:58Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-64",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-69",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-65",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T18:25:00Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-70",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:02Z",
+      "verifier": "read-back-after-delete"
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "jira_issue",
+      "id": "KAN-67",
+      "source": "created",
+      "marker": "eval-run:run_20261224_210408_cf4a05",
+      "decision": "deleted",
+      "reason": "already_deleted",
+      "reason_text": "already_deleted",
+      "deleted_at": "2026-12-24T19:03:04Z",
+      "verifier": "read-back-after-delete"
+    }
+  ],
+  "skipped": [],
+  "not_processed": [
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\requirement_review.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\jira_tasks.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\test_model.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    }
+  ],
+  "protected": [
+    {
+      "kind": "jira_issue",
+      "id": "SUB-03",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-04",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "TASK-04",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-07",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "jira_issue",
+      "id": "SUB-08",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-01",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-02",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-03",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-04",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-05",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-06",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-07",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-08",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    },
+    {
+      "kind": "qase_case",
+      "id": "TC-09",
+      "reason": "план создания без подтверждения read-back",
+      "run_id": "run_20261224_210408_cf4a05"
+    }
+  ],
+  "files": [
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\requirement_review.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\jira_tasks.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "run_id": "run_20261224_210408_cf4a05",
+      "kind": "eval_file",
+      "id": "artifacts\\run_20261224_210408_cf4a05\\test_model.json",
+      "source": "created",
+      "marker": null,
+      "decision": "not_processed",
+      "reason": "left_on_disk",
+      "reason_text": "артефакт оставлен на диске (аудит)",
+      "deleted_at": null,
+      "verifier": null
+    }
+  ]
+}

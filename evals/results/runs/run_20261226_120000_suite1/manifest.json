@@ -1,0 +1,27 @@
+{
+  "run_id": "run_20261226_120000_suite1",
+  "eval_run_id": "manual_suite_reaper_check",
+  "case_id": "MANUAL-SUITE-REAPER-CHECK",
+  "created_at": "2026-12-26T10:53:13Z",
+  "marker": "eval-run:run_20261226_120000_suite1",
+  "scope": [
+    {
+      "kind": "qase_suite",
+      "id": "5",
+      "title": "eval-run:run_20261226_120000_suite1 — Reaper Suite Deletion Test",
+      "parent_id": null,
+      "project": "EVAL",
+      "pre_state": "absent",
+      "post_state": "verified",
+      "reused_existing": false,
+      "deleted_at": "2026-12-26T11:22:06Z"
+    }
+  ],
+  "protected": [],
+  "finalized_at": "2026-12-26T10:53:13Z",
+  "scope_policy": {
+    "created_external": true,
+    "files_policy": "delete_when_no_entities",
+    "marker": "eval-run:run_20261226_120000_suite1"
+  }
+}
